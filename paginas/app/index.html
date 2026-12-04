@@ -517,7 +517,7 @@ return crearLina({"programas":{"_meta":{"fuente":"Selección de programas online
  const renderProgs = () => {
   const F = [['all','Todos'],['G','Grados'],['M','Másteres'],...AREAS.map(a => ['a:' + a, a])];
   const list = P.filter(p => pf === 'all' || (pf.startsWith('a:') ? p[2] === pf.slice(2) : p[0] === pf));
-  shBody.innerHTML = `<div class="chips" role="group" aria-label="Filtrar programas">${F.map(f => `<button class="chip" type="button" data-f="${esc(f[0])}" aria-pressed="${f[0] === pf}">${esc(f[1])}</button>`).join('')}</div><p class="count">${list.length === 1 ? '1 programa online' : list.length + ' programas online'}</p><div class="cards" style="max-width:none">${list.map(ficha).join('')}</div><p class="count">Selección de programas publicados por la universidad; por validar con el catálogo oficial.</p>`;
+  shBody.innerHTML = `<div class="chips" role="group" aria-label="Filtrar programas">${F.map(f => `<button class="chip" type="button" data-f="${esc(f[0])}" aria-pressed="${f[0] === pf}">${esc(f[1])}</button>`).join('')}</div><p class="count">${list.length === 1 ? '1 programa online' : list.length + ' programas online'}</p><div class="cards" style="max-width:none">${list.map(p => ficha(p)).join('')}</div><p class="count">Selección de programas publicados por la universidad; por validar con el catálogo oficial.</p>`;
  };
  const renderSettings = () => {
   const seg = (k, opts) => `<div class="seg" role="group" aria-label="${k}">${opts.map(([v, l]) => `<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${String(prefs[k]) === String(v)}">${l}</button>`).join('')}</div>`;
@@ -592,7 +592,7 @@ return crearLina({"programas":{"_meta":{"fuente":"Selección de programas online
   mode = m; lastFocus = document.activeElement;
   shTitle.textContent = { chat: 'Conversación con LINA', programas: 'Programas online', ajustes: 'Ajustes', cotizacion: 'Cotización de prueba', proceso: 'Mi proceso', asesor: 'Hablar con un asesor' }[m];
   shForm.hidden = m !== 'chat';
-  ({ chat: renderChat, programas: renderProgs, ajustes: renderSettings, cotizacion: renderCotiz, proceso: renderProceso, asesor: renderAsesor })[m]();
+  ({ chat: renderChat, programas: renderProgs, ajustes: renderSettings, cotizacion: renderCotiz, proceso: renderProceso, asesor: renderAsesor })[m](); if (m !== 'chat') shBody.scrollTop = 0;
   scrim.hidden = false; sheet.hidden = false; document.body.style.overflow = 'hidden'; $('app').inert = true; document.querySelector('.tabs').inert = true;
   requestAnimationFrame(() => { scrim.classList.add('on'); sheet.classList.add('on'); });
   markTab(m === 'chat' ? 'lina' : m === 'cotizacion' || m === 'asesor' ? 'inicio' : m);
