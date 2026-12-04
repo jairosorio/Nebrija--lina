@@ -25,16 +25,29 @@ return crearLina(${json});
 /* LINA:fin */`;
 
 const check = process.argv.includes('--check');
+const archivos = leer('src/archivos-app.js').trim().replace(/^\/\* ARCHIVOS:inicio[^\n]*\n/, '').replace(/\n\s*\/\* ARCHIVOS:fin \*\/$/, '');
+const bloqueArchivos = ` /* ARCHIVOS:inicio · Generado con "node scripts/build.js" desde src/archivos-app.js. No editar a mano. */\n${archivos}\n /* ARCHIVOS:fin */`;
+const marcaArchivos = / \/\* ARCHIVOS:inicio[\s\S]*?\/\* ARCHIVOS:fin \*\//;
+// Archivos que acompañan a la app (se publican junto a paginas/app/index.html)
+const COPIAS = [['src/lectores.js', 'paginas/app/lectores.js']];
 const marca = /\/\* LINA:inicio[\s\S]*?\/\* LINA:fin \*\//;
 let mal = 0;
 for (const f of PAGINAS) {
   const ruta = path.join(raiz, f);
   const html = fs.readFileSync(ruta, 'utf8');
   if (!marca.test(html)) { console.error(`✗ ${f}: no tiene las marcas LINA:inicio / LINA:fin`); mal++; continue; }
-  const nuevo = html.replace(marca, () => bloque);
+  let nuevo = html.replace(marca, () => bloque);
+  if (marcaArchivos.test(nuevo)) nuevo = nuevo.replace(marcaArchivos, () => bloqueArchivos);
   if (nuevo === html) { console.log(`= ${f}`); continue; }
   if (check) { console.error(`✗ ${f}: desactualizada, ejecuta node scripts/build.js`); mal++; continue; }
   fs.writeFileSync(ruta, nuevo);
   console.log(`✓ ${f}`);
+}
+for (const [de, a] of COPIAS) {
+  const contenido = leer(de), ruta = path.join(raiz, a);
+  const actual = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : null;
+  if (actual === contenido) { console.log(`= ${a}`); continue; }
+  if (check) { console.error(`✗ ${a}: desactualizado, ejecuta node scripts/build.js`); mal++; continue; }
+  fs.writeFileSync(ruta, contenido); console.log(`✓ ${a}`);
 }
 process.exit(mal ? 1 : 0);

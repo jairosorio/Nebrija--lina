@@ -8,6 +8,7 @@ LINA, asistente virtual de la Universidad Nebrija. El proyecto viene de Claude C
 - [`data/admision.json`](data/admision.json): pasos de admisión, requisitos, becas, cotización y sedes.
 - [`data/intenciones.json`](data/intenciones.json): las respuestas de LINA por tema, en orden.
 - [`src/lina.js`](src/lina.js): el cerebro de LINA. Lee los tres archivos de datos; no lleva datos dentro.
+- [`src/lectores.js`](src/lectores.js) y [`src/archivos-app.js`](src/archivos-app.js): adjuntar archivos en la app (leer PDF, Word, Excel e imágenes; guardar archivos y conversación).
 - [`paginas/`](paginas): las tres páginas (web, app y app en celular), listas para publicar.
 
 Todos los datos están **por validar con la universidad**. Los campos en `null` (precio, duración, créditos, inicio, enlace) los confirma un asesor; LINA no los inventa.
@@ -25,6 +26,20 @@ Todos los datos están **por validar con la universidad**. Los campos en `null` 
 4. Publica las páginas de `paginas/` en sus prototipos.
 
 Cada página lleva el cerebro y los datos dentro, entre las marcas `LINA:inicio` y `LINA:fin`. Ese tramo lo escribe `npm run build`: no se edita a mano.
+
+## Adjuntar archivos (solo en la App LINA)
+En la app hay un botón con un clip, junto a «Enviar». Ahí se suben PDF, Word, Excel, imágenes y audios desde el computador (también se pueden arrastrar). LINA los lee y responde sobre ellos en la misma conversación. Los archivos y la conversación quedan guardados en la app, en un espacio privado de cada persona; se ven en «Mis archivos» (icono de carpeta).
+
+| Tipo | Se guarda | LINA lo lee |
+|------|-----------|-------------|
+| PDF | sí | sí (texto; si es escaneado, lee hasta 4 páginas como imagen) |
+| Word `.docx` | sí | sí |
+| Excel `.xlsx`, CSV | sí | sí |
+| Imágenes (PNG, JPG, WebP, GIF) | sí | sí |
+| Audio (MP3, M4A, WAV, OGG, WebM) | sí, y se escucha en la app | no |
+| Word `.doc` y Excel `.xls` antiguos | sí | no: hay que guardarlos como `.docx` / `.xlsx` |
+
+Límites: 20 MB por archivo (15 MB para Word, Excel y audio); LINA lee hasta 90 000 caracteres por archivo. Solo quien puede editar la app puede adjuntar. Al publicar la app hay que subir también `paginas/app/lectores.js` y `paginas/app/lib/` (lectores de PDF y Word, ver `lib/LEEME.md`).
 
 ## Prototipos
 | Página | Archivo | Enlace |
