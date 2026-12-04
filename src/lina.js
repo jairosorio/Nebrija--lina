@@ -62,9 +62,23 @@ function crearLina(DATA) {
     return { texto: I.por_defecto.respuesta, gesto: I.por_defecto.gesto, tema: I.por_defecto.id, programas: [] };
   };
 
+  // Voz de mujer en español: conocida y de mejor calidad primero, por país; nunca de hombre si hay otra.
+  const V = I.voz || { paises: [], mujer: [], hombre: [], mejor_calidad: [] };
+  const elegirVoz = voces => {
+    const es = (voces || []).filter(x => /^es([-_]|$)/i.test(x.lang));
+    if (!es.length) return null;
+    const n = x => norm(x.name);
+    const esta = (x, lista) => lista.some(w => n(x).includes(norm(w)));
+    const pais = x => { const i = V.paises.findIndex(p => x.lang.replace('_', '-').toLowerCase() === p.toLowerCase()); return i < 0 ? V.paises.length : i; };
+    const puntos = x => (esta(x, V.mujer) ? 0 : 100) + (esta(x, V.mejor_calidad) ? 0 : 10) + pais(x);
+    const ok = es.filter(x => !esta(x, V.hombre));
+    if (!ok.length) return null;
+    return ok.slice().sort((a, b) => puntos(a) - puntos(b))[0];
+  };
+
   const brain = raw => responder(raw).texto;
   const stateFor = q => responder(q).gesto;
 
-  return { DATA, P, kind, AREAS, STEPS, norm, list, findProg, HANDOFF, responder, brain, stateFor, SALUDO: I.saludo_inicial, admision };
+  return { DATA, P, kind, AREAS, STEPS, norm, list, findProg, HANDOFF, responder, brain, stateFor, SALUDO: I.saludo_inicial, admision, elegirVoz };
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = { crearLina };

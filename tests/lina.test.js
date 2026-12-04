@@ -68,3 +68,20 @@ test('mejoras sobre el prototipo', () => {
   assert.strictEqual(LINA.responder('Liderazgo y Dirección de Recursos Humanos').tema, 'programa');
   assert.strictEqual(LINA.responder('quiero hablar con un humano').tema, 'persona');
 });
+
+test('voz de mujer', () => {
+  const v = (name, lang) => ({ name, lang });
+  const elegir = l => (LINA.elegirVoz(l) || {}).name;
+  // Mac: Jorge (hombre) suele ir primero
+  assert.strictEqual(elegir([v('Jorge', 'es-ES'), v('Juan', 'es-MX'), v('Mónica', 'es-ES'), v('Paulina', 'es-MX')]), 'Paulina');
+  // Windows/Edge: prefiere voz natural de mujer y de Colombia
+  assert.strictEqual(elegir([v('Microsoft Pablo - Spanish (Spain)', 'es-ES'), v('Microsoft Helena - Spanish (Spain)', 'es-ES'), v('Microsoft Salome Online (Natural) - Spanish (Colombia)', 'es-CO')]), 'Microsoft Salome Online (Natural) - Spanish (Colombia)');
+  // Chrome
+  assert.strictEqual(elegir([v('Spanish Male', 'es-ES'), v('Spanish Female', 'es-ES')]), 'Spanish Female');
+  assert.strictEqual(elegir([v('Google español', 'es-ES'), v('Google US English', 'en-US')]), 'Google español');
+  // Voz desconocida antes que una de hombre
+  assert.strictEqual(elegir([v('Raúl', 'es-MX'), v('Voz 1', 'es-MX')]), 'Voz 1');
+  // Solo hombres o sin español: no elige (no forzamos voz de hombre)
+  assert.strictEqual(LINA.elegirVoz([v('Jorge', 'es-ES'), v('Diego', 'es-AR')]), null);
+  assert.strictEqual(LINA.elegirVoz([v('Samantha', 'en-US')]), null);
+});
