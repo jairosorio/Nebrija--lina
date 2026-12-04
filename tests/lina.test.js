@@ -1,0 +1,70 @@
+// Comprueba que LINA, leyendo los datos, responde igual que los prototipos.
+// Uso: node --test tests/
+const test = require('node:test');
+const assert = require('node:assert');
+const fs = require('fs');
+const path = require('path');
+const { crearLina } = require('../src/lina.js');
+const ref = require('./referencia-prototipo.js');
+
+const leer = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', f), 'utf8'));
+const LINA = crearLina({ programas: leer('programas.json'), admision: leer('admision.json'), intenciones: leer('intenciones.json') });
+const gesto = g => (g === 'programa' ? 'hablando' : g);
+
+const PREGUNTAS = [
+  'Hola', 'buenos días', 'Buenas tardes, LINA',
+  '¿Eres humana?', 'eres un robot?', 'eres IA',
+  'Quiero hablar con una persona', 'tengo una queja', 'quiero un reembolso', 'hablar con alguien',
+  '¿Cuánto cuesta?', 'precio del máster', 'formas de pago', '¿hay financiación?',
+  'Becas', '¿Qué becas hay?', 'algún descuento?',
+  '¿Qué documentos necesito?', 'requisitos para el máster', 'homologación de mi título',
+  '¿Cómo es la admisión?', 'quiero inscribirme', 'Quiero empezar mi admisión', 'pasos para matricularme',
+  'Ver grados online', 'qué carreras tienen', 'pregrado',
+  'Másteres de empresa', 'máster en educación', 'grado en empresa', 'postgrado en tecnología', 'grado en tecnología',
+  'qué tienen de seguridad', 'comunicación',
+  'qué másteres tienen', 'maestría', 'posgrado',
+  'Relaciones Internacionales', 'máster en relaciones internacionales',
+  'Quiero información del programa Computación Cuántica', 'Management', 'ciberdelincuencia',
+  'Atención Temprana', 'Periodismo Digital y de Datos', 'diseño industrial',
+  'Quiero información del programa Economía y Negocios Internacionales',
+  'es online?', 'tienen horario?', 'clases virtuales',
+  'quién fue Nebrija', 'historia', '1492',
+  'adiós', 'chao', 'gracias', 'muchas gracias LINA',
+  '¿Tienen residencia?', 'xyz', '', 'Quiero hablar con una persona del equipo', 'Quiero saber los pasos de mi proceso'
+];
+
+test('responde igual que los prototipos', () => {
+  for (const q of PREGUNTAS) {
+    const viejo = ref.brain(q);
+    assert.strictEqual(LINA.brain(q), viejo, `texto distinto para: "${q}"`);
+    assert.strictEqual(gesto(LINA.stateFor(q)), gesto(ref.stateFor(q, viejo)), `gesto distinto para: "${q}"`);
+  }
+});
+
+test('mismos programas y pasos', () => {
+  assert.deepStrictEqual(LINA.P, ref.P);
+  assert.deepStrictEqual(LINA.STEPS, ref.STEPS);
+});
+
+test('cada programa responde con su ficha', () => {
+  for (const p of LINA.DATA.programas.programas) {
+    const r = LINA.responder('Quiero información del programa ' + p.nombre);
+    assert.strictEqual(r.tema, 'programa', p.nombre);
+    assert.ok(r.texto.includes(p.nombre), p.nombre);
+  }
+});
+
+test('los datos están bien formados', () => {
+  const refs = LINA.DATA.programas.programas.map(p => p.ref);
+  assert.strictEqual(new Set(refs).size, refs.length, 'referencias repetidas');
+  for (const t of LINA.DATA.intenciones.temas) {
+    assert.ok(t.id && t.respuesta && t.gesto, 'tema incompleto: ' + JSON.stringify(t).slice(0, 60));
+    assert.ok(t.claves || t.tipo, 'tema sin claves: ' + t.id);
+  }
+});
+
+test('mejoras sobre el prototipo', () => {
+  // "Recursos Humanos" contiene "humano": antes pasaba a un asesor en vez de dar la ficha
+  assert.strictEqual(LINA.responder('Liderazgo y Dirección de Recursos Humanos').tema, 'programa');
+  assert.strictEqual(LINA.responder('quiero hablar con un humano').tema, 'persona');
+});

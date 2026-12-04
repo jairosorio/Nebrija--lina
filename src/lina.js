@@ -1,0 +1,70 @@
+// Cerebro de LINA: responde a partir de data/programas.json, data/admision.json y data/intenciones.json.
+// Lo usan las tres páginas (web, app y celular) y las pruebas. No lleva datos escritos aquí dentro.
+function crearLina(DATA) {
+  const norm = t => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const programas = DATA.programas.programas;
+  const admision = DATA.admision;
+  const I = DATA.intenciones;
+
+  // Formato corto que ya usan las páginas: [G|M, nombre, área]
+  const P = programas.map(p => [p.tipo === 'grado' ? 'G' : 'M', p.nombre, p.area]);
+  const kind = k => k === 'G' ? 'Grado' : 'Máster universitario';
+  const AREAS = [...new Set(P.map(p => p[2]))];
+  const STEPS = admision.pasos.map(p => p.nombre + ': ' + p.lina);
+  const list = arr => arr.map(p => '· ' + kind(p[0]) + ' en ' + p[1]).join('\n');
+  const findProg = q => P.filter(p => {
+    const n = norm(p[1]);
+    return q.includes(n) || n.split(/\s+/).filter(w => w.length > 5 && q.includes(w)).length >= 2 || (n.length < 22 && q.includes(n.split(' (')[0]));
+  });
+  const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+
+  const temas = I.temas.map(t => ({
+    ...t,
+    claves: (t.claves || []).map(norm),
+    excepto: (t.excepto || []).map(norm),
+    filtro_master: (t.filtro_master || []).map(norm),
+    filtro_grado: (t.filtro_grado || []).map(norm)
+  }));
+  const HANDOFF = (temas.find(t => t.id === 'persona') || {}).respuesta || '';
+
+  // Devuelve { texto, gesto, tema, programas }
+  const responder = raw => {
+    const q = norm(raw);
+    const has = ws => ws.some(w => q.includes(w));
+    const base = {
+      pasos: STEPS.map((x, i) => (i + 1) + '. ' + x).join('\n'),
+      n_masteres: P.filter(p => p[0] === 'M').length,
+      areas: AREAS.join(', ')
+    };
+    for (const t of temas) {
+      if (t.tipo === 'programa') {
+        const prog = findProg(q);
+        if (prog.length === 1) {
+          const p = prog[0];
+          return { texto: fill(t.respuesta, { ...base, titulo: kind(p[0]), nombre: p[1], area: p[2] }), gesto: t.gesto, tema: t.id, programas: prog };
+        }
+        if (prog.length > 1) return { texto: fill(t.respuesta_varios, { ...base, lista: list(prog) }), gesto: t.gesto, tema: t.id, programas: prog };
+        continue;
+      }
+      if (t.tipo === 'area') {
+        const area = AREAS.find(a => q.includes(norm(a)));
+        if (!area) continue;
+        const k = has(t.filtro_master) ? 'M' : has(t.filtro_grado) ? 'G' : '';
+        const l = P.filter(p => p[2] === area && (!k || p[0] === k));
+        return { texto: fill(t.respuesta, { ...base, area, lista: list(l) }), gesto: t.gesto, tema: t.id, programas: l };
+      }
+      const qt = t.excepto.reduce((s, e) => s.split(e).join(' '), q);
+      if (t.claves.some(w => qt.includes(w))) {
+        const l = t.lista === 'grados' ? P.filter(p => p[0] === 'G') : [];
+        return { texto: fill(t.respuesta, { ...base, lista: list(l) }), gesto: t.gesto, tema: t.id, programas: l, tarjeta: t.tarjeta };
+      }
+    }
+    return { texto: I.por_defecto.respuesta, gesto: I.por_defecto.gesto, tema: I.por_defecto.id, programas: [] };
+  };
+
+  const brain = raw => responder(raw).texto;
+  const stateFor = q => responder(q).gesto;
+
+  return { DATA, P, kind, AREAS, STEPS, norm, list, findProg, HANDOFF, responder, brain, stateFor, SALUDO: I.saludo_inicial, admision };
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { crearLina };

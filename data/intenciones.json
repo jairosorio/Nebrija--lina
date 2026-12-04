@@ -1,0 +1,115 @@
+{
+  "_meta": {
+    "que_es": "Respuestas de LINA por tema. Es la versión que leen las páginas del argumentario (docs/argumentario.md).",
+    "como_funciona": "LINA revisa los temas en este orden y responde con el primero que encaja. Las claves se comparan sin tildes ni mayúsculas, y basta con que aparezcan dentro de la pregunta.",
+    "excepto": "Frases que no cuentan para ese tema aunque contengan una clave (p. ej. 'recursos humanos' no es pedir un humano).",
+    "marcadores": "{titulo} {nombre} {area} {lista} {pasos} {n_masteres} {areas} se rellenan con data/programas.json y data/admision.json.",
+    "gestos": "saludo, hablando, escucha, pensando, gracias, aclara, despedida, reposo (son las imágenes lina/*.webp). 'programa' se muestra como hablando, con fichas.",
+    "actualizado": "2026-12-04"
+  },
+  "saludo_inicial": "¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. Estoy aquí para ayudarte con lo que necesites. ¿Qué te gustaría saber?",
+  "temas": [
+    {
+      "id": "persona",
+      "claves": ["humano", "persona", "asesor real", "hablar con alguien", "queja", "reclamo", "reembolso"],
+      "excepto": ["recursos humanos"],
+      "respuesta": "Para eso lo mejor es una persona de nuestro equipo. En esta versión de prueba todavía no hay asesores conectados; cuando el servicio esté activo te conectaré aquí mismo.",
+      "gesto": "aclara"
+    },
+    {
+      "id": "identidad",
+      "claves": ["eres humana", "eres una persona", "eres real", "eres un robot", "eres ia"],
+      "respuesta": "Soy LINA, una asistente virtual. No soy una persona, pero puedo orientarte en todo el proceso. ¿Qué te gustaría saber?",
+      "gesto": "hablando"
+    },
+    {
+      "id": "programa",
+      "tipo": "programa",
+      "respuesta": "{titulo} en {nombre}: es online, en español, del área de {area}.\nPrecio, duración y fechas los confirma un asesor según tu caso. ¿Quieres que te explique cómo es la admisión?",
+      "respuesta_varios": "Lo tenemos en más de una versión:\n{lista}\n¿Cuál te interesa?",
+      "gesto": "programa"
+    },
+    {
+      "id": "precio",
+      "claves": ["precio", "cuesta", "costo", "valor", "cuánto", "pago", "pagar", "financ"],
+      "respuesta": "El precio depende del programa y de las becas que te apliquen, así que prefiero no darte una cifra que no esté confirmada. Un asesor te la da por escrito. Nunca te pediré datos de tarjeta en este chat. ¿Te cuento qué becas hay?",
+      "gesto": "aclara"
+    },
+    {
+      "id": "becas",
+      "claves": ["beca", "ayuda", "descuento"],
+      "respuesta": "Nebrija ofrece becas para estudiantes internacionales de grado y posgrado, junto con distintas instituciones. Cuál te aplica depende de tu país y del programa. ¿Qué te interesa estudiar?",
+      "gesto": "hablando"
+    },
+    {
+      "id": "requisitos",
+      "claves": ["requisit", "documento", "papeles", "necesito", "homolog"],
+      "respuesta": "Necesitas:\n· Solicitud de admisión\n· Documento de identidad vigente\n· Para grado: bachillerato o equivalente\n· Para máster: título universitario\nSi estudiaste fuera de España, también la homologación o equivalencia. ¿Vas a grado o a máster?",
+      "gesto": "hablando",
+      "tarjeta": "requisitos"
+    },
+    {
+      "id": "admision",
+      "claves": ["admisión", "inscrib", "matricul", "empezar", "postular", "aplicar", "proceso", "pasos"],
+      "respuesta": "Son cuatro pasos, todos online:\n{pasos}\n¿Empezamos por el paso 1? Cuéntame qué quieres estudiar.",
+      "gesto": "hablando",
+      "tarjeta": "pasos"
+    },
+    {
+      "id": "area",
+      "tipo": "area",
+      "filtro_master": ["máster", "maestría", "posgrado"],
+      "filtro_grado": ["grado", "pregrado"],
+      "respuesta": "En {area} tenemos:\n{lista}\n¿Cuál te llama más?",
+      "gesto": "programa"
+    },
+    {
+      "id": "grados",
+      "claves": ["grado", "pregrado", "carrera"],
+      "lista": "grados",
+      "respuesta": "Grados online:\n{lista}\n¿Quieres saber cómo es la admisión?",
+      "gesto": "programa"
+    },
+    {
+      "id": "masteres",
+      "claves": ["máster", "maestría", "posgrado", "postgrado"],
+      "respuesta": "Hay {n_masteres} másteres online en estas áreas: {areas}. ¿Cuál te interesa?",
+      "gesto": "programa"
+    },
+    {
+      "id": "online",
+      "claves": ["online", "virtual", "distancia", "horario", "clases"],
+      "respuesta": "Todos estos programas son online y en español. Las clases tienen interacción en directo con el profesor y puedes estudiar desde cualquier país. ¿Qué área te interesa?",
+      "gesto": "hablando"
+    },
+    {
+      "id": "historia",
+      "claves": ["nebrija", "historia", "quién fue", "1492", "gramática", "elio"],
+      "respuesta": "Elio Antonio de Nebrija, nacido Antonio Martínez de Cala, publicó en 1492 la primera gramática impresa de una lengua europea moderna. La universidad nació en 1995 con su nombre y hoy lleva esa herencia al aula online.",
+      "gesto": "hablando"
+    },
+    {
+      "id": "saludo",
+      "claves": ["hola", "buenas", "buenos", "saludo"],
+      "respuesta": "¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. ¿Qué te gustaría saber?",
+      "gesto": "saludo"
+    },
+    {
+      "id": "despedida",
+      "claves": ["adiós", "chao", "hasta luego", "nos vemos"],
+      "respuesta": "Fue un gusto ayudarte. Aquí estaré cuando quieras volver.",
+      "gesto": "despedida"
+    },
+    {
+      "id": "gracias",
+      "claves": ["gracias"],
+      "respuesta": "Con gusto. Aquí sigo si necesitas algo más.",
+      "gesto": "gracias"
+    }
+  ],
+  "por_defecto": {
+    "id": "sin_dato",
+    "respuesta": "No tengo ese dato confirmado y prefiero no inventarlo. Puedo contarte sobre carreras, admisión, requisitos o becas. ¿Por dónde empezamos?",
+    "gesto": "aclara"
+  }
+}

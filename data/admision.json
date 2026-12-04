@@ -9,32 +9,52 @@
       "n": 1,
       "nombre": "Asesoría",
       "resumen": "Cuéntanos qué quieres estudiar",
-      "detalle": "Hablas con LINA o con un asesor académico sobre el programa, el acceso que te corresponde y las becas."
+      "detalle": "Hablas con LINA o con un asesor académico sobre el programa, el acceso que te corresponde y las becas.",
+      "lina": "hablas conmigo o con un asesor sobre el programa, tu acceso y las becas."
     },
     {
       "n": 2,
       "nombre": "Documentos y prueba",
       "resumen": "Desde tu casa y gratuita",
-      "detalle": "Subes tu documentación de acceso al Portal de Admisiones y haces la prueba de admisión online, gratuita. En algunos másteres hay además entrevista personal o prueba específica."
+      "detalle": "Subes tu documentación de acceso al Portal de Admisiones y haces la prueba de admisión online, gratuita. En algunos másteres hay además entrevista personal o prueba específica.",
+      "lina": "subes tu documentación al Portal de Admisiones y haces la prueba de admisión online, gratuita."
     },
     {
       "n": 3,
       "nombre": "Reserva de plaza",
       "resumen": "Asegura tu lugar",
-      "detalle": "Si te admiten, recibes la confirmación y reservas tu plaza. Las plazas son limitadas."
+      "detalle": "Si te admiten, recibes la confirmación y reservas tu plaza. Las plazas son limitadas.",
+      "lina": "si te admiten, reservas tu lugar."
     },
     {
       "n": 4,
       "nombre": "Matrícula",
       "resumen": "Y empiezan las clases",
-      "detalle": "Recibes tus credenciales de estudiante y te matriculas online. El pago va siempre por un enlace seguro."
+      "detalle": "Recibes tus credenciales de estudiante y te matriculas online. El pago va siempre por un enlace seguro.",
+      "lina": "recibes tus credenciales y te matriculas online. El pago va siempre por un enlace seguro."
     }
   ],
   "requisitos": {
-    "todos": ["Solicitud de admisión", "Documento de identidad vigente"],
-    "grado": ["Título de bachillerato o equivalente"],
-    "master": ["Título universitario"],
-    "estudios_fuera_de_espana": ["Homologación o equivalencia del título"]
+    "todos": [
+      "Solicitud de admisión",
+      "Documento de identidad vigente"
+    ],
+    "grado": [
+      "Título de bachillerato o equivalente"
+    ],
+    "master": [
+      "Título universitario"
+    ],
+    "estudios_fuera_de_espana": [
+      "Homologación o equivalencia del título"
+    ],
+    "lista_lina": [
+      "Solicitud de admisión",
+      "Documento de identidad vigente",
+      "Para grado: bachillerato o equivalente",
+      "Para máster: título universitario",
+      "Si estudiaste fuera de España: homologación o equivalencia"
+    ]
   },
   "becas": {
     "texto": "Nebrija ofrece becas a estudiantes internacionales de grado y posgrado, junto con distintas instituciones. Cuál aplica depende del país y del programa.",
@@ -42,14 +62,35 @@
     "estado": "por_validar"
   },
   "cotizacion": {
-    "campos": ["nombre", "pais", "programa", "contacto_opcional", "autorizacion_datos"],
-    "paises": ["Colombia", "Ecuador", "España", "México", "Perú", "Chile", "Argentina", "Otro país"],
+    "campos": [
+      "nombre",
+      "pais",
+      "programa",
+      "contacto_opcional",
+      "autorizacion_datos"
+    ],
+    "paises": [
+      "Colombia",
+      "Ecuador",
+      "España",
+      "México",
+      "Perú",
+      "Chile",
+      "Argentina",
+      "Otro país"
+    ],
     "autorizacion": "Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 (Habeas Data) para recibir mi cotización. Puedo conocer, actualizar, rectificar o suprimir mis datos y revocar esta autorización en cualquier momento.",
     "entrega": "Un asesor envía la cotización por escrito."
   },
   "sedes": [
-    { "nombre": "Campus Madrid-Princesa", "direccion": "C/ Santa Cruz de Marcenado, 27, 28015 Madrid, España" },
-    { "nombre": "Campus de Ciencias de la Vida, La Berzosa", "direccion": "Hoyo de Manzanares, Madrid" }
+    {
+      "nombre": "Campus Madrid-Princesa",
+      "direccion": "C/ Santa Cruz de Marcenado, 27, 28015 Madrid, España"
+    },
+    {
+      "nombre": "Campus de Ciencias de la Vida, La Berzosa",
+      "direccion": "Hoyo de Manzanares, Madrid"
+    }
   ],
   "sitio_oficial": "https://www.nebrija.com"
 }

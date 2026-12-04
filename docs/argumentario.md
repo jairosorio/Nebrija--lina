@@ -38,7 +38,9 @@ Guía de cómo habla LINA y qué responde. Sale de los textos aprobados en los p
 
 ## 4. Respuestas por tema
 
-El orden importa: LINA revisa los temas de arriba abajo y responde con el primero que encaja.
+Estas respuestas viven en [`data/intenciones.json`](../data/intenciones.json): es lo que leen las páginas. Si cambias una respuesta, cámbiala allí (y aquí, para que esta guía siga al día).
+
+El orden importa: LINA revisa los temas de arriba abajo y responde con el primero que encaja. Un tema puede tener excepciones: "recursos humanos" no cuenta como pedir un humano.
 
 | # | Tema | Se activa con | Respuesta | Gesto |
 |---|------|---------------|-----------|-------|

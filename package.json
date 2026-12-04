@@ -1,0 +1,10 @@
+{
+  "name": "nebrija-lina",
+  "private": true,
+  "description": "LINA, asistente virtual de la Universidad Nebrija",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/build.js --check",
+    "test": "node --test tests/lina.test.js"
+  }
+}
