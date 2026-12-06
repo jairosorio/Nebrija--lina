@@ -1278,7 +1278,7 @@ window.linaSonido = (() => {
   if (stage !== 'logo') return; stage = 'video';
   { const im = new Image(); im.src = 'bienvenida.webp'; }
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
-  if (reduce) { door(); return; }
+  /* El logo dinámico sale siempre, aunque el celular tenga «reducir movimiento» (así lo pidió Jairo) */
   $('bLogo').hidden = true; $('bVid').hidden = false; $('bSkip').focus({ preventScroll: true });
   const v = $('bVideo'); v.muted = false; v.volume = 0.35; /* volumen del logo dinámico: 0 = silencio, 1 = máximo */
   v.addEventListener('ended', () => setTimeout(door, 400));
