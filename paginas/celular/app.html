@@ -1090,6 +1090,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 <style>
 #boot{position:fixed;inset:0;z-index:100;background:#000;color:var(--bone);transition:opacity .7s ease}
 #boot.out{opacity:0;pointer-events:none}
+#boot .logoBtn{transition:transform .12s}
+#boot .logoBtn:active{transform:scale(.96)}
+#boot #bLogo{cursor:pointer}
 #boot .st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
 #boot .st[hidden]{display:none}
 #bLogo{background:radial-gradient(110% 70% at 50% 38%,#2a0d0a 0%,#0E0C0A 62%,#000 100%);justify-content:flex-start;padding:0 22px}
@@ -1237,6 +1240,8 @@ window.linaSonido = (() => {
  const $ = id => document.getElementById(id);
  const boot = $('boot'), app = $('app'), tabs = document.querySelector('.tabs');
  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+ /* En el celular se entra rápido: sin el video de entrada */
+ const movil = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
  app.inert = true; tabs.inert = true;
  let stage = 'logo', finished = false, doorT;
  const finish = () => {
@@ -1249,12 +1254,12 @@ window.linaSonido = (() => {
  const door = () => {
   if (stage === 'door' || finished) return; stage = 'door';
   try { $('bVideo').pause(); } catch (e) {}
-  $('bVid').hidden = true; const d = $('bDoor'); d.hidden = false;
+  $('bLogo').hidden = true; $('bVid').hidden = true; const d = $('bDoor'); d.hidden = false;
   /* Campanitas cuando aparece LINA (las mismas de Casa Dental) */
   try { const S = window.linaSonido; if (S && S.get()) { S.chime(.15, .22); S.tone(.15, 523.25, 2.4, .12); S.tone(.15, 784, 2.4, .08); } } catch (e) {}
   requestAnimationFrame(() => d.classList.add('on'));
   $('bEnter').focus({ preventScroll: true });
-  doorT = setTimeout(finish, 3600);
+  doorT = setTimeout(finish, movil ? 1500 : 3600);
   const cv = $('bDust'), cx = cv.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
   const P = Array.from({ length: 70 }, () => ({ x: Math.random(), y: Math.random(), r: .5 + Math.random() * 1.8, v: .0006 + Math.random() * .0016, d: (Math.random() - .5) * .0006, t: Math.random() * 6.28 }));
@@ -1271,7 +1276,7 @@ window.linaSonido = (() => {
   if (stage !== 'logo') return; stage = 'video';
   { const im = new Image(); im.src = 'bienvenida.webp'; }
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
-  if (reduce) { door(); return; }
+  if (reduce || movil) { door(); return; }
   $('bLogo').hidden = true; $('bVid').hidden = false; $('bSkip').focus({ preventScroll: true });
   const v = $('bVideo'); v.muted = false; v.volume = 0.35; /* volumen del logo dinámico: 0 = silencio, 1 = máximo */
   v.addEventListener('ended', () => setTimeout(door, 400));
@@ -1281,6 +1286,9 @@ window.linaSonido = (() => {
   setTimeout(() => { if (stage === 'video') door(); }, 11000);
  };
  $('logoBtn').addEventListener('click', play);
+ /* Se puede tocar en cualquier parte de la portada, no solo en el logo */
+ $('bLogo').addEventListener('click', e => { if (!e.target.closest('#login')) play(); });
+ $('bDoor').addEventListener('click', finish);
  const lu = $('lUser');
  lu.addEventListener('input', () => { $('lErr').textContent = ''; lu.removeAttribute('aria-invalid'); });
  $('login').addEventListener('submit', e => { e.preventDefault(); if (!lu.value.trim()) { $('lErr').textContent = 'Escriba su número de celular o su clave.'; lu.setAttribute('aria-invalid', 'true'); lu.focus(); return; } lu.value = ''; lu.blur(); play(); });
