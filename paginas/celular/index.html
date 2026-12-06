@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>App LINA · Universidad Nebrija</title>
+<title>Nebrija Lina</title>
 <meta name="theme-color" content="#000000">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -86,5 +86,7 @@ iframe{position:absolute;top:47px;left:0;width:390px;height:775px;border:0;backg
  document.getElementById('restart').addEventListener('click', () => { const f = document.getElementById('app'); f.src = 'about:blank'; setTimeout(() => { f.src = 'app.html'; f.focus(); }, 60); });
 }
 </script>
+<script src="buzon.js" data-app="LINA" data-host=".screen" data-wait="#boot" data-wait-frame="#app" data-tab="[data-tab=mensajes]" data-bottom="104" data-right="12" defer></script>
+<script src="pagos.js" data-app="LINA · Universidad Nebrija" data-host=".screen" data-wait="#boot" data-wait-frame="#app" data-fab="no" data-bottom="166" data-right="12" data-bg="#0E0C0A" data-card="#1E1A15" data-accent="#C9A55C" data-ink="#EFE7D6" data-on-accent="#0E0C0A" defer></script>
 </body>
 </html>

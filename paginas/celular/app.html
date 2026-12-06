@@ -48,7 +48,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .app.typing .say{font-size:17px;max-height:6.9em}
 .say.more{-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent);padding-bottom:.6em}
 .app.typing .stage{padding-top:10px}
-.arch img,.arch .boca{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:999px 999px 2px 2px;transition:opacity .45s ease}
+.arch img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:999px 999px 2px 2px;transition:opacity .45s ease}
 #imgB{opacity:0}
 .arch.talk{box-shadow:0 0 0 3px rgba(201,165,92,.3),0 0 40px rgba(201,165,92,.18)}
 .arch.listen{box-shadow:0 0 0 3px rgba(127,174,107,.35)}
@@ -230,7 +230,7 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
 .who{padding-left:2px}
 .ib{border-radius:50%}
 .arch{border-radius:999px 999px 24px 24px}
-.arch img,.arch .boca{border-radius:999px 999px 18px 18px}
+.arch img{border-radius:999px 999px 18px 18px}
 .caps{border-radius:0 0 18px 18px}
 .qc{border-radius:18px}
 #sheet{border-radius:24px 24px 0 0}
@@ -248,6 +248,17 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
 .tl2 li::before{transform:none;border-radius:50%}
 @media(min-height:820px){.stage{padding-top:28px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Diálogo y borde inferior del arco un poco más abajo */
+.app:not(.typing) .arch{aspect-ratio:4/5.6;width:min(calc(100vw - 24px),calc((100svh - 278px) * .69),460px)}
+.caps{padding-bottom:12px!important}
+
+#imgL{opacity:0;transition:none!important;pointer-events:none}
+.app:not(.typing) .arch{aspect-ratio:4/5.6!important;width:min(calc(100vw - 24px),calc((100svh - 262px) * .69),460px)!important}
+.first #mic{width:80px!important;height:80px!important}
+.first .ctrl{padding-top:6px!important;gap:4px!important}
+.first .stage{padding-top:8px!important}
+.caps{padding-bottom:8px!important}
 </style>
 </head>
 <body>
@@ -259,6 +270,7 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
    <svg class="on" viewBox="0 0 24 24" fill="none" stroke="#C9A55C" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
    <svg class="off" viewBox="0 0 24 24" fill="none" stroke="#9c8566" stroke-width="1.6" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 10l4 4M21 10l-4 4"/></svg>
   </button>
+  <button class="ib" id="ajBtn" type="button" aria-label="Ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="#C9A55C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
  </header>
 
  <div class="first">
@@ -267,7 +279,7 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
   <figure class="arch" id="arch" style="margin:0">
    <img id="imgA" src="lina/saludo.webp" width="560" height="700" alt="LINA, asistente virtual, saludando" decoding="async" fetchpriority="high">
    <img id="imgB" src="" width="560" height="700" alt="" aria-hidden="true" decoding="async">
-   <canvas class="boca" id="boca" width="560" height="700" aria-hidden="true" style="pointer-events:none"></canvas>
+   <img id="imgL" src="lina/lids-saludo.png" width="560" height="700" alt="" aria-hidden="true" decoding="async">
    <div class="caps">
     <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="subs">
@@ -280,22 +292,6 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
 
  <section class="ctrl" aria-label="Hablar con LINA">
   <form class="kb" id="kb" hidden><input id="q" type="text" autocomplete="off" enterkeyhint="send" placeholder="Escribe tu pregunta para LINA" aria-label="Escribe tu pregunta"><button type="submit">Enviar</button></form>
-  <div class="row">
-   <button class="side" id="kbBtn" type="button" aria-pressed="false" aria-controls="kb" aria-label="Escribir">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1"/><path d="M6 10h1M9 10h1M12 10h1M15 10h1M18 10h0M7 14h10"/></svg>
-   </button>
-   <button id="mic" type="button" aria-pressed="false" aria-label="Hablar con LINA">
-    <svg class="wax" viewBox="0 0 64 64" aria-hidden="true">
-     <path d="M32 3c5 0 7 4 11 5s9 0 11 4-1 8 1 12 6 6 5 11-6 6-7 10 1 9-3 11-8 1-12 3-5 6-10 6-7-4-11-5-9 0-11-4 1-8-1-12-6-6-5-11 6-6 7-10-1-9 3-11 8-1 12-3 5-6 10-6z" fill="#7a2219"/>
-     <circle cx="32" cy="32" r="19" fill="#5a1813" stroke="#a33a2c" stroke-width="1.2"/>
-     <circle cx="32" cy="32" r="15.5" fill="none" stroke="#C9A55C" stroke-width=".8"/>
-    </svg>
-    <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg>
-   </button>
-   <button class="side" id="again" type="button" aria-label="Repetir la última respuesta">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg>
-   </button>
-  </div>
   <p class="hint" id="hint">Toca el sello y háblale a LINA</p>
  </section>
  </div>
@@ -317,10 +313,21 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
 <nav class="tabs" aria-label="Navegación">
  <ul>
   <li><button type="button" data-tab="inicio" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Inicio</span></button></li>
-  <li><button type="button" data-tab="programas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg><span>Programas</span></button></li>
-  <li><button type="button" data-tab="lina" class="mid"><span class="l" aria-hidden="true">L</span><span>LINA</span></button></li>
-  <li><button type="button" data-tab="proceso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></svg><span>Mi proceso</span></button></li>
-  <li><button type="button" data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Ajustes</span></button></li>
+  <li><button class="tb" id="kbBtn" type="button" aria-pressed="false" aria-controls="kb" aria-label="Escribir">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="1"/><path d="M6 10h1M9 10h1M12 10h1M15 10h1M18 10h0M7 14h10"/></svg><span>Teclado</span>
+   </button></li>
+  <li class="micli"><button id="mic" class="tbmic" type="button" aria-pressed="false" aria-label="Hablar con LINA">
+    <svg class="wax" viewBox="0 0 64 64" aria-hidden="true">
+     <path d="M32 3c5 0 7 4 11 5s9 0 11 4-1 8 1 12 6 6 5 11-6 6-7 10 1 9-3 11-8 1-12 3-5 6-10 6-7-4-11-5-9 0-11-4 1-8-1-12-6-6-5-11 6-6 7-10-1-9 3-11 8-1 12-3 5-6 10-6z" fill="#7a2219"/>
+     <circle cx="32" cy="32" r="19" fill="#5a1813" stroke="#a33a2c" stroke-width="1.2"/>
+     <circle cx="32" cy="32" r="15.5" fill="none" stroke="#C9A55C" stroke-width=".8"/>
+    </svg>
+    <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><span class="ml">Hablar</span>
+   </button></li>
+  <li><button class="tb" id="again" type="button" aria-label="Repetir la última respuesta">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></svg><span>Repetir</span>
+   </button></li>
+  <li><button type="button" data-tab="mensajes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>Mensajes</span></button></li>
  </ul>
 </nav>
 <div class="scrim" id="scrim" hidden></div>
@@ -421,162 +428,6 @@ function crearLina(DATA) {
 return crearLina({"programas":{"_meta":{"fuente":"Selección de programas online publicados por la Universidad Nebrija, tomada de los prototipos de LINA (web y app).","estado":"Por validar con el catálogo oficial. Los campos en null los confirma un asesor; LINA no los inventa.","actualizado":"2026-12-04"},"areas":["Comunicación","Educación","Empresa","Seguridad","Sociedad","Tecnología"],"programas":[{"ref":"G-01","tipo":"grado","titulo":"Grado","nombre":"Economía y Negocios Internacionales","area":"Empresa","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"G-02","tipo":"grado","titulo":"Grado","nombre":"Relaciones Internacionales","area":"Sociedad","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-03","tipo":"master","titulo":"Máster universitario","nombre":"Management (MIM)","area":"Empresa","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-04","tipo":"master","titulo":"Máster universitario","nombre":"Internacionalización de Empresas","area":"Empresa","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-05","tipo":"master","titulo":"Máster universitario","nombre":"Liderazgo y Dirección de Recursos Humanos","area":"Empresa","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-06","tipo":"master","titulo":"Máster universitario","nombre":"Empresas y Destinos Turísticos","area":"Empresa","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-07","tipo":"master","titulo":"Máster universitario","nombre":"Organización y Dirección de Eventos","area":"Comunicación","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-08","tipo":"master","titulo":"Máster universitario","nombre":"Periodismo Digital y de Datos","area":"Comunicación","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-09","tipo":"master","titulo":"Máster universitario","nombre":"Relaciones Internacionales","area":"Sociedad","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-10","tipo":"master","titulo":"Máster universitario","nombre":"Análisis de Inteligencia y Ciberinteligencia","area":"Seguridad","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-11","tipo":"master","titulo":"Máster universitario","nombre":"Ciberdelincuencia","area":"Seguridad","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-12","tipo":"master","titulo":"Máster universitario","nombre":"Protección de Datos y Seguridad","area":"Seguridad","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-13","tipo":"master","titulo":"Máster universitario","nombre":"Prevención de Riesgos Laborales y Cumplimiento Normativo","area":"Seguridad","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-14","tipo":"master","titulo":"Máster universitario","nombre":"Computación Cuántica","area":"Tecnología","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-15","tipo":"master","titulo":"Máster universitario","nombre":"Diseño Industrial","area":"Tecnología","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-16","tipo":"master","titulo":"Máster universitario","nombre":"Atención a la Diversidad y Necesidades Educativas Especiales","area":"Educación","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-17","tipo":"master","titulo":"Máster universitario","nombre":"Atención Temprana","area":"Educación","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"},{"ref":"M-18","tipo":"master","titulo":"Máster universitario","nombre":"Desarrollo del Lenguaje y Dificultades de la Comunicación","area":"Educación","modalidad":"Online","idioma":"Español","precio":null,"duracion":null,"creditos_ects":null,"proximo_inicio":null,"url_oficial":null,"estado":"por_validar"}]},"admision":{"_meta":{"fuente":"Normativa pública de admisión, tal como aparece en los prototipos de LINA.","estado":"Por validar con la universidad.","actualizado":"2026-12-04"},"pasos":[{"n":1,"nombre":"Asesoría","resumen":"Cuéntanos qué quieres estudiar","detalle":"Hablas con LINA o con un asesor académico sobre el programa, el acceso que te corresponde y las becas.","lina":"hablas conmigo o con un asesor sobre el programa, tu acceso y las becas."},{"n":2,"nombre":"Documentos y prueba","resumen":"Desde tu casa y gratuita","detalle":"Subes tu documentación de acceso al Portal de Admisiones y haces la prueba de admisión online, gratuita. En algunos másteres hay además entrevista personal o prueba específica.","lina":"subes tu documentación al Portal de Admisiones y haces la prueba de admisión online, gratuita."},{"n":3,"nombre":"Reserva de plaza","resumen":"Asegura tu lugar","detalle":"Si te admiten, recibes la confirmación y reservas tu plaza. Las plazas son limitadas.","lina":"si te admiten, reservas tu lugar."},{"n":4,"nombre":"Matrícula","resumen":"Y empiezan las clases","detalle":"Recibes tus credenciales de estudiante y te matriculas online. El pago va siempre por un enlace seguro.","lina":"recibes tus credenciales y te matriculas online. El pago va siempre por un enlace seguro."}],"requisitos":{"todos":["Solicitud de admisión","Documento de identidad vigente"],"grado":["Título de bachillerato o equivalente"],"master":["Título universitario"],"estudios_fuera_de_espana":["Homologación o equivalencia del título"],"lista_lina":["Solicitud de admisión","Documento de identidad vigente","Para grado: bachillerato o equivalente","Para máster: título universitario","Si estudiaste fuera de España: homologación o equivalencia"]},"becas":{"texto":"Nebrija ofrece becas a estudiantes internacionales de grado y posgrado, junto con distintas instituciones. Cuál aplica depende del país y del programa.","detalle_por_beca":null,"estado":"por_validar"},"cotizacion":{"campos":["nombre","pais","programa","contacto_opcional","autorizacion_datos"],"paises":["Colombia","Ecuador","España","México","Perú","Chile","Argentina","Otro país"],"autorizacion":"Autorizo el tratamiento de mis datos personales conforme a la Ley 1581 de 2012 (Habeas Data) para recibir mi cotización. Puedo conocer, actualizar, rectificar o suprimir mis datos y revocar esta autorización en cualquier momento.","entrega":"Un asesor envía la cotización por escrito."},"sedes":[{"nombre":"Campus Madrid-Princesa","direccion":"C/ Santa Cruz de Marcenado, 27, 28015 Madrid, España"},{"nombre":"Campus de Ciencias de la Vida, La Berzosa","direccion":"Hoyo de Manzanares, Madrid"}],"sitio_oficial":"https://www.nebrija.com"},"intenciones":{"_meta":{"que_es":"Respuestas de LINA por tema. Es la versión que leen las páginas del argumentario (docs/argumentario.md).","como_funciona":"LINA revisa los temas en este orden y responde con el primero que encaja. Las claves se comparan sin tildes ni mayúsculas, y basta con que aparezcan dentro de la pregunta.","excepto":"Frases que no cuentan para ese tema aunque contengan una clave (p. ej. 'recursos humanos' no es pedir un humano).","marcadores":"{titulo} {nombre} {area} {lista} {pasos} {n_masteres} {areas} se rellenan con data/programas.json y data/admision.json.","gestos":"saludo, hablando, escucha, pensando, gracias, aclara, despedida, reposo (son las imágenes lina/*.webp). 'programa' se muestra como hablando, con fichas.","actualizado":"2026-12-04"},"saludo_inicial":"¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. Estoy aquí para ayudarte con lo que necesites. ¿Qué te gustaría saber?","voz":{"que_es":"Cómo elige LINA su voz en el navegador. Busca primero una voz de mujer en español conocida, en este orden de países; si no hay, cualquier voz en español que no sea de hombre. Nunca elige una voz de hombre si hay otra.","paises":["es-CO","es-MX","es-US","es-419","es-ES"],"mujer":["female","mujer","salomé","salome","dalia","paulina","mónica","monica","marisol","soledad","angélica","angelica","isabela","francisca","esperanza","elvira","helena","laura","sabina","lucía","lucia","paloma","ximena","andrea","valentina","catalina","camila","elena","lupe","penélope","penelope","conchita","paola","larissa","google español","google español de estados unidos"],"hombre":["hombre","jorge","diego","juan","carlos","pablo","raúl","raul","álvaro","alvaro","enrique","miguel","tomás","tomas","gonzalo","gerardo","alonso","josé","jose","andrés","andres","eddy","reed","rocko","grandpa"],"mejor_calidad":["natural","neural","online","enhanced","premium","mejorada"]},"temas":[{"id":"persona","claves":["humano","persona","asesor real","hablar con alguien","queja","reclamo","reembolso"],"excepto":["recursos humanos"],"respuesta":"Para eso lo mejor es una persona de nuestro equipo. En esta versión de prueba todavía no hay asesores conectados; cuando el servicio esté activo te conectaré aquí mismo.","gesto":"aclara"},{"id":"identidad","claves":["eres humana","eres una persona","eres real","eres un robot","eres ia"],"respuesta":"Soy LINA, una asistente virtual. No soy una persona, pero puedo orientarte en todo el proceso. ¿Qué te gustaría saber?","gesto":"hablando"},{"id":"programa","tipo":"programa","respuesta":"{titulo} en {nombre}: es online, en español, del área de {area}.\nPrecio, duración y fechas los confirma un asesor según tu caso. ¿Quieres que te explique cómo es la admisión?","respuesta_varios":"Lo tenemos en más de una versión:\n{lista}\n¿Cuál te interesa?","gesto":"programa"},{"id":"precio","claves":["precio","cuesta","costo","valor","cuánto","pago","pagar","financ"],"respuesta":"El precio depende del programa y de las becas que te apliquen, así que prefiero no darte una cifra que no esté confirmada. Un asesor te la da por escrito. Nunca te pediré datos de tarjeta en este chat. ¿Te cuento qué becas hay?","gesto":"aclara"},{"id":"becas","claves":["beca","ayuda","descuento"],"respuesta":"Nebrija ofrece becas para estudiantes internacionales de grado y posgrado, junto con distintas instituciones. Cuál te aplica depende de tu país y del programa. ¿Qué te interesa estudiar?","gesto":"hablando"},{"id":"requisitos","claves":["requisit","documento","papeles","necesito","homolog"],"respuesta":"Necesitas:\n· Solicitud de admisión\n· Documento de identidad vigente\n· Para grado: bachillerato o equivalente\n· Para máster: título universitario\nSi estudiaste fuera de España, también la homologación o equivalencia. ¿Vas a grado o a máster?","gesto":"hablando","tarjeta":"requisitos"},{"id":"admision","claves":["admisión","inscrib","matricul","empezar","postular","aplicar","proceso","pasos"],"respuesta":"Son cuatro pasos, todos online:\n{pasos}\n¿Empezamos por el paso 1? Cuéntame qué quieres estudiar.","gesto":"hablando","tarjeta":"pasos"},{"id":"area","tipo":"area","filtro_master":["máster","maestría","posgrado"],"filtro_grado":["grado","pregrado"],"respuesta":"En {area} tenemos:\n{lista}\n¿Cuál te llama más?","gesto":"programa"},{"id":"grados","claves":["grado","pregrado","carrera"],"lista":"grados","respuesta":"Grados online:\n{lista}\n¿Quieres saber cómo es la admisión?","gesto":"programa"},{"id":"masteres","claves":["máster","maestría","posgrado","postgrado"],"respuesta":"Hay {n_masteres} másteres online en estas áreas: {areas}. ¿Cuál te interesa?","gesto":"programa"},{"id":"online","claves":["online","virtual","distancia","horario","clases"],"respuesta":"Todos estos programas son online y en español. Las clases tienen interacción en directo con el profesor y puedes estudiar desde cualquier país. ¿Qué área te interesa?","gesto":"hablando"},{"id":"historia","claves":["nebrija","historia","quién fue","1492","gramática","elio"],"respuesta":"Elio Antonio de Nebrija, nacido Antonio Martínez de Cala, publicó en 1492 la primera gramática impresa de una lengua europea moderna. La universidad nació en 1995 con su nombre y hoy lleva esa herencia al aula online.","gesto":"hablando"},{"id":"saludo","claves":["hola","buenas","buenos","saludo"],"respuesta":"¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. ¿Qué te gustaría saber?","gesto":"saludo"},{"id":"despedida","claves":["adiós","chao","hasta luego","nos vemos"],"respuesta":"Fue un gusto ayudarte. Aquí estaré cuando quieras volver.","gesto":"despedida"},{"id":"gracias","claves":["gracias"],"respuesta":"Con gusto. Aquí sigo si necesitas algo más.","gesto":"gracias"}],"por_defecto":{"id":"sin_dato","respuesta":"No tengo ese dato confirmado y prefiero no inventarlo. Puedo contarte sobre carreras, admisión, requisitos o becas. ¿Por dónde empezamos?","gesto":"aclara"}}});
 })();
 /* LINA:fin */
-/* BOCA:inicio · Generado con "node scripts/build.js" desde src/boca.js. No editar a mano. */
-// Boca de LINA: mueve la boca sobre la foto mientras habla.
-// Se dibuja en un <canvas> encima de las imágenes de lina/*.webp (560×700): baja el labio
-// inferior y deja ver el interior de la boca, al ritmo de las vocales del texto. Si el
-// navegador avisa de cada palabra que dice (evento "boundary"), el movimiento se ajusta a ella.
-
-// Boca en cada pose, en píxeles de la imagen: comisura izquierda (x1, y1), comisura derecha
-// (x2, y2), yc altura de la línea entre los labios en el centro, h alto de la zona que baja
-// (labio inferior y barbilla).
-const BOCA_POSES = {
-  aclara:    { x1: 312, y1: 266, x2: 362, y2: 252, yc: 263, h: 24 },
-  despedida: { x1: 276, y1: 231, x2: 348, y2: 230, yc: 242, h: 24 },
-  escucha:   { x1: 302, y1: 264, x2: 366, y2: 241, yc: 259, h: 22 },
-  gracias:   { x1: 276, y1: 235, x2: 348, y2: 229, yc: 241, h: 24 },
-  hablando:  { x1: 268, y1: 237, x2: 328, y2: 234, yc: 243, h: 22 },
-  pensando:  { x1: 293, y1: 253, x2: 352, y2: 236, yc: 247, h: 19 },
-  reposo:    { x1: 258, y1: 237, x2: 330, y2: 235, yc: 246, h: 22 },
-  saludo:    { x1: 272, y1: 238, x2: 346, y2: 236, yc: 247, h: 22 }
-};
-
-// Cuánto abre cada letra (0 cerrada, 1 abierta del todo) y cuánto dura, en ms a velocidad 1.
-const BOCA_VOCAL = { a: 1, 'á': 1, o: 0.85, 'ó': 0.85, e: 0.75, 'é': 0.75, i: 0.45, 'í': 0.45, u: 0.4, 'ú': 0.4, 'ü': 0.4, y: 0.4 };
-const BOCA_CERRADA = 'mbp';
-
-// Convierte un texto en una secuencia de cuadros { t, v }: en el ms t la boca abre v.
-// marcas[i] es el ms en que empieza la letra i, para ajustar con los avisos de la voz.
-function planBoca(texto, rate = 1) {
-  const s = String(texto || '').toLowerCase();
-  const r = rate > 0 ? rate : 1;
-  const cuadros = [{ t: 0, v: 0 }], marcas = new Array(s.length + 1);
-  let t = 0;
-  const poner = (v, ms) => { cuadros.push({ t: t + ms * 0.45 / r, v }); t += ms / r; };
-  for (let i = 0; i < s.length; i++) {
-    marcas[i] = t;
-    const c = s[i];
-    if (c in BOCA_VOCAL) poner(BOCA_VOCAL[c], 95);
-    else if (BOCA_CERRADA.includes(c)) poner(0, 70);
-    else if (c === 'f' || c === 'v') poner(0.15, 65);
-    else if (/[0-9]/.test(c)) { poner(0.6, 110); poner(0.2, 80); }
-    else if (/[a-zñç]/.test(c)) poner(0.3, 55);
-    else if (/[.!?¡¿…\n]/.test(c)) poner(0, 380);
-    else if (/[,;:]/.test(c)) poner(0, 220);
-    else if (/\s/.test(c)) poner(0.12, 30);
-    // el resto (comillas, guiones, símbolos) no se pronuncia
-  }
-  marcas[s.length] = t;
-  cuadros.push({ t: t + 80, v: 0 });
-  return { cuadros, marcas, duracion: t + 80 };
-}
-
-// Apertura de la boca en el ms t, interpolando entre cuadros.
-function aperturaBoca(cuadros, t) {
-  if (!cuadros.length || t <= cuadros[0].t) return cuadros.length ? cuadros[0].v : 0;
-  let lo = 0, hi = cuadros.length - 1;
-  if (t >= cuadros[hi].t) return cuadros[hi].v;
-  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cuadros[m].t <= t) lo = m; else hi = m; }
-  const a = cuadros[lo], b = cuadros[hi];
-  return a.v + (b.v - a.v) * ((t - a.t) / ((b.t - a.t) || 1));
-}
-
-// Pose de una imagen a partir de su archivo (…/lina/hablando.webp → hablando).
-function poseDeImagen(img) {
-  const m = img && /(?:^|\/)lina\/([a-z]+)\.webp/.exec(img.currentSrc || img.src || '');
-  return m && BOCA_POSES[m[1]] ? m[1] : null;
-}
-
-// canvas: el lienzo encima de las fotos (560×700, mismo CSS que ellas).
-// imagenVisible(): la <img> que se ve ahora.
-function crearBoca(canvas, imagenVisible) {
-  const quieta = { hablar() {}, parar() {}, mostrar() {} };
-  if (!canvas || !canvas.getContext || typeof document === 'undefined') return quieta;
-  if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return quieta;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return quieta;
-  const tmp = document.createElement('canvas'), tctx = tmp.getContext('2d');
-  let plan = null, inicio = 0, desfase = 0, abre = 0, raf = 0, sucio = false, activo = null, arranque = 0;
-
-  const limpiar = () => { if (sucio) { ctx.clearRect(0, 0, canvas.width, canvas.height); sucio = false; } };
-  const dibujar = v => {
-    const img = imagenVisible(), pose = poseDeImagen(img);
-    limpiar();
-    if (!pose || !img.complete || !img.naturalWidth || v < 0.02) return;
-    const p = BOCA_POSES[pose], k = img.naturalWidth / 560, pad = 4 * k, h = p.h * k;
-    const x1 = p.x1 * k, x2 = p.x2 * k, a = (x2 - x1) / 2, w = Math.ceil(x2 - x1);
-    // línea entre los labios: parábola por las dos comisuras y el centro
-    const t = (p.y2 - p.y1) / 2 * k, q = ((p.y1 + p.y2) / 2 - p.yc) * k, yc = p.yc * k;
-    const linea = u => yc + t * u + q * u * u;
-    const arriba = Math.floor(Math.min(p.y1, p.y2, p.yc) * k - pad), H = Math.ceil(Math.max(p.y1, p.y2, p.yc) * k + h - arriba);
-    const d = Math.min(h * 0.32, 7 * k) * v;
-    if (tmp.width !== w || tmp.height !== H) { tmp.width = w; tmp.height = H; } else tctx.clearRect(0, 0, w, H);
-    tctx.globalCompositeOperation = 'source-over';
-    tctx.drawImage(img, x1, arriba, w, H, 0, 0, w, H);
-    // cuánto baja el labio en cada columna: lo más en el centro, nada en las comisuras
-    const paso = Math.max(1, Math.round(k)), cols = Math.ceil(w / paso), corte = [], baja = [];
-    for (let i = 0; i <= cols; i++) {
-      const u = Math.min(1, (i * paso - a) / a), uu = Math.min(1, Math.abs(u) / 0.95);
-      corte[i] = linea(u) - arriba; baja[i] = d * Math.pow(1 - uu * uu, 1.3);
-    }
-    // interior de la boca, con forma de lente
-    const g = tctx.createLinearGradient(0, yc - arriba, 0, yc - arriba + d + 1);
-    g.addColorStop(0, '#2a0b0d'); g.addColorStop(1, '#5a1e20');
-    tctx.fillStyle = g;
-    tctx.beginPath(); tctx.moveTo(0, corte[0] - 0.5);
-    for (let i = 1; i <= cols; i++) tctx.lineTo(i * paso, corte[i] - 0.5);
-    for (let i = cols; i >= 0; i--) tctx.lineTo(i * paso, corte[i] + baja[i] + 0.5);
-    tctx.closePath(); tctx.fill();
-    // labio de abajo y barbilla, más abajo columna a columna
-    for (let i = 0; i < cols; i++) {
-      const dd = (baja[i] + baja[i + 1]) / 2, cw = Math.min(paso, w - i * paso), c = (corte[i] + corte[i + 1]) / 2;
-      if (dd > 0.05) tctx.drawImage(img, x1 + i * paso, arriba + c, cw, h, i * paso, c + dd, cw, h - dd);
-    }
-    // bordes suaves para que se funda con la cara
-    tctx.globalCompositeOperation = 'destination-in';
-    tctx.save();
-    tctx.translate(a, H / 2); tctx.scale(1, H * 0.62 / a);
-    const m = tctx.createRadialGradient(0, 0, a * 0.7, 0, 0, a);
-    m.addColorStop(0, '#000'); m.addColorStop(1, 'rgba(0,0,0,0)');
-    tctx.fillStyle = m; tctx.fillRect(-a, -a, 2 * a, 2 * a);
-    tctx.restore();
-    if (canvas.width !== img.naturalWidth) { canvas.width = img.naturalWidth; canvas.height = img.naturalHeight; }
-    ctx.drawImage(tmp, x1, arriba);
-    sucio = true;
-  };
-  const cuadro = ahora => {
-    raf = 0;
-    const objetivo = plan && inicio ? aperturaBoca(plan.cuadros, ahora - inicio + desfase) : 0;
-    abre += (objetivo - abre) * (objetivo > abre ? 0.55 : 0.35);
-    dibujar(abre);
-    if (plan || abre > 0.02) raf = requestAnimationFrame(cuadro);
-    else { abre = 0; limpiar(); }
-  };
-  const correr = () => { if (!raf) raf = requestAnimationFrame(cuadro); };
-  const empezar = () => { clearTimeout(arranque); if (!inicio) { inicio = performance.now(); desfase = 0; } correr(); };
-  const parar = () => { clearTimeout(arranque); plan = null; activo = null; inicio = 0; correr(); };
-
-  // u: el SpeechSynthesisUtterance que va a decir LINA (llamar antes de speechSynthesis.speak).
-  const hablar = u => {
-    parar();
-    if (!u) return;
-    activo = u;
-    plan = planBoca(u.text, u.rate);
-    const mio = f => e => { if (activo === u) f(e); };
-    u.addEventListener('start', mio(empezar));
-    u.addEventListener('boundary', mio(e => {
-      empezar();
-      const t = plan.marcas[Math.min(e.charIndex || 0, plan.marcas.length - 1)];
-      if (t != null) desfase = t - (performance.now() - inicio);
-    }));
-    u.addEventListener('end', mio(parar));
-    u.addEventListener('error', mio(parar));
-    // si la voz no avisa de que empezó, se arranca igual
-    arranque = setTimeout(() => { if (activo === u) empezar(); }, 900);
-  };
-  return { hablar, parar, mostrar: v => dibujar(v) };
-}
-/* BOCA:fin */
 </script>
 <script>
 {
@@ -588,10 +439,10 @@ function crearBoca(canvas, imagenVisible) {
  const arch = $('arch'), say = $('say'), you = $('you'), hint = $('hint'), toastEl = $('toast');
  const ALT = { saludo: 'saludando', hablando: 'explicando', escucha: 'escuchando', pensando: 'pensando', gracias: 'agradecida', aclara: 'aclarando una duda', despedida: 'despidiéndose', reposo: 'sonriendo' };
  let front = $('imgA'), back = $('imgB'), cur = 'saludo', idleT;
- const boca = crearBoca($('boca'), () => front);
+ let lastSwap = 0;
  const setState = st => {
   if (st === 'programa') st = 'hablando';
-  if (st === cur) return; cur = st;
+  if (st === cur) return; cur = st; lastSwap = Date.now();
   back.onload = () => { back.style.opacity = 1; front.style.opacity = 0; back.alt = 'LINA, asistente virtual, ' + ALT[st]; back.removeAttribute('aria-hidden'); front.alt = ''; front.setAttribute('aria-hidden', 'true'); [front, back] = [back, front]; };
   back.src = 'lina/' + st + '.webp';
  };
@@ -642,7 +493,6 @@ function crearBoca(canvas, imagenVisible) {
    const u = new SpeechSynthesisUtterance(plain);
    u.lang = esVoice ? esVoice.lang : 'es-ES'; if (esVoice) u.voice = esVoice; u.rate = prefs.rate;
    u.onend = endTalk; u.onerror = endTalk;
-   boca.hablar(u);
    speechSynthesis.speak(u);
   } catch (e) { endTalk(); }
  };
@@ -750,7 +600,7 @@ function crearBoca(canvas, imagenVisible) {
   const lab = i => i < perfil.paso ? 'Hecho' : i === perfil.paso ? 'Estás aquí' : 'Pendiente';
   shBody.innerHTML = `<p class="trial">Versión de prueba: tu avance no se guarda. En la versión real, aquí verás el estado de tu solicitud.</p>
    ${perfil.programa ? `<p style="margin:0 0 12px;font-size:16px">${esc(T('Tu programa: '))}<strong>${esc(perfil.programa)}</strong></p>` : ''}
-   <ol class="tl2">${PASOS.map(([t, d], i) => `<li class="${st(i)}"><em>${T(lab(i))}</em><strong>${['I','II','III','IV'][i]} · ${esc(t)}</strong><p>${esc((x => x.charAt(0).toUpperCase() + x.slice(1))(T(d)))}</p>${i === perfil.paso ? `<div class="rowB">${i === 0 ? `<button type="button" class="btnL" data-go="cotizacion">Pedir cotización</button>` : ''}<button type="button" class="btnG" data-step="${i}">Marcar como hecho (prueba)</button></div>` : ''}</li>`).join('')}</ol>
+   <ol class="tl2">${PASOS.map(([t, d], i) => `<li class="${st(i)}"><em>${T(lab(i))}</em><strong>${['I','II','III','IV'][i]} · ${esc(t)}</strong><p>${esc((x => x.charAt(0).toUpperCase() + x.slice(1))(T(d)))}</p>${i === 3 ? `<div class="rowB"><button type="button" class="btnL" data-pago>Forma de pago</button></div>` : ''}${i === perfil.paso ? `<div class="rowB">${i === 0 ? `<button type="button" class="btnL" data-go="cotizacion">Pedir cotización</button>` : ''}<button type="button" class="btnG" data-step="${i}">Marcar como hecho (prueba)</button></div>` : ''}</li>`).join('')}</ol>
    ${perfil.paso >= 4 ? `<p class="summary">${esc(T('¡Completaste los cuatro pasos de prueba! En la versión real, aquí recibirías tu bienvenida.'))}</p>` : ''}
    <div class="rowB"><button type="button" class="btnG" data-go="asesor">Hablar con un asesor</button></div>`;
  };
@@ -816,6 +666,8 @@ function crearBoca(canvas, imagenVisible) {
   if (b.dataset.act === 'asesor') { openSheet('asesor'); lina(`Entiendo${perfil.nombre ? ', ' + perfil.nombre : ''}. Para darte la mejor respuesta te voy a conectar con una persona de nuestro equipo.`, 'aclara'); return; }
   ask(QA[b.dataset.act]); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
  });
+ shBody.addEventListener('click', e => { if (!e.target.closest('[data-pago]')) return; try { if (parent.abrirPagos) { parent.abrirPagos(); return; } } catch (x) {} toast('Pagos: próximamente.'); });
+ $('ajBtn').addEventListener('click', () => openSheet('ajustes'));
  document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = b.dataset.tab;
@@ -823,6 +675,7 @@ function crearBoca(canvas, imagenVisible) {
   else if (t === 'programas') openSheet('programas');
   else if (t === 'lina') openSheet('chat');
   else if (t === 'ajustes') openSheet('ajustes');
+  else if (t === 'mensajes') openSheet('asesor');
   else if (t === 'proceso') openSheet('proceso');
  });
 
@@ -866,6 +719,40 @@ function crearBoca(canvas, imagenVisible) {
  if (prefs.trato === 'usted') { say.textContent = T(SALUDO); H[0].text = say.textContent; }
  requestAnimationFrame(() => say.classList.toggle('more', say.scrollHeight > say.clientHeight + 4));
  toIdle();
+ /* Parpadeo de LINA, como Peter: párpados sobre la foto de cada gesto */
+ {
+  const L = $('imgL');
+  Object.keys(ALT).forEach(k => { const i = new Image(); i.src = 'lina/lids-' + k + '.png'; });
+  const cerrar = ms => { L.src = 'lina/lids-' + cur + '.png'; L.style.opacity = 1; setTimeout(() => { L.style.opacity = 0; }, ms); };
+  const parpadeo = () => {
+   if (!document.hidden && !reduce && Date.now() - lastSwap > 800 && !document.getElementById('boot')) {
+    cerrar(130);
+    if (Math.random() < 0.18) setTimeout(() => cerrar(110), 260);
+   }
+   setTimeout(parpadeo, 2600 + Math.random() * 3400);
+  };
+  setTimeout(parpadeo, 2000);
+ }
+ /* Sin movimiento: LINA muestra sus gestos una vez y la app vuelve a la portada (logo dinámico) */
+ {
+  const ESPERA = 15000, PASO = 1800; /* mismo tiempo en las tres apps: 15 s quieta + 8 gestos x 1,8 s = unos 30 s hasta volver al logo */
+  const GESTOS = ['saludo', 'hablando', 'escucha', 'pensando', 'aclara', 'gracias', 'reposo', 'despedida'];
+  let tIdle = null, tRot = null, rotando = false;
+  const ocupado = () => !!document.getElementById('boot') || !!mode || arch.classList.contains('talk') || arch.classList.contains('listen') || document.hidden || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.value);
+  const parar = () => { clearTimeout(tRot); if (rotando) { rotando = false; setState('reposo'); } };
+  const volver = () => { try { speechSynthesis.cancel(); } catch (x) {} location.reload(); };
+  const rotar = (i = 0) => {
+   if (ocupado()) { parar(); armar(); return; }
+   if (i === 0) rotando = true;
+   if (i < GESTOS.length) { setState(GESTOS[i]); tRot = setTimeout(() => rotar(i + 1), PASO); return; }
+   rotando = false; volver();
+  };
+  const armar = () => { clearTimeout(tIdle); tIdle = setTimeout(() => { if (ocupado()) armar(); else rotar(0); }, ESPERA); };
+  const actividad = () => { parar(); armar(); };
+  ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll', 'input'].forEach(ev => addEventListener(ev, actividad, { passive: true, capture: true }));
+  document.addEventListener('visibilitychange', actividad);
+  armar();
+ }
 }
 </script>
 <style>
@@ -929,6 +816,31 @@ function crearBoca(canvas, imagenVisible) {
 #boot #bDoor .wArch{width:100%!important;aspect-ratio:auto!important;border:0!important;padding:0!important;border-radius:0!important;background:none!important;align-self:stretch!important}
 #boot #bDoor .wArch img{inset:0 0 0 4%!important;width:92%!important;height:100%!important;object-fit:cover!important;object-position:50% 4%!important;border-radius:18px!important;border-radius:0!important;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 #boot #bDoor canvas{z-index:3!important}
+#ajBtn{margin-left:-4px}
+
+/* Barra inferior: Inicio · Teclado · Micrófono · Repetir · Mensajes */
+.tabs ul{overflow:visible}
+.tabs .tb{width:100%;min-height:62px;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:13px var(--body);color:var(--sepia);cursor:pointer}
+.tabs .tb[aria-pressed=true]{color:var(--gold2)}
+.tabs .micli{display:flex;justify-content:center;align-items:flex-start}
+.tabs #mic{width:78px!important;height:78px!important;min-height:0;margin-top:-30px;display:block;padding:0}
+.tabs #mic svg.wax{width:100%;height:100%}
+.tabs #mic .glyph{top:50%;width:30px;height:30px}
+.tabs #mic .ml{position:absolute;left:50%;bottom:-14px;transform:translateX(-50%);font:13px var(--body);color:var(--gold2);white-space:nowrap}
+.hint{display:none!important}
+.first .ctrl{padding:0!important;min-height:0!important}
+/* Escenario más grande y diálogo más abajo */
+.app:not(.typing) .arch{aspect-ratio:auto!important;width:min(calc(100vw - 24px),460px)!important;height:calc(100svh - 205px)!important;max-height:720px}
+.kb{margin-bottom:38px!important}
+.app.typing .arch{aspect-ratio:auto!important;width:min(calc(100vw - 24px),460px)!important;height:calc(100svh - 205px)!important;max-height:720px}
+.app.typing .kb{position:fixed!important;left:max(16px,calc(50vw - 222px));right:max(16px,calc(50vw - 222px));bottom:calc(112px + env(safe-area-inset-bottom));z-index:7;margin:0!important;width:auto!important;max-width:none!important}
+.app.typing .kb input{min-width:0}
+.app.typing .caps{padding-bottom:62px!important}
+.app.typing .say{font-size:19px!important}
+.caps{padding-bottom:2px!important}
+
+/* LINA del mismo tamaño que en la entrada: foto completa a lo ancho, sin recortar los lados */
+.arch img{object-fit:contain!important;object-position:50% 0!important;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
 </style>
 <div id="boot" role="dialog" aria-modal="true" aria-label="Inicio de la app">
  <div class="st" id="bLogo">
@@ -957,6 +869,37 @@ function crearBoca(canvas, imagenVisible) {
   <div class="wBot"><button id="bEnter" type="button">Entrar con LINA<span class="bar" aria-hidden="true"></span></button></div>
  </div>
 </div>
+<script>/* Sonido del logo dinamico (sintetizado, sin archivos). Volumen general: VOL (0 = silencio, 1 = maximo) */
+window.linaSonido = (() => {
+ const VOL = 0.35;
+ let ctx = null, out = null;
+ const get = () => {
+  try {
+   if (!ctx) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null; ctx = new C(); out = ctx.createGain(); out.gain.value = VOL; out.connect(ctx.destination); }
+   if (ctx.state === 'suspended') ctx.resume();
+   return ctx;
+  } catch (e) { return null; }
+ };
+ const tone = (at, f, dur, g = .25, type = 'sine', f2) => {
+  const c = get(); if (!c) return; const t = c.currentTime + at;
+  const o = c.createOscillator(), v = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .012); v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(v); v.connect(out); o.start(t); o.stop(t + dur + .05);
+ };
+ const whoosh = (at, dur = .7, g = .22, f1 = 300, f2 = 3200) => {
+  const c = get(); if (!c) return; const t = c.currentTime + at;
+  const n = c.createBuffer(1, Math.ceil(c.sampleRate * dur), c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = c.createBufferSource(), bp = c.createBiquadFilter(), v = c.createGain(); s.buffer = n; bp.type = 'bandpass'; bp.Q.value = 1.4;
+  bp.frequency.setValueAtTime(f1, t); bp.frequency.exponentialRampToValueAtTime(f2, t + dur * .8);
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + dur * .45); v.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  s.connect(bp); bp.connect(v); v.connect(out); s.start(t); s.stop(t + dur);
+ };
+ const bell = (at, f, g = .2, dur = 2.2) => { tone(at, f, dur, g, 'sine'); tone(at, f * 2.01, dur * .6, g * .35, 'sine'); tone(at, f * 3.02, dur * .35, g * .15, 'triangle'); };
+ const chime = (at, g = .2) => { [1046.5, 1318.5, 1568, 2093].forEach((f, i) => bell(at + i * .11, f, g * (1 - i * .12))); for (let i = 0; i < 8; i++) tone(at + .35 + i * .07, 2600 + Math.random() * 1800, .25, .05, 'sine'); };
+ const running = () => !!(get() && ctx.state === 'running');
+ return { get, tone, whoosh, bell, chime, running };
+})();
+</script>
 <script>
 {
  const $ = id => document.getElementById(id);
@@ -975,6 +918,8 @@ function crearBoca(canvas, imagenVisible) {
   if (stage === 'door' || finished) return; stage = 'door';
   try { $('bVideo').pause(); } catch (e) {}
   $('bVid').hidden = true; const d = $('bDoor'); d.hidden = false;
+  /* Campanitas cuando aparece LINA (las mismas de Casa Dental) */
+  try { const S = window.linaSonido; if (S && S.get()) { S.chime(.15, .22); S.tone(.15, 523.25, 2.4, .12); S.tone(.15, 784, 2.4, .08); } } catch (e) {}
   requestAnimationFrame(() => d.classList.add('on'));
   $('bEnter').focus({ preventScroll: true });
   doorT = setTimeout(finish, 3600);
@@ -996,7 +941,7 @@ function crearBoca(canvas, imagenVisible) {
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
   if (reduce) { door(); return; }
   $('bLogo').hidden = true; $('bVid').hidden = false; $('bSkip').focus({ preventScroll: true });
-  const v = $('bVideo'); v.muted = false;
+  const v = $('bVideo'); v.muted = false; v.volume = 0.35; /* volumen del logo dinámico: 0 = silencio, 1 = máximo */
   v.addEventListener('ended', () => setTimeout(door, 400));
   v.addEventListener('error', door);
   const p = v.play();
