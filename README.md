@@ -56,6 +56,8 @@ Límites: 20 MB por archivo (15 MB para Word, Excel y audio); LINA lee hasta 90 
 | App LINA | `paginas/app/index.html` | https://claude.ai/artifact/1ThJpwegAYjjv9vP3YUcig |
 | App LINA en celular | `paginas/celular/app.html` | https://claude.ai/artifact/7hs72nhdaR5ps8LJ5d7Zwn |
 
+La app en celular usa además `buzon.js` (mensajes entre apps) y `pagos.js` (sección de pagos, con espacios simulados); se publican junto a `app.html`. Su parpadeo usa las imágenes `lina/lids-*.png` del prototipo.
+
 Las imágenes y el video de LINA están en los prototipos, no en este repo.
 
 > El proyecto MARE (Peter, asesor virtual) está en su propio repositorio: [jairosorio/mare-peter](https://github.com/jairosorio/mare-peter).
