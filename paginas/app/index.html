@@ -1004,7 +1004,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  const noMic = why => {
   listening = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen');
   toast(why); openKb(true); setState('aclara');
-  show(say, T('Aquí no puedo escucharte, pero escríbeme y te respondo con mi voz.'));
+  show(say, T(why) + ' ' + T('Mientras tanto, escríbeme y te respondo con mi voz.'));
  };
  const stopListen = () => { if (rec) try { rec.stop(); } catch (e) {} };
  /* Dictado de Claude: funciona dentro de la vista de Claude (Chrome, Edge o la app de escritorio) */
@@ -1045,13 +1045,14 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   rec.onstart = () => { listening = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); setState('escucha'); hint.textContent = 'Te escucho… toca el sello para terminar'; you.innerHTML = '<b>Tú</b>…'; };
   rec.onresult = e => { heard = [...e.results].map(r => r[0].transcript).join(' '); you.innerHTML = '<b>Tú</b>' + esc(heard); };
   rec.onerror = e => {
-   const por = { 'not-allowed': 'no tengo permiso para usar el micrófono. Toque el candadito junto a la dirección, ponga Micrófono en «Permitir» y recargue', 'service-not-allowed': 'este navegador no deja usar el reconocimiento de voz. Ábrame en Chrome', 'audio-capture': 'no encuentro el micrófono del aparato', 'network': 'el reconocimiento de voz necesita internet y no hay conexión' }[e.error];
-   if (por) noMic('No puedo escucharte: ' + por + '. (' + e.error + ')');
+   rec._err = true;
+   const por = { 'not-allowed': 'no tengo permiso para usar el micrófono. Toque el candadito junto a la dirección, ponga Micrófono en «Permitir» y recargue', 'service-not-allowed': 'este navegador no deja usar el reconocimiento de voz. Ábrame en Chrome', 'audio-capture': 'no encuentro el micrófono del aparato', 'network': 'el reconocimiento de voz necesita internet y no hay conexión', 'language-not-supported': 'el celular no tiene el reconocimiento de voz en español. Instale o actualice la app «Google»' }[e.error];
+   if (por) noMic('No puedo escucharte: ' + por + '. (Código: ' + e.error + ')');
    else if (e.error === 'no-speech') toast('No te escuché. Toca el sello y vuelve a intentarlo.');
    else if (e.error !== 'aborted') toast('El micrófono falló (' + e.error + '). Toca el sello y vuelve a intentarlo.');
   };
-  rec.onend = () => { const was = listening; listening = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = 'Toca el sello y háblale a LINA'; if (was && heard.trim()) ask(heard); };
-  try { rec.start(); } catch (e) { noMic('No pude abrir el micrófono. Escríbeme y te respondo.'); return; }
+  rec.onend = () => { const was = listening; if (!was && !rec._err && kb.hidden) { noMic('El reconocimiento de voz se cerró sin escucharme. (Código: sin-inicio)'); return; } listening = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = 'Toca el sello y háblale a LINA'; if (was && heard.trim()) ask(heard); };
+  try { rec.start(); } catch (e) { noMic('No pude abrir el micrófono (' + (e && e.name || 'error') + ').'); return; }
   /* Si Chrome está pidiendo permiso, se espera a que la persona conteste */
   const vigia = () => setTimeout(() => { if (!listening && rec && !heard) { try { rec.abort(); } catch (e) {} if (kb.hidden) noMic('El micrófono no respondió. Revise que Chrome tenga permiso de micrófono y vuelva a tocar el sello, o escríbeme.'); } }, 15000);
   try { navigator.permissions.query({ name: 'microphone' }).then(r => { if (r.state !== 'prompt') vigia(); }, vigia); } catch (e) { vigia(); }
