@@ -10,6 +10,7 @@ LINA, asistente virtual de la Universidad Nebrija. El proyecto viene de Claude C
 - [`src/lina.js`](src/lina.js): el cerebro de LINA. Lee los tres archivos de datos; no lleva datos dentro.
 - [`src/lectores.js`](src/lectores.js) y [`src/archivos-app.js`](src/archivos-app.js): adjuntar archivos en la app (leer PDF, Word, Excel e imágenes; guardar archivos y conversación).
 - [`src/boca.js`](src/boca.js): la boca animada de LINA, que se mueve mientras habla.
+- [`src/parpadeo.js`](src/parpadeo.js): el parpadeo de LINA (usa las imágenes `lina/lids-*.png` de los prototipos).
 - [`paginas/`](paginas): las tres páginas (web, app y app en celular), listas para publicar.
 
 Todos los datos están **por validar con la universidad**. Los campos en `null` (precio, duración, créditos, inicio, enlace) los confirma un asesor; LINA no los inventa.
@@ -27,6 +28,12 @@ Todos los datos están **por validar con la universidad**. Los campos en `null` 
 4. Publica las páginas de `paginas/` en sus prototipos.
 
 Cada página lleva el cerebro y los datos dentro, entre las marcas `LINA:inicio` y `LINA:fin`. Ese tramo lo escribe `npm run build`: no se edita a mano.
+
+## La voz de LINA
+LINA habla como mujer colombiana. Usa la voz del navegador de quien la escucha: busca primero una voz de Colombia, luego de Latinoamérica y, solo si no hay otra, de España. Nunca usa voz de hombre.
+
+- En **Microsoft Edge** (Windows) hay voz colombiana de mujer, Salomé: ahí suena con acento colombiano.
+- En **Chrome** y en **Safari** normalmente no hay voz colombiana: LINA usa una voz latinoamericana de mujer (de México o Estados Unidos).
 
 ## La boca de LINA
 Cuando LINA habla en voz alta, su boca se mueve sobre la foto en las tres páginas. Se abre con las vocales (más con la «a», menos con la «i» y la «u»), se cierra con la m, la b, la p y en las pausas, y se ajusta palabra a palabra con la voz del navegador. Funciona en las 8 poses (`lina/*.webp`).
@@ -56,7 +63,9 @@ Límites: 20 MB por archivo (15 MB para Word, Excel y audio); LINA lee hasta 90 
 | App LINA | `paginas/app/index.html` | https://claude.ai/artifact/1ThJpwegAYjjv9vP3YUcig |
 | App LINA en celular | `paginas/celular/app.html` | https://claude.ai/artifact/7hs72nhdaR5ps8LJ5d7Zwn |
 
-La app en celular usa además `buzon.js` (mensajes entre apps) y `pagos.js` (sección de pagos, con espacios simulados); se publican junto a `app.html`. Su parpadeo usa las imágenes `lina/lids-*.png` del prototipo.
+La app en celular usa además `buzon.js` (mensajes entre apps) y `pagos.js` (sección de pagos, con espacios simulados); se publican junto a `app.html`.
+
+Las tres páginas parpadean con las imágenes `lina/lids-*.png` (párpados cerrados de cada pose), que deben estar publicadas en cada prototipo.
 
 Las imágenes y el video de LINA están en los prototipos, no en este repo.
 

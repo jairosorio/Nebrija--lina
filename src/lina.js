@@ -62,15 +62,18 @@ function crearLina(DATA) {
     return { texto: I.por_defecto.respuesta, gesto: I.por_defecto.gesto, tema: I.por_defecto.id, programas: [] };
   };
 
-  // Voz de mujer en español: conocida y de mejor calidad primero, por país; nunca de hombre si hay otra.
+  // Voz de mujer con acento colombiano: primero Colombia, luego Latinoamérica y España al final.
+  // Dentro de cada grupo, voz de mujer conocida y de mejor calidad primero. Nunca de hombre si hay otra.
   const V = I.voz || { paises: [], mujer: [], hombre: [], mejor_calidad: [] };
+  const ACENTO = V.paises[0] || 'es-CO';
   const elegirVoz = voces => {
     const es = (voces || []).filter(x => /^es([-_]|$)/i.test(x.lang));
     if (!es.length) return null;
     const n = x => norm(x.name);
     const esta = (x, lista) => lista.some(w => n(x).includes(norm(w)));
     const pais = x => { const i = V.paises.findIndex(p => x.lang.replace('_', '-').toLowerCase() === p.toLowerCase()); return i < 0 ? V.paises.length : i; };
-    const puntos = x => (esta(x, V.mujer) ? 0 : 100) + (esta(x, V.mejor_calidad) ? 0 : 10) + pais(x);
+    const grupo = x => { const l = x.lang.replace('_', '-').toLowerCase(); return l === ACENTO.toLowerCase() ? 0 : (l === 'es' || l === 'es-es') ? 2 : 1; };
+    const puntos = x => grupo(x) * 1000 + (esta(x, V.mujer) ? 0 : 100) + (esta(x, V.mejor_calidad) ? 0 : 10) + pais(x);
     const ok = es.filter(x => !esta(x, V.hombre));
     if (!ok.length) return null;
     return ok.slice().sort((a, b) => puntos(a) - puntos(b))[0];
@@ -79,6 +82,6 @@ function crearLina(DATA) {
   const brain = raw => responder(raw).texto;
   const stateFor = q => responder(q).gesto;
 
-  return { DATA, P, kind, AREAS, STEPS, norm, list, findProg, HANDOFF, responder, brain, stateFor, SALUDO: I.saludo_inicial, admision, elegirVoz };
+  return { DATA, P, kind, AREAS, STEPS, norm, list, findProg, HANDOFF, responder, brain, stateFor, SALUDO: I.saludo_inicial, admision, elegirVoz, ACENTO };
 }
 if (typeof module !== 'undefined' && module.exports) module.exports = { crearLina };

@@ -81,6 +81,15 @@ test('voz de mujer', () => {
   assert.strictEqual(elegir([v('Google español', 'es-ES'), v('Google US English', 'en-US')]), 'Google español');
   // Voz desconocida antes que una de hombre
   assert.strictEqual(elegir([v('Raúl', 'es-MX'), v('Voz 1', 'es-MX')]), 'Voz 1');
+  // Acento colombiano: una voz de Colombia gana aunque otra de España sea de mejor calidad
+  assert.strictEqual(elegir([v('Microsoft Elvira Online (Natural) - Spanish (Spain)', 'es-ES'), v('Microsoft Salome - Spanish (Colombia)', 'es-CO')]), 'Microsoft Salome - Spanish (Colombia)');
+  assert.strictEqual(elegir([v('Mónica', 'es-ES'), v('Voz 2', 'es_CO')]), 'Voz 2');
+  // Sin Colombia: Latinoamérica antes que España
+  assert.strictEqual(elegir([v('Google español', 'es-ES'), v('Google español de Estados Unidos', 'es-US')]), 'Google español de Estados Unidos');
+  assert.strictEqual(elegir([v('Mónica', 'es-ES'), v('Paulina', 'es-MX')]), 'Paulina');
+  // En Colombia, nunca voz de hombre si hay otra
+  assert.strictEqual(elegir([v('Microsoft Gonzalo Online (Natural) - Spanish (Colombia)', 'es-CO'), v('Paulina', 'es-MX')]), 'Paulina');
+  assert.strictEqual(LINA.ACENTO, 'es-CO');
   // Solo hombres o sin español: no elige (no forzamos voz de hombre)
   assert.strictEqual(LINA.elegirVoz([v('Jorge', 'es-ES'), v('Diego', 'es-AR')]), null);
   assert.strictEqual(LINA.elegirVoz([v('Samantha', 'en-US')]), null);

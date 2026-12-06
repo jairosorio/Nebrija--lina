@@ -9,17 +9,23 @@
   },
   "saludo_inicial": "¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. Estoy aquí para ayudarte con lo que necesites. ¿Qué te gustaría saber?",
   "voz": {
-    "que_es": "Cómo elige LINA su voz en el navegador. Busca primero una voz de mujer en español conocida, en este orden de países; si no hay, cualquier voz en español que no sea de hombre. Nunca elige una voz de hombre si hay otra.",
+    "que_es": "Cómo elige LINA su voz en el navegador. Habla como mujer colombiana: busca primero una voz de Colombia (es-CO), luego de Latinoamérica y, solo si no hay otra, de España. Dentro de cada grupo prefiere una voz de mujer conocida y de mejor calidad. Nunca elige una voz de hombre si hay otra. Si el equipo no tiene ninguna voz en español, pide al navegador «es-CO».",
     "paises": [
       "es-CO",
+      "es-419",
       "es-MX",
       "es-US",
-      "es-419",
+      "es-VE",
+      "es-EC",
+      "es-PE",
       "es-ES"
     ],
     "mujer": [
       "female",
       "mujer",
+      "manuela",
+      "sofia",
+      "sofía",
       "salomé",
       "salome",
       "dalia",
