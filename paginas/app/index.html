@@ -1007,10 +1007,37 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   show(say, T('Aquí no puedo escucharte, pero escríbeme y te respondo con mi voz.'));
  };
  const stopListen = () => { if (rec) try { rec.stop(); } catch (e) {} };
+ /* Dictado de Claude: funciona dentro de la vista de Claude (Chrome, Edge o la app de escritorio) */
+ let dict = null, dictNo = false, dictOn = false, dictFinal = '';
+ const escuchando = () => { listening = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); setState('escucha'); hint.textContent = 'Te escucho… toca el sello para terminar'; you.innerHTML = '<b>Tú</b>…'; };
+ const terminar = () => { const was = listening; listening = false; dictOn = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = 'Toca el sello y háblale a LINA'; if (was && heard.trim()) ask(heard); else if (was) setState('reposo'); };
+ if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('dictation').then(d => {
+   if (!d) return;
+   dict = d;
+   d.onPartial(({ text }) => { heard = (dictFinal + ' ' + (text || '')).trim(); you.innerHTML = '<b>Tú</b>' + esc(heard); });
+   d.onFinal(({ text }) => { dictFinal = (dictFinal + ' ' + (text || '')).trim(); heard = dictFinal; you.innerHTML = '<b>Tú</b>' + esc(heard); });
+   d.onState(({ state }) => { if (!dictOn) return; if (state === 'listening') escuchando(); else if (state === 'idle') terminar(); });
+  }).catch(() => {});
+ }
+ const porDictado = () => {
+  dictOn = true; dictFinal = ''; heard = '';
+  let p;
+  try { p = dict.start(); } catch (e) { p = Promise.reject(e); }
+  Promise.resolve(p).catch(e => {
+   dictOn = false; listening = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen');
+   const why = String((e && (e.code || e.reason || e.message)) || e);
+   if (/not_granted/.test(why)) { dictNo = true; noMic('No me diste permiso para escucharte. Escríbeme y te respondo con mi voz.'); }
+   else if (/dismissed/.test(why)) toast('Toca el sello otra vez y dale «Permitir» para hablarme.');
+   else noMic('No pude abrir el micrófono. Escríbeme y te respondo.');
+  });
+ };
  mic.addEventListener('click', () => {
   try { speechSynthesis.cancel(); } catch (e) {}
   arch.classList.remove('talk');
+  if (dictOn) { if (listening) { try { Promise.resolve(dict.stop()).catch(() => {}); } catch (e) {} } return; }
   if (listening) { stopListen(); return; }
+  if (dict && !dictNo) { porDictado(); return; }
   if (!SR) { noMic('Tu navegador no permite hablarme por voz. Prueba con Chrome, o escríbeme aquí.'); return; }
   rec = new SR();
   rec.lang = /^es/i.test(navigator.language) ? navigator.language : LINA.ACENTO;
