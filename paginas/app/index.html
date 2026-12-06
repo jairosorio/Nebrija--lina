@@ -1038,19 +1038,23 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (dictOn) { if (listening) { try { Promise.resolve(dict.stop()).catch(() => {}); } catch (e) {} } return; }
   if (listening) { stopListen(); return; }
   if (dict && !dictNo) { porDictado(); return; }
-  if (!SR) { noMic('Tu navegador no permite hablarme por voz. Prueba con Chrome, o escríbeme aquí.'); return; }
+  if (!SR) { noMic('Este navegador no tiene reconocimiento de voz. Ábrame en Google Chrome, o escríbeme aquí.'); return; }
   rec = new SR();
   rec.lang = /^es/i.test(navigator.language) ? navigator.language : LINA.ACENTO;
   rec.interimResults = true; rec.maxAlternatives = 1; heard = '';
   rec.onstart = () => { listening = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); setState('escucha'); hint.textContent = 'Te escucho… toca el sello para terminar'; you.innerHTML = '<b>Tú</b>…'; };
   rec.onresult = e => { heard = [...e.results].map(r => r[0].transcript).join(' '); you.innerHTML = '<b>Tú</b>' + esc(heard); };
   rec.onerror = e => {
-   if (['not-allowed', 'service-not-allowed', 'audio-capture'].includes(e.error)) noMic('En esta vista el micrófono está bloqueado. La conversación por voz funciona en la versión publicada en el dominio propio. Mientras tanto, escríbeme.');
+   const por = { 'not-allowed': 'no tengo permiso para usar el micrófono. Toque el candadito junto a la dirección, ponga Micrófono en «Permitir» y recargue', 'service-not-allowed': 'este navegador no deja usar el reconocimiento de voz. Ábrame en Chrome', 'audio-capture': 'no encuentro el micrófono del aparato', 'network': 'el reconocimiento de voz necesita internet y no hay conexión' }[e.error];
+   if (por) noMic('No puedo escucharte: ' + por + '. (' + e.error + ')');
    else if (e.error === 'no-speech') toast('No te escuché. Toca el sello y vuelve a intentarlo.');
+   else if (e.error !== 'aborted') toast('El micrófono falló (' + e.error + '). Toca el sello y vuelve a intentarlo.');
   };
   rec.onend = () => { const was = listening; listening = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = 'Toca el sello y háblale a LINA'; if (was && heard.trim()) ask(heard); };
   try { rec.start(); } catch (e) { noMic('No pude abrir el micrófono. Escríbeme y te respondo.'); return; }
-  setTimeout(() => { if (!listening && rec && !heard) { try { rec.abort(); } catch (e) {} if (kb.hidden) noMic('El micrófono no respondió. La conversación por voz funciona en la versión con dominio propio; aquí, escríbeme.'); } }, 3000);
+  /* Si Chrome está pidiendo permiso, se espera a que la persona conteste */
+  const vigia = () => setTimeout(() => { if (!listening && rec && !heard) { try { rec.abort(); } catch (e) {} if (kb.hidden) noMic('El micrófono no respondió. Revise que Chrome tenga permiso de micrófono y vuelva a tocar el sello, o escríbeme.'); } }, 15000);
+  try { navigator.permissions.query({ name: 'microphone' }).then(r => { if (r.state !== 'prompt') vigia(); }, vigia); } catch (e) { vigia(); }
  });
  /* ARCHIVOS:inicio · Generado con "node scripts/build.js" desde src/archivos-app.js. No editar a mano. */
  const ICONO = { pdf: '📕', imagen: '🖼️', word: '📘', 'word-antiguo': '📘', excel: '📗', 'excel-antiguo': '📗', csv: '📗', texto: '📄', audio: '🎧' };
