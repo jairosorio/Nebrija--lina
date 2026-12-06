@@ -1000,7 +1000,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  /* Micrófono: voz a voz donde el navegador lo permite */
  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
  const mic = $('mic');
- let rec = null, listening = false, heard = '';
+ let rec = null, listening = false, heard = '', abriendo = false;
  const noMic = why => {
   listening = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen');
   toast(why); openKb(true); setState('aclara');
@@ -1039,23 +1039,41 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (listening) { stopListen(); return; }
   if (dict && !dictNo) { porDictado(); return; }
   if (!SR) { noMic('Este navegador no tiene reconocimiento de voz. Ábrame en Google Chrome, o escríbeme aquí.'); return; }
-  rec = new SR();
-  /* Igual que MARE, que sí funciona en Android: español de Colombia y, en Android, solo la frase final */
-  rec.lang = LINA.ACENTO;
-  rec.interimResults = !/Android/i.test(navigator.userAgent); rec.maxAlternatives = 1; heard = '';
-  rec.onstart = () => { listening = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); setState('escucha'); hint.textContent = 'Te escucho… toca el sello para terminar'; you.innerHTML = '<b>Tú</b>…'; };
-  rec.onresult = e => { heard = [...e.results].map(r => r[0].transcript).join(' '); you.innerHTML = '<b>Tú</b>' + esc(heard); };
-  rec.onerror = e => {
-   rec._err = true;
-   const por = { 'not-allowed': 'no tengo permiso para usar el micrófono. Toque el candadito junto a la dirección, ponga Micrófono en «Permitir» y recargue', 'service-not-allowed': 'este navegador no deja usar el reconocimiento de voz. Ábrame en Chrome', 'audio-capture': 'no encuentro el micrófono del aparato', 'network': 'el reconocimiento de voz necesita internet y no hay conexión', 'language-not-supported': 'el celular no tiene el reconocimiento de voz en español. Instale o actualice la app «Google»' }[e.error];
-   if (por) noMic('No puedo escucharte: ' + por + '. (Código: ' + e.error + ')');
-   else if (e.error === 'no-speech') toast('No te escuché. Toca el sello y vuelve a intentarlo.');
-   else if (e.error !== 'aborted') toast('El micrófono falló (' + e.error + '). Toca el sello y vuelve a intentarlo.');
+  if (abriendo) return; /* ya se está abriendo: un segundo toque no lo corta */
+  let hablaba = false; try { hablaba = speechSynthesis.speaking; } catch (e) {}
+  abriendo = true; heard = ''; let intentos = 0;
+  mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); hint.textContent = 'Abriendo el micrófono…';
+  const FATAL = { 'not-allowed': 'no tengo permiso para usar el micrófono. Toque el candadito junto a la dirección, ponga Micrófono en «Permitir» y recargue', 'service-not-allowed': 'este navegador no deja usar el reconocimiento de voz. Ábrame en Chrome', 'language-not-supported': 'el celular no tiene el reconocimiento de voz en español. Instale o actualice la app «Google»' };
+  const OTRO = { 'audio-capture': 'no encuentro el micrófono del aparato', 'network': 'el reconocimiento de voz necesita internet y no hay conexión' };
+  const quieto = () => { listening = false; abriendo = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = 'Toca el sello y háblale a LINA'; };
+  /* En Android el reconocimiento a veces se cierra solo al primer intento: se reintenta sin que la persona tenga que volver a tocar */
+  const arrancar = () => {
+   if (!abriendo) return;
+   intentos++;
+   const r = rec = new SR();
+   /* Igual que MARE, que sí funciona en Android: español de Colombia y, en Android, solo la frase final */
+   r.lang = LINA.ACENTO;
+   r.interimResults = !/Android/i.test(navigator.userAgent); r.maxAlternatives = 1;
+   r.onstart = () => { abriendo = false; listening = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); setState('escucha'); hint.textContent = 'Te escucho… toca el sello para terminar'; you.innerHTML = '<b>Tú</b>…'; };
+   r.onresult = e => { heard = [...e.results].map(x => x[0].transcript).join(' '); you.innerHTML = '<b>Tú</b>' + esc(heard); };
+   r.onerror = e => { r._err = e.error; if (FATAL[e.error]) { quieto(); noMic('No puedo escucharte: ' + FATAL[e.error] + '. (Código: ' + e.error + ')'); } };
+   r.onend = () => {
+    if (rec !== r || FATAL[r._err]) return;
+    const was = listening;
+    if (!was && abriendo) {
+     if (intentos < 4) { setTimeout(arrancar, 350); return; }
+     quieto(); noMic('No pude abrir el micrófono' + (OTRO[r._err] ? ': ' + OTRO[r._err] : '') + '. (Código: ' + (r._err || 'sin-inicio') + ')');
+     return;
+    }
+    quieto();
+    if (was && heard.trim()) ask(heard);
+    else if (was) toast('No te escuché. Toca el sello y vuelve a intentarlo.');
+   };
+   try { r.start(); } catch (e) { r._err = e && e.name; if (intentos < 4) setTimeout(arrancar, 350); else { quieto(); noMic('No pude abrir el micrófono. (Código: ' + (e && e.name || 'error') + ')'); } }
   };
-  rec.onend = () => { const was = listening; if (!was && !rec._err && kb.hidden) { noMic('El reconocimiento de voz se cerró sin escucharme. (Código: sin-inicio)'); return; } listening = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = 'Toca el sello y háblale a LINA'; if (was && heard.trim()) ask(heard); };
-  try { rec.start(); } catch (e) { noMic('No pude abrir el micrófono (' + (e && e.name || 'error') + ').'); return; }
+  if (hablaba) setTimeout(arrancar, 300); else arrancar();
   /* Si Chrome está pidiendo permiso, se espera a que la persona conteste */
-  const vigia = () => setTimeout(() => { if (!listening && rec && !heard) { try { rec.abort(); } catch (e) {} if (kb.hidden) noMic('El micrófono no respondió. Revise que Chrome tenga permiso de micrófono y vuelva a tocar el sello, o escríbeme.'); } }, 15000);
+  const vigia = () => setTimeout(() => { if (abriendo) { abriendo = false; try { rec.abort(); } catch (e) {} quieto(); if (kb.hidden) noMic('El micrófono no respondió. Revise que Chrome tenga permiso de micrófono y vuelva a tocar el sello, o escríbeme.'); } }, 15000);
   try { navigator.permissions.query({ name: 'microphone' }).then(r => { if (r.state !== 'prompt') vigia(); }, vigia); } catch (e) { vigia(); }
  });
  /* ARCHIVOS:inicio · Generado con "node scripts/build.js" desde src/archivos-app.js. No editar a mano. */
