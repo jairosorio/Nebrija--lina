@@ -15,7 +15,9 @@ const BOCA_POSES = {
   hablando:  { x1: 268, y1: 237, x2: 328, y2: 234, yc: 243, yb: 285, aj: 38, cuello: 16 },
   pensando:  { x1: 293, y1: 253, x2: 352, y2: 236, yc: 247, yb: 268, aj: 34, cuello: 4 },
   reposo:    { x1: 258, y1: 237, x2: 330, y2: 235, yc: 246, yb: 288, aj: 42, cuello: 16 },
-  saludo:    { x1: 272, y1: 238, x2: 346, y2: 236, yc: 247, yb: 290, aj: 42, cuello: 16 }
+  // El saludo usa la misma foto que la despedida (saluda con la mano y sonríe con la boca cerrada):
+  // con la risa grande de la foto vieja (lina/reserva/saludo-risa.webp) la boca no se veía bien al hablar.
+  saludo:    { x1: 276, y1: 231, x2: 348, y2: 230, yc: 242, yb: 287, aj: 42, cuello: 16 }
 };
 // Cuánto abre como máximo, en píxeles de la imagen 560×700.
 const BOCA_MAX = 12;
