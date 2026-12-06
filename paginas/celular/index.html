@@ -84,6 +84,30 @@ iframe{position:absolute;top:47px;left:0;width:390px;height:775px;border:0;backg
  const tick = () => { const d = new Date(); clock.textContent = d.getHours() + ':' + String(d.getMinutes()).padStart(2, '0'); };
  tick(); setInterval(tick, 15000);
  document.getElementById('restart').addEventListener('click', () => { const f = document.getElementById('app'); f.src = 'about:blank'; setTimeout(() => { f.src = 'app.html'; f.focus(); }, 60); });
+ /* Puente de dictado: el permiso del micrófono vive en esta página; app.html va en el marco y le pide escuchar */
+ const fr = document.getElementById('app');
+ let D = null;
+ const send = (t, x) => { try { fr.contentWindow.postMessage(Object.assign({ lina: 'dict', t }, x || {}), '*'); } catch (e) {} };
+ if (window.claude && typeof window.claude.use === 'function') {
+  window.claude.use('dictation').then(d => {
+   if (!d) return;
+   D = d;
+   d.onPartial(({ text }) => send('partial', { text }));
+   d.onFinal(({ text }) => send('final', { text }));
+   d.onState(({ state, reason }) => send('state', { state, reason }));
+   send('ready');
+  }).catch(() => {});
+ }
+ addEventListener('message', e => {
+  const m = e.data;
+  if (e.source !== fr.contentWindow || !m || m.lina !== 'dict') return;
+  if (m.t === 'hola') { if (D) send('ready'); return; }
+  if (!D) return;
+  if (m.t === 'start') {
+   let p; try { p = D.start(); } catch (err) { p = Promise.reject(err); }
+   Promise.resolve(p).then(() => send('started'), err => send('error', { why: String((err && (err.code || err.reason || err.message)) || err) }));
+  } else if (m.t === 'stop') { try { Promise.resolve(D.stop()).catch(() => {}); } catch (err) {} }
+ });
 }
 </script>
 <script src="buzon.js" data-app="LINA" data-host=".screen" data-wait="#boot" data-wait-frame="#app" data-tab="[data-tab=mensajes]" data-bottom="104" data-right="12" defer></script>
