@@ -1,5 +1,5 @@
 // Mete los datos y el cerebro de LINA en las páginas, entre las marcas LINA:inicio y LINA:fin,
-// y la boca (src/boca.js) y el parpadeo (src/parpadeo.js) entre sus marcas BOCA y PARPADEO.
+// y la boca, el parpadeo y el cuerpo (src/boca.js, src/parpadeo.js, src/cuerpo.js) entre sus marcas.
 // Uso: node scripts/build.js           (actualiza paginas/)
 //      node scripts/build.js --check   (falla si alguna página no está al día)
 const fs = require('fs');
@@ -26,7 +26,7 @@ return crearLina(${json});
 /* LINA:fin */`;
 
 // Piezas que se copian tal cual en las tres páginas, cada una entre sus marcas.
-const PIEZAS = [['BOCA', 'src/boca.js'], ['PARPADEO', 'src/parpadeo.js']].map(([nombre, archivo]) => {
+const PIEZAS = [['BOCA', 'src/boca.js'], ['PARPADEO', 'src/parpadeo.js'], ['CUERPO', 'src/cuerpo.js']].map(([nombre, archivo]) => {
   const codigo = leer(archivo).replace(/\nif \(typeof module[^\n]*\n?$/, '\n').trim();
   return {
     nombre,

@@ -5,6 +5,6 @@
   "scripts": {
     "build": "node scripts/build.js",
     "check": "node scripts/build.js --check",
-    "test": "node --test tests/lina.test.js tests/boca.test.js tests/parpadeo.test.js"
+    "test": "node --test tests/lina.test.js tests/boca.test.js tests/parpadeo.test.js tests/cuerpo.test.js"
   }
 }

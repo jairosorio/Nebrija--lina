@@ -66,7 +66,7 @@ function poseDeImagen(img) {
 // canvas: el lienzo encima de las fotos (560×700, mismo CSS que ellas).
 // imagenVisible(): la <img> que se ve ahora.
 function crearBoca(canvas, imagenVisible) {
-  const quieta = { hablar() {}, parar() {}, mostrar() {} };
+  const quieta = { hablar() {}, parar() {}, mostrar() {}, apertura: () => 0 };
   if (!canvas || !canvas.getContext || typeof document === 'undefined') return quieta;
   if (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches) return quieta;
   const ctx = canvas.getContext('2d');
@@ -150,7 +150,7 @@ function crearBoca(canvas, imagenVisible) {
     // si la voz no avisa de que empezó, se arranca igual
     arranque = setTimeout(() => { if (activo === u) empezar(); }, 900);
   };
-  return { hablar, parar, mostrar: v => dibujar(v) };
+  return { hablar, parar, mostrar: v => dibujar(v), apertura: () => abre };
 }
 
 if (typeof module !== 'undefined') module.exports = { BOCA_POSES, planBoca, aperturaBoca, poseDeImagen, crearBoca };

@@ -10,6 +10,7 @@ LINA, asistente virtual de la Universidad Nebrija. El proyecto viene de Claude C
 - [`src/lina.js`](src/lina.js): el cerebro de LINA. Lee los tres archivos de datos; no lleva datos dentro.
 - [`src/lectores.js`](src/lectores.js) y [`src/archivos-app.js`](src/archivos-app.js): adjuntar archivos en la app (leer PDF, Word, Excel e imágenes; guardar archivos y conversación).
 - [`src/boca.js`](src/boca.js): la boca animada de LINA, que se mueve mientras habla.
+- [`src/cuerpo.js`](src/cuerpo.js): la respiración y el vaivén de LINA, más marcados cuando habla.
 - [`src/parpadeo.js`](src/parpadeo.js): el parpadeo de LINA (usa las imágenes `lina/lids-*.png` de los prototipos).
 - [`paginas/`](paginas): las tres páginas (web, app y app en celular), listas para publicar.
 
@@ -34,6 +35,9 @@ LINA habla como mujer colombiana. Usa la voz del navegador de quien la escucha: 
 
 - En **Microsoft Edge** (Windows) hay voz colombiana de mujer, Salomé: ahí suena con acento colombiano.
 - En **Chrome** y en **Safari** normalmente no hay voz colombiana: LINA usa una voz latinoamericana de mujer (de México o Estados Unidos).
+
+## El cuerpo de LINA
+LINA respira y se mece muy suave todo el tiempo, y se mueve un poco más mientras habla (como un leve movimiento de cabeza y hombros). Se mueve la foto completa, muy poco, para que nunca se salga del marco. Es gratis: lo hace el mismo navegador. Si la persona pidió «reducir movimiento» en su equipo, LINA se queda quieta.
 
 ## La boca de LINA
 Cuando LINA habla en voz alta, su boca se mueve sobre la foto en las tres páginas. Se abre con las vocales (más con la «a», menos con la «i» y la «u»), se cierra con la m, la b, la p y en las pausas, y se ajusta palabra a palabra con la voz del navegador. Funciona en las 8 poses (`lina/*.webp`).
