@@ -1242,7 +1242,7 @@ window.linaSonido = (() => {
  const $ = id => document.getElementById(id);
  const boot = $('boot'), app = $('app'), tabs = document.querySelector('.tabs');
  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
- /* En el celular se entra rápido: sin el video de entrada */
+ /* En el celular la bienvenida de LINA dura menos */
  const movil = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
  app.inert = true; tabs.inert = true;
  let stage = 'logo', finished = false, doorT;
@@ -1278,7 +1278,7 @@ window.linaSonido = (() => {
   if (stage !== 'logo') return; stage = 'video';
   { const im = new Image(); im.src = 'bienvenida.webp'; }
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
-  if (reduce || movil) { door(); return; }
+  if (reduce) { door(); return; }
   $('bLogo').hidden = true; $('bVid').hidden = false; $('bSkip').focus({ preventScroll: true });
   const v = $('bVideo'); v.muted = false; v.volume = 0.35; /* volumen del logo dinámico: 0 = silencio, 1 = máximo */
   v.addEventListener('ended', () => setTimeout(door, 400));
@@ -1295,6 +1295,8 @@ window.linaSonido = (() => {
  lu.addEventListener('input', () => { $('lErr').textContent = ''; lu.removeAttribute('aria-invalid'); });
  $('login').addEventListener('submit', e => { e.preventDefault(); if (!lu.value.trim()) { $('lErr').textContent = 'Escriba su número de celular o su clave.'; lu.setAttribute('aria-invalid', 'true'); lu.focus(); return; } lu.value = ''; lu.blur(); play(); });
  $('bSkip').addEventListener('click', door);
+ /* Tocar en cualquier parte del video también lo salta */
+ $('bVid').addEventListener('click', door);
  $('bEnter').addEventListener('click', finish);
  $('logoBtn').focus({ preventScroll: true });
  /* Volver a la portada: sello de la cabecera y Ajustes */
