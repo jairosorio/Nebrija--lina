@@ -15,7 +15,9 @@ test('hay boca para todas las poses que usan las páginas', () => {
   for (const [p, b] of Object.entries(BOCA_POSES)) {
     assert.ok(b.x1 < b.x2 && b.x1 >= 0 && b.x2 <= 560, `${p}: comisuras`);
     for (const y of [b.y1, b.y2, b.yc]) assert.ok(y > 200 && y < 300, `${p}: altura de la boca`);
-    assert.ok(b.h >= 15 && b.h <= 30, `${p}: zona que baja`);
+    assert.ok(b.yb > b.yc + 15 && b.yb < 310, `${p}: barbilla`);
+    assert.ok(b.aj >= (b.x2 - b.x1) / 2, `${p}: la mandíbula es al menos tan ancha como la boca`);
+    assert.ok(b.cuello >= 0 && b.cuello <= 20, `${p}: cuello`);
   }
 });
 

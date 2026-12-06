@@ -40,11 +40,11 @@ LINA habla como mujer colombiana. Usa la voz del navegador de quien la escucha: 
 LINA respira y se mece muy suave todo el tiempo, y se mueve un poco más mientras habla (como un leve movimiento de cabeza y hombros). Se mueve la foto completa, muy poco, para que nunca se salga del marco. Es gratis: lo hace el mismo navegador. Si la persona pidió «reducir movimiento» en su equipo, LINA se queda quieta.
 
 ## La boca de LINA
-Cuando LINA habla en voz alta, su boca se mueve sobre la foto en las tres páginas. Se abre con las vocales (más con la «a», menos con la «i» y la «u»), se cierra con la m, la b, la p y en las pausas, y se ajusta palabra a palabra con la voz del navegador. Funciona en las 8 poses (`lina/*.webp`).
+Cuando LINA habla, su boca se abre y se cierra sobre la foto en las tres páginas: baja el labio de abajo, la barbilla y la mandíbula, y se ve el interior de la boca. Se abre más con la «a», menos con la «i» y la «u», se cierra con la m, la b, la p y en las pausas, y se ajusta palabra a palabra con la voz del navegador. Si la voz tarda más de lo calculado, la boca sigue moviéndose hasta que termina. Funciona en las 8 poses (`lina/*.webp`).
 
-- Con el sonido apagado la boca no se mueve, porque LINA no está hablando.
-- Si la persona pidió menos movimiento en su sistema («reducir movimiento»), tampoco se mueve.
-- Si se cambia o se añade una imagen de LINA, hay que medir su boca en `BOCA_POSES`, dentro de `src/boca.js`: las dos comisuras, el centro y la zona que baja. Después: `npm run build`.
+- Con el sonido apagado, la boca también se mueve mientras aparece el texto.
+- Se mueve aunque el equipo tenga «reducir movimiento» activado (así se ve que LINA habla). La respiración y el parpadeo sí se apagan en ese caso.
+- Si se cambia o se añade una imagen de LINA, hay que medir su boca en `BOCA_POSES`, dentro de `src/boca.js`: las dos comisuras, el centro de los labios, el borde de la barbilla y el ancho de la mandíbula. Después: `npm run build`.
 
 ## Adjuntar archivos (solo en la App LINA)
 En la app hay un botón con un clip, junto a «Enviar». Ahí se suben PDF, Word, Excel, imágenes y audios desde el computador (también se pueden arrastrar). LINA los lee y responde sobre ellos en la misma conversación. Los archivos y la conversación quedan guardados en la app, en un espacio privado de cada persona; se ven en «Mis archivos» (icono de carpeta).
