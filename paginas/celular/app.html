@@ -1023,8 +1023,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (dict && !dictNo) { porDictado(); return; }
   if (!SR) { noMic('Este navegador no tiene reconocimiento de voz. Ábrame en Google Chrome, o escríbeme aquí.'); return; }
   rec = new SR();
-  rec.lang = /^es/i.test(navigator.language) ? navigator.language : LINA.ACENTO;
-  rec.interimResults = true; rec.maxAlternatives = 1; heard = '';
+  /* Igual que MARE, que sí funciona en Android: español de Colombia y, en Android, solo la frase final */
+  rec.lang = LINA.ACENTO;
+  rec.interimResults = !/Android/i.test(navigator.userAgent); rec.maxAlternatives = 1; heard = '';
   rec.onstart = () => { listening = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); setState('escucha'); hint.textContent = 'Te escucho… toca el sello para terminar'; you.innerHTML = '<b>Tú</b>…'; };
   rec.onresult = e => { heard = [...e.results].map(r => r[0].transcript).join(' '); you.innerHTML = '<b>Tú</b>' + esc(heard); };
   rec.onerror = e => {
