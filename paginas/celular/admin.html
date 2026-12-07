@@ -281,6 +281,7 @@ function drawHist(by){
  <p class="sm" style="margin:6px 0 0">Diciembre: <b>${F(k,S[11])}</b> · ${n} de 12 meses en verde</p></div>`};
  h.innerHTML=`<div class="hist"><h3>${l.n}: mes a mes ${YEAR}</h3><p class="sm mut" style="margin:4px 0 0">Cifras de ejemplo. La línea punteada es la meta. Diciembre toma el valor actual de cada indicador.</p>
  ${ks.map((k,j)=>chart(k,S[j],verdes[j])).join('')}
+ ${planCard(openLv,by,'Plan de acción · '+l.n)}
  <details class="tbn"><summary>Ver la tabla con los números</summary><div class="scroll"><table><thead><tr><th>Mes</th>${ks.map(k=>`<th>${k.sh}${k.u&&k.u!=='%'?' ('+k.u.trim()+')':''}</th>`).join('')}</tr></thead><tbody>
  ${MES.map((m,i)=>`<tr><td>${m}</td>${ks.map((k,j)=>cell(k,S[j][i])).join('')}</tr>`).join('')}
  <tr class="meta"><td>Meta</td>${ks.map(k=>`<td>${k.d==='min'?'≤':'≥'} ${FMT.format(k.m)}${k.u==='%'?'%':''}</td>`).join('')}</tr>
@@ -289,14 +290,12 @@ function drawHist(by){
 $('#pyr').addEventListener('click',e=>{const b=e.target.closest('button[data-lv]');if(!b)return;const i=+b.dataset.lv;openLv=openLv===i?-1:i;drawNiv();const nb=document.querySelector(`button[data-lv="${i}"]`);if(nb)nb.focus();if(openLv>=0)$('#hist').scrollIntoView({block:'nearest',behavior:'smooth'})});
 const PLAZO=['Este trimestre','Este mes','Esta semana'],EST=['Pendiente','En curso','Hecho'];
 let plan=store.get('nl-plan-v1',{});
-function drawPlan(){
- const by=Object.fromEntries(KPIS.map(k=>[k.id,k]));
- $('#plan').innerHTML=LV.map((l,i)=>{const ks=l.ids.map(id=>by[id]).filter(k=>stat(k)!=='ok');
+function planCard(i,by,tit){const l=LV[i];const ks=l.ids.map(id=>by[id]).filter(k=>stat(k)!=='ok');
   const hechas=ks.filter(k=>plan[k.id]===2).length;
   const body=ks.length?ks.map(k=>{const e=plan[k.id]||0;return `<div class="ac${e===2?' hecho':''}"><span class="dot d-${stat(k)}" aria-hidden="true"></span><div><b>${k.n}</b><p>${k.a}</p><p class="sm mut">Responde: ${k.o} · Plazo: ${PLAZO[i]}</p></div><button type="button" class="stt" data-k="${k.id}" data-s="${e}" aria-label="Estado de ${k.n}: ${EST[e]}. Tocar para cambiar">${EST[e]}</button></div>`}).join(''):`<p style="margin:10px 0 2px">Todo en verde. El plan es mantener los rituales.</p>`;
-  return `<div class="pl" style="--c:${l.c}"><div class="plh"><h3>${l.n}</h3><span class="sm mut">${ks.length?`${ks.length} ${ks.length===1?'acción':'acciones'} · ${hechas} ${hechas===1?'hecha':'hechas'}`:'Sin acciones'}</span></div>${body}</div>`}).join('');
-}
-$('#plan').addEventListener('click',e=>{const b=e.target.closest('button.stt');if(!b)return;const k=b.dataset.k;plan[k]=((plan[k]||0)+1)%3;store.set('nl-plan-v1',plan);drawPlan();const nb=document.querySelector(`button.stt[data-k="${k}"]`);if(nb)nb.focus()});
+  return `<div class="pl" style="--c:${l.c}"><div class="plh"><h3>${tit||l.n}</h3><span class="sm mut">${ks.length?`${ks.length} ${ks.length===1?'acción':'acciones'} · ${hechas} ${hechas===1?'hecha':'hechas'}`:'Sin acciones'}</span></div>${body}</div>`}
+function drawPlan(){const by=Object.fromEntries(KPIS.map(k=>[k.id,k]));$('#plan').innerHTML=LV.map((_,i)=>planCard(i,by)).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('button.stt');if(!b)return;const k=b.dataset.k,box=b.closest('#hist')?'#hist':'#plan';plan[k]=((plan[k]||0)+1)%3;store.set('nl-plan-v1',plan);drawPlan();drawHist(Object.fromEntries(KPIS.map(x=>[x.id,x])));const nb=document.querySelector(`${box} button.stt[data-k="${k}"]`);if(nb)nb.focus()});
 const drawAll=()=>{drawKpis();drawNiv();drawPlan()};
 document.addEventListener('submit',e=>{if(!e.target.closest('details.k'))return;e.preventDefault();const d=e.target.closest('details');const id=d.dataset.id;const raw=e.target.querySelector('input').value.replace(/\s/g,'').replace(',','.');const n=parseFloat(raw);if(!isFinite(n)){e.target.querySelector('input').setCustomValidity('Escribe un número');e.target.querySelector('input').reportValidity();return}vals[id]=n;store.set('nl-kpi-v1',vals);drawAll();const nd=document.querySelector(`.view.on details[data-id="${id}"]`);if(nd)nd.open=true});
 document.addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
