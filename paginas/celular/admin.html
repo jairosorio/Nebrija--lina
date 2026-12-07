@@ -69,6 +69,16 @@ button,input{font:inherit;color:inherit}
 .lv h3{font-size:24px}
 .esc{background:color-mix(in srgb,var(--red) 11%,transparent);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:4px}
 .esc.ok{background:var(--card)}
+.plan{margin-top:34px;border-top:1px solid var(--blue);padding-top:16px}.plan>h2{font-size:clamp(24px,6.5vw,32px)}
+.pl{background:var(--card);border-radius:14px;padding:12px 14px;margin:12px 0;border:1px solid var(--line)}
+.plh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:8px;border-bottom:3px solid var(--c)}
+.plh h3{font-size:20px}
+.ac{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}.ac:last-child{border-bottom:0}
+.ac .dot{margin-top:6px}.ac p{margin:2px 0;font-size:15px}
+.stt{justify-self:start;grid-column:2;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--blue);background:transparent;color:var(--blue);font-weight:600;cursor:pointer;margin-top:4px}
+.stt[data-s="1"]{background:color-mix(in srgb,var(--amb) 22%,transparent);border-color:var(--amb);color:#f2cf7e}
+.stt[data-s="2"]{background:color-mix(in srgb,var(--grn) 20%,transparent);border-color:var(--grn);color:#7fdcaa}
+.ac.hecho p{color:var(--mut)}
 </style>
 <h2 id="t-niv">Tablero por niveles</h2>
 <p class="lead mut">Tres niveles, tres indicadores vitales en cada uno. Toca un nivel de la figura para ver cómo le fue mes a mes este año.</p>
@@ -76,6 +86,7 @@ button,input{font:inherit;color:inherit}
 <div id="hist" aria-live="polite"></div>
 <p class="sm mut">Cifras de ejemplo. Toca cualquier indicador para cargar el valor real.</p>
 <div id="lvls"></div>
+<div class="plan"><h2>Plan de acción por nivel</h2><p class="lead mut" style="margin-top:6px">Lo que hay que hacer con cada indicador que no está en verde. Toca el estado para cambiarlo: pendiente, en curso o hecho. Se guarda en este celular.</p><div id="plan"></div></div>
 </section>
 
 <section class="view" id="v-hoy" aria-labelledby="t-hoy">
@@ -276,7 +287,17 @@ function drawHist(by){
  <tr class="meta"><td>En verde</td>${verdes.map(n=>`<td>${n} de 12</td>`).join('')}</tr></tbody></table></div></details></div>`;
 }
 $('#pyr').addEventListener('click',e=>{const b=e.target.closest('button[data-lv]');if(!b)return;const i=+b.dataset.lv;openLv=openLv===i?-1:i;drawNiv();const nb=document.querySelector(`button[data-lv="${i}"]`);if(nb)nb.focus();if(openLv>=0)$('#hist').scrollIntoView({block:'nearest',behavior:'smooth'})});
-const drawAll=()=>{drawKpis();drawNiv()};
+const PLAZO=['Este trimestre','Este mes','Esta semana'],EST=['Pendiente','En curso','Hecho'];
+let plan=store.get('nl-plan-v1',{});
+function drawPlan(){
+ const by=Object.fromEntries(KPIS.map(k=>[k.id,k]));
+ $('#plan').innerHTML=LV.map((l,i)=>{const ks=l.ids.map(id=>by[id]).filter(k=>stat(k)!=='ok');
+  const hechas=ks.filter(k=>plan[k.id]===2).length;
+  const body=ks.length?ks.map(k=>{const e=plan[k.id]||0;return `<div class="ac${e===2?' hecho':''}"><span class="dot d-${stat(k)}" aria-hidden="true"></span><div><b>${k.n}</b><p>${k.a}</p><p class="sm mut">Responde: ${k.o} · Plazo: ${PLAZO[i]}</p></div><button type="button" class="stt" data-k="${k.id}" data-s="${e}" aria-label="Estado de ${k.n}: ${EST[e]}. Tocar para cambiar">${EST[e]}</button></div>`}).join(''):`<p style="margin:10px 0 2px">Todo en verde. El plan es mantener los rituales.</p>`;
+  return `<div class="pl" style="--c:${l.c}"><div class="plh"><h3>${l.n}</h3><span class="sm mut">${ks.length?`${ks.length} ${ks.length===1?'acción':'acciones'} · ${hechas} ${hechas===1?'hecha':'hechas'}`:'Sin acciones'}</span></div>${body}</div>`}).join('');
+}
+$('#plan').addEventListener('click',e=>{const b=e.target.closest('button.stt');if(!b)return;const k=b.dataset.k;plan[k]=((plan[k]||0)+1)%3;store.set('nl-plan-v1',plan);drawPlan();const nb=document.querySelector(`button.stt[data-k="${k}"]`);if(nb)nb.focus()});
+const drawAll=()=>{drawKpis();drawNiv();drawPlan()};
 document.addEventListener('submit',e=>{if(!e.target.closest('details.k'))return;e.preventDefault();const d=e.target.closest('details');const id=d.dataset.id;const raw=e.target.querySelector('input').value.replace(/\s/g,'').replace(',','.');const n=parseFloat(raw);if(!isFinite(n)){e.target.querySelector('input').setCustomValidity('Escribe un número');e.target.querySelector('input').reportValidity();return}vals[id]=n;store.set('nl-kpi-v1',vals);drawAll();const nd=document.querySelector(`.view.on details[data-id="${id}"]`);if(nd)nd.open=true});
 document.addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
 $('#reset').addEventListener('click',()=>{vals={};store.set('nl-kpi-v1',vals);drawAll()});
