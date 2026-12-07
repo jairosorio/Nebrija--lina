@@ -41,7 +41,7 @@ header.fijo{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:0;p
 </style>
 <header class="wrap fijo">
 <div class="top">
-<a class="seal" href="app.html" aria-label="Volver a LINA"><img src="logo-bn.webp" width="48" height="48" alt=""><span>Volver</span></a>
+<a class="seal" href="app.html#ajustes" id="volver" aria-label="Volver a la pantalla anterior"><img src="logo-bn.webp" width="48" height="48" alt=""><span>Volver</span></a>
 <h1>Panel administrativo</h1>
 </div>
 </header>
@@ -351,7 +351,10 @@ $('#rits').addEventListener('click',e=>{const f=e.target.dataset.reset;if(!f)ret
 
 const VIEWS={niveles:'v-niv',hoy:'v-hoy',embudo:'v-embudo',equipo:'v-equipo',lina:'v-lina',rituales:'v-rit'};
 function route(){const h=(location.hash||'#niveles').slice(1);const key=VIEWS[h]?h:'niveles';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[key]));document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
-window.addEventListener('hashchange',route);
+const pila=[];let atras=false;
+window.addEventListener('hashchange',()=>{const k=(location.hash||'#niveles').slice(1);if(!atras&&pila[pila.length-1]!==k)pila.push(k);atras=false;route()});
+pila.push((location.hash||'#niveles').slice(1));
+$('#volver').addEventListener('click',e=>{if(pila.length>1){e.preventDefault();pila.pop();atras=true;location.hash='#'+pila[pila.length-1]}});
 drawAll();drawRit();route();
 }
 </script>
