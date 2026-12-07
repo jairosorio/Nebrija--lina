@@ -28,20 +28,20 @@ button,input{font:inherit;color:inherit}
 </head>
 <body>
 <style>
-.top{padding:calc(10px + env(safe-area-inset-top)) 0 14px;border-bottom:1px solid var(--blue)}
-.bar1{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.logo{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--blue);flex:none}
-.top h1{font-size:26px}
+.top{display:flex;align-items:center;gap:14px;padding:calc(8px + env(safe-area-inset-top)) 0 8px;border-bottom:1px solid var(--blue)}
+.seal{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;border-radius:14px;padding:2px}
+.seal img{width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 1.5px var(--blue)}
+.seal span{font:13px/1 'IM Fell English SC',Georgia,serif;letter-spacing:.08em;color:var(--blue)}
+.top h1{font-size:24px;flex:1;text-align:end}
 header.fijo{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:0;padding-bottom:0}
-.sub{margin:10px 0 0}#hist{scroll-margin-top:150px}
-.back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:24px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font:15px 'IM Fell English SC',Georgia,serif;letter-spacing:.06em;white-space:nowrap}
+.sub{margin:10px 0 0}#hist{scroll-margin-top:100px}
 .view{display:none;padding-top:18px}.view.on{display:block}
 .view>h2{font-size:clamp(26px,7vw,36px);margin-bottom:6px}
 .lead{margin:0 0 16px}
 </style>
 <header class="wrap fijo">
 <div class="top">
-<div class="bar1"><a class="back" href="app.html"><span aria-hidden="true">←&nbsp;</span>Volver a LINA</a><img class="logo" src="logo-bn.webp" width="44" height="44" alt="Universidad Nebrija"></div>
+<a class="seal" href="app.html" aria-label="Salida: volver a LINA"><img src="logo-bn.webp" width="48" height="48" alt=""><span>Salida</span></a>
 <h1>Panel administrativo</h1>
 </div>
 </header>
