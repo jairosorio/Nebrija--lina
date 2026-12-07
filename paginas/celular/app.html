@@ -946,6 +946,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  });
  shBody.addEventListener('click', e => { if (!e.target.closest('[data-pago]')) return; try { if (parent.abrirPagos) { parent.abrirPagos(); return; } } catch (x) {} toast('Pagos: próximamente.'); });
  $('ajBtn').addEventListener('click', () => openSheet('ajustes'));
+ window.linaAbrir = openSheet; /* El panel administrativo vuelve a Ajustes con app.html#ajustes */
  document.querySelector('.tabs').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const t = b.dataset.tab;
@@ -1249,6 +1250,12 @@ window.linaSonido = (() => {
  const movil = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
  app.inert = true; tabs.inert = true;
  let stage = 'logo', finished = false, doorT;
+ /* Al volver del panel administrativo (app.html#ajustes) no se repite la bienvenida: se abre Ajustes */
+ if (location.hash === '#ajustes') {
+  finished = true; boot.style.display = 'none'; boot.setAttribute('aria-hidden', 'true'); app.inert = false; tabs.inert = false;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  setTimeout(() => { if (window.linaAbrir) window.linaAbrir('ajustes'); }, 60);
+ }
  const finish = () => {
   if (finished) return; finished = true; clearTimeout(doorT);
   try { $('bVideo').pause(); } catch (e) {}
