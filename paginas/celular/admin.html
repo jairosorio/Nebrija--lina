@@ -58,7 +58,13 @@ button,input{font:inherit;color:inherit}
 .hist h3{font-size:20px}.hist table{font-size:15px}.hist td{font-variant-numeric:tabular-nums}
 .hist td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;vertical-align:1px}
 .hist tr.meta td{color:var(--mut);font-size:14px;border-bottom:0}
-.hist thead th{white-space:normal;vertical-align:bottom;line-height:1.2}.py .dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor}
+.hist thead th{white-space:normal;vertical-align:bottom;line-height:1.2}
+.ch{margin:16px 0 8px}.chh{display:flex;justify-content:space-between;gap:4px 10px;align-items:baseline;flex-wrap:wrap}.chh b{font-size:17px}
+.bars{position:relative;height:130px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;align-items:end;border-bottom:1px solid var(--line);margin-top:8px}
+.bc{height:100%;display:flex;align-items:flex-end}.bc i{display:block;width:100%;border-radius:4px 4px 0 0;min-height:3px}
+.ml{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);pointer-events:none;opacity:.8}
+.mx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;color:var(--mut);margin-top:4px}
+.tbn{margin-top:12px;border-top:1px solid var(--line)}.tbn summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--blue);font-weight:600}.py .dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor}
 .lv{margin-top:26px;border-top:6px solid var(--c);padding-top:12px}
 .lv h3{font-size:24px}
 .esc{background:color-mix(in srgb,var(--red) 11%,transparent);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:4px}
@@ -257,11 +263,17 @@ function drawHist(by){
  const l=LV[openLv],ks=l.ids.map(id=>by[id]),S=ks.map(serie);
  const cell=(k,v)=>`<td><i class="d-${statV(k,v)}" aria-hidden="true"></i>${FMT.format(v)}${k.u==='%'?'%':''}</td>`;
  const verdes=ks.map((k,j)=>S[j].filter(v=>statV(k,v)==='ok').length);
- h.innerHTML=`<div class="hist"><h3>${l.n}: mes a mes ${YEAR}</h3><p class="sm mut" style="margin:4px 0 0">Cifras de ejemplo. Diciembre toma el valor actual de cada indicador.</p>
- <div class="scroll"><table><thead><tr><th>Mes</th>${ks.map(k=>`<th>${k.sh}${k.u&&k.u!=='%'?' ('+k.u.trim()+')':''}</th>`).join('')}</tr></thead><tbody>
+ const F=(k,v)=>FMT.format(v)+(k.u==='%'?'%':k.u);
+ const chart=(k,S,n)=>{const top=Math.max(...S,k.m)*1.15;return `<div class="ch"><div class="chh"><b>${k.sh}</b><span class="sm mut">Meta ${k.d==='min'?'≤':'≥'} ${F(k,k.m)} · ${k.d==='min'?'más bajo es mejor':'más alto es mejor'}</span></div>
+ <div class="bars" role="img" aria-label="${k.sh}: ${F(k,S[0])} en enero y ${F(k,S[11])} en diciembre; meta ${F(k,k.m)}"><span class="ml" style="bottom:${k.m/top*100}%"></span>${S.map(v=>`<span class="bc"><i class="d-${statV(k,v)}" style="height:${v/top*100}%"></i></span>`).join('')}</div>
+ <div class="mx" aria-hidden="true">${MES.map(m=>`<span>${m[0]}</span>`).join('')}</div>
+ <p class="sm" style="margin:6px 0 0">Diciembre: <b>${F(k,S[11])}</b> · ${n} de 12 meses en verde</p></div>`};
+ h.innerHTML=`<div class="hist"><h3>${l.n}: mes a mes ${YEAR}</h3><p class="sm mut" style="margin:4px 0 0">Cifras de ejemplo. La línea punteada es la meta. Diciembre toma el valor actual de cada indicador.</p>
+ ${ks.map((k,j)=>chart(k,S[j],verdes[j])).join('')}
+ <details class="tbn"><summary>Ver la tabla con los números</summary><div class="scroll"><table><thead><tr><th>Mes</th>${ks.map(k=>`<th>${k.sh}${k.u&&k.u!=='%'?' ('+k.u.trim()+')':''}</th>`).join('')}</tr></thead><tbody>
  ${MES.map((m,i)=>`<tr><td>${m}</td>${ks.map((k,j)=>cell(k,S[j][i])).join('')}</tr>`).join('')}
  <tr class="meta"><td>Meta</td>${ks.map(k=>`<td>${k.d==='min'?'≤':'≥'} ${FMT.format(k.m)}${k.u==='%'?'%':''}</td>`).join('')}</tr>
- <tr class="meta"><td>En verde</td>${verdes.map(n=>`<td>${n} de 12</td>`).join('')}</tr></tbody></table></div></div>`;
+ <tr class="meta"><td>En verde</td>${verdes.map(n=>`<td>${n} de 12</td>`).join('')}</tr></tbody></table></div></details></div>`;
 }
 $('#pyr').addEventListener('click',e=>{const b=e.target.closest('button[data-lv]');if(!b)return;const i=+b.dataset.lv;openLv=openLv===i?-1:i;drawNiv();const nb=document.querySelector(`button[data-lv="${i}"]`);if(nb)nb.focus();if(openLv>=0)$('#hist').scrollIntoView({block:'nearest',behavior:'smooth'})});
 const drawAll=()=>{drawKpis();drawNiv()};
