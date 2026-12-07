@@ -12,7 +12,7 @@ LINA, asistente virtual de la Universidad Nebrija. El proyecto viene de Claude C
 - [`src/boca.js`](src/boca.js): la boca animada de LINA, que se mueve mientras habla.
 - [`src/cuerpo.js`](src/cuerpo.js): la respiración y el vaivén de LINA, más marcados cuando habla.
 - [`src/parpadeo.js`](src/parpadeo.js): el parpadeo de LINA (usa las imágenes `lina/lids-*.png` de los prototipos).
-- [`paginas/`](paginas): las tres páginas (web, app y app en celular), listas para publicar.
+- [`paginas/`](paginas): las tres páginas (web, app y app en celular), listas para publicar, y el panel administrativo del celular.
 
 Todos los datos están **por validar con la universidad**. Los campos en `null` (precio, duración, créditos, inicio, enlace) los confirma un asesor; LINA no los inventa.
 
@@ -29,6 +29,15 @@ Todos los datos están **por validar con la universidad**. Los campos en `null` 
 4. Publica las páginas de `paginas/` en sus prototipos.
 
 Cada página lleva el cerebro y los datos dentro, entre las marcas `LINA:inicio` y `LINA:fin`. Ese tramo lo escribe `npm run build`: no se edita a mano.
+
+## Panel administrativo (para el personal, no para estudiantes)
+La app del celular tiene un panel para manejar el call center: [`paginas/celular/admin.html`](paginas/celular/admin.html). Se abre desde **Ajustes → Abrir panel administrativo**, y con «Volver a LINA» se regresa a la app.
+
+- **Niveles:** estratégico, táctico y operacional, con 3 indicadores cada uno y aviso de qué hay que escalar.
+- **Hoy:** 12 indicadores con semáforo. Al tocar uno se carga el valor real.
+- **Proceso, Equipo, LINA y Rituales:** el camino del lead hasta la matrícula, los roles, los agentes y las reuniones de control.
+
+Ojo: las cifras son de ejemplo, y lo que se carga queda guardado solo en ese celular. El panel no tiene clave todavía: para que solo entre el personal hace falta un inicio de sesión de verdad.
 
 ## La voz de LINA
 LINA habla como mujer colombiana. Usa la voz del navegador de quien la escucha: busca primero una voz de Colombia, luego de Latinoamérica y, solo si no hay otra, de España. Nunca usa voz de hombre.

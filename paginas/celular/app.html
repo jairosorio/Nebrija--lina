@@ -826,6 +826,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
    <div class="blk">Trato<small>LINA cambia a usted sola si usted lo usa al escribir.</small>${seg('trato', [['tu', 'Tú'], ['usted', 'Usted']])}</div>
    <div class="blk">Tamaño de letra${seg('letra', [['normal', 'Normal'], ['grande', 'Grande']])}</div>
    <div class="blk">Hablarle por micrófono<small>Funciona en la versión con dominio propio, en Chrome. Aquí, escríbele y te responde con su voz.</small></div>
+   <div class="blk">Equipo administrativo<small>Panel del call center: indicadores, proceso, equipo y rituales. Solo para el personal de la universidad.</small><div class="rowB"><a class="btnL" href="admin.html">Abrir panel administrativo</a></div></div>
    <div class="blk"><div class="rowB"><button type="button" class="btnG" id="clearChat">Borrar conversación</button><a class="btnL" href="${LINA_SITE}" rel="noopener">Ir a la página de la universidad</a></div><small>Tus preferencias se recuerdan solo en este navegador. La conversación no se guarda.</small></div>`;
   $('setVoz').addEventListener('change', () => soundBtn.click());
   $('tryVoz').addEventListener('click', () => { if (!voiceOn) soundBtn.click(); speak(T('Así sueno a esta velocidad. ¿Te parece bien?')); });

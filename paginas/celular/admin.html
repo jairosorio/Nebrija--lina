@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LINA · Panel administrativo</title>
+<meta name="claude:search" content="Panel administrativo dentro de la app LINA para manejar el call center de admisiones desde el celular. Tiene un tablero por niveles estratégico, táctico y operacional con tres indicadores cada uno y alertas de escalamiento, semáforo de indicadores editables, la ruta del lead como una línea de metro desde el CRM hasta la matrícula, roles del equipo por sede, el avatar de voz Lina con sus agentes de apoyo y una lista de rituales de control. Funciona como una app móvil de gestión de un contact center.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#0E0C0A">
+<style>
+/* VOICE: operativo, directo, como una app de banco: cifras grandes, cero adorno
+   IDEA: el recorrido del lead es una línea de metro con estaciones y tiempos de paso
+   PICTURE: la línea de ruta del lead con volumen por estación, arriba en "Hoy"
+   COLOUR and TYPE: blanco, negro, azul línea #0a5cff, semáforo verde/ámbar/rojo; Figtree 800 + 400
+   LAYOUT: una columna de móvil, barra de pestañas fija abajo, tarjetas que se abren */
+:root{color-scheme:dark;--bg:#0E0C0A;--ink:#EFE7D6;--mut:#b3a184;--line:#3a2f22;--card:#1a1612;--blue:#C9A55C;--on:#0E0C0A;--red:#e5584f;--amb:#e0b24a;--grn:#3fb37a;--wine:#6e1f19}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 'EB Garamond',Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:'IM Fell English',Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:720px;margin:0 auto;padding:16px 16px 96px}
+.mut{color:var(--mut)}.sm{font-size:13px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:calc(8px + env(safe-area-inset-top)) 0 14px;border-bottom:1px solid var(--blue)}
+.logo{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 1px var(--blue);flex:none}
+.top h1{font-size:22px}.top>div{flex:1}
+.back{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:24px;border:1px solid var(--blue);color:var(--blue);text-decoration:none;font:15px 'IM Fell English SC',Georgia,serif;letter-spacing:.06em;white-space:nowrap}
+.view{display:none;padding-top:18px}.view.on{display:block}
+.view>h2{font-size:clamp(26px,7vw,36px);margin-bottom:6px}
+.lead{margin:0 0 16px}
+</style>
+<header class="wrap" style="padding-bottom:0">
+<div class="top"><img class="logo" src="logo-bn.webp" width="44" height="44" alt=""><div><h1>Panel administrativo</h1><div class="sm mut">Call center de LINA · 20 asesores · varias sedes</div></div><a class="back" href="app.html">Volver a LINA</a></div>
+</header>
+
+<main class="wrap" style="padding-top:0">
+
+<section class="view" id="v-niv" aria-labelledby="t-niv">
+<style>
+.pyr{display:grid;gap:6px;margin:8px 0 8px}
+.py{margin:0 auto;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;min-height:46px}
+.py0{background:var(--wine);color:var(--ink);border:1px solid var(--blue)}.py1{background:var(--blue);color:var(--on)}.py2{background:var(--amb);color:#3a2a00}
+.py .dots{display:flex;gap:5px}.py .dots i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor}
+.lv{margin-top:26px;border-top:6px solid var(--c);padding-top:12px}
+.lv h3{font-size:24px}
+.esc{background:color-mix(in srgb,var(--red) 11%,transparent);border-radius:12px;padding:10px 12px;font-size:15px;margin-top:4px}
+.esc.ok{background:var(--card)}
+</style>
+<h2 id="t-niv">Tablero por niveles</h2>
+<p class="lead mut">Tres niveles, tres indicadores vitales en cada uno. Cada nivel decide a su ritmo y solo sube lo que no puede resolver.</p>
+<div class="pyr" id="pyr"></div>
+<p class="sm mut">Cifras de ejemplo. Toca cualquier indicador para cargar el valor real.</p>
+<div id="lvls"></div>
+</section>
+
+<section class="view" id="v-hoy" aria-labelledby="t-hoy">
+<style>
+.health{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 0 14px}
+.big{font-family:'IM Fell English',Georgia,serif;font-size:clamp(44px,14vw,64px);line-height:1;color:var(--blue)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.p-ok{background:color-mix(in srgb,var(--grn) 20%,transparent);color:#7fdcaa}
+.p-wa{background:color-mix(in srgb,var(--amb) 22%,transparent);color:#f2cf7e}
+.p-ko{background:color-mix(in srgb,var(--red) 20%,transparent);color:#ff9c95}
+.route{position:relative;margin:8px 0 22px;padding-left:34px}
+.route::before{content:"";position:absolute;left:13px;top:12px;bottom:12px;width:8px;border-radius:4px;background:var(--blue)}
+.st{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 0}
+.st::before{content:"";position:absolute;left:-29px;top:11px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.st b{font-weight:600}.st .n{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.st .bar{position:absolute;left:0;bottom:2px;height:3px;background:var(--line);border-radius:2px;width:100%}
+.st .bar i{display:block;height:100%;background:var(--blue);border-radius:2px}
+.grp{font-size:18px;margin:22px 0 8px}
+.k{background:var(--card);border-radius:14px;margin:0 0 8px;border-left:0}
+.k summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:4px 10px;align-items:center;min-height:56px}
+.k summary::-webkit-details-marker{display:none}
+.dot{width:12px;height:12px;border-radius:50%}
+.d-ok{background:var(--grn)}.d-wa{background:var(--amb)}.d-ko{background:var(--red)}
+.k .nm{font-weight:600;line-height:1.25}
+.k .val{font-size:22px;font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.k .meta{grid-column:2/4;font-size:13px;color:var(--mut)}
+.kb{padding:0 14px 14px 36px;font-size:15px}
+.kb p{margin:6px 0}
+.ed{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.ed input{width:120px;font-size:16px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
+.btn{min-height:44px;padding:0 18px;border-radius:24px;border:0;background:var(--blue);color:var(--on);font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+</style>
+<h2 id="t-hoy">Hoy en el call center</h2>
+<p class="lead mut">Toca un indicador para ver quién responde, qué hacer si está en rojo y para cargar el valor real.</p>
+<div class="health"><span class="big" id="score">–</span><span class="mut">de indicadores en verde</span></div>
+<div class="pills" id="pills"></div>
+<h3 class="grp">Ruta del lead esta semana</h3>
+<div class="route" id="route"></div>
+<p class="sm mut" style="margin-top:-12px">Cifras de ejemplo. Reemplázalas con los datos del CRM tocando cada indicador.</p>
+<div id="kpis"></div>
+<div class="ed" style="margin-top:18px"><button class="btn ghost" id="reset" type="button">Volver a los valores de ejemplo</button></div>
+</section>
+
+<section class="view" id="v-embudo" aria-labelledby="t-emb">
+<style>
+.metro{position:relative;padding-left:40px;margin-top:8px}
+.metro::before{content:"";position:absolute;left:15px;top:20px;bottom:20px;width:10px;border-radius:5px;background:var(--blue)}
+.stn{position:relative;padding:0 0 22px}
+.stn::before{content:"";position:absolute;left:-36px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.stn.lina::before{border-color:var(--blue)}
+.stn h3{font-size:18px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.tag{font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--card);white-space:nowrap}
+.tag.b{background:var(--blue);color:var(--on)}
+.stn p{margin:4px 0;font-size:15px}
+</style>
+<h2 id="t-emb">Proceso: del CRM a la matrícula</h2>
+<p class="lead mut">Ocho estaciones. Las azules las hace Lina; las negras, el equipo humano o la universidad. Cada una tiene un tiempo máximo de paso.</p>
+<div class="metro" id="metro"></div>
+</section>
+
+<section class="view" id="v-equipo" aria-labelledby="t-eq">
+<style>
+.role{border-top:2px solid var(--ink);padding:14px 0}
+.role h3{font-size:20px;display:flex;justify-content:space-between;gap:10px}
+.role h3 span{font-weight:400;color:var(--mut);font-size:15px;white-space:nowrap}
+.role ul{margin:6px 0 0;padding-left:18px}.role li{margin:3px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
+th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mut);font-weight:600}
+</style>
+<h2 id="t-eq">Equipo y sedes</h2>
+<p class="lead mut">Estructura recomendada para 20 asesores repartidos en varias sedes.</p>
+<div id="roles"></div>
+<h3 class="grp">Comparativo por sede</h3>
+<div class="scroll"><table><thead><tr><th>Sede</th><th>Asesores</th><th>1er contacto</th><th>Lead→matr.</th></tr></thead><tbody id="sedes"></tbody></table></div>
+<p class="sm mut">Datos de ejemplo: cambia los nombres de sede por los reales.</p>
+</section>
+
+<section class="view" id="v-lina" aria-labelledby="t-lina">
+<style>
+.ag{background:var(--card);border-radius:14px;padding:14px;margin:0 0 10px}
+.ag h3{font-size:17px;display:flex;gap:10px;align-items:center}
+.ag h3 i{width:12px;height:12px;border-radius:50%;background:var(--blue);flex:none}
+.ag.main{background:var(--wine);color:var(--ink);border:1px solid var(--blue)}.ag.main h3 i{background:var(--blue)}
+.ag p{margin:6px 0 0;font-size:15px}
+.rule{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.rule b{color:var(--blue);font-weight:800;flex:none;width:22px}
+</style>
+<h2 id="t-lina">Lina y sus agentes</h2>
+<p class="lead mut">Lina es la cara: el avatar de voz dentro de la app. Detrás trabajan cinco agentes que nadie ve.</p>
+<div id="agents"></div>
+<h3 class="grp">Lina pasa la conversación a un asesor cuando…</h3>
+<div id="handoff"></div>
+<h3 class="grp">Lina nunca…</h3>
+<div id="never"></div>
+</section>
+
+<section class="view" id="v-rit" aria-labelledby="t-rit">
+<style>
+.chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--blue);flex:none}
+.chk .t{font-weight:600}.chk.done .t{text-decoration:line-through;color:var(--mut)}
+.prog{font-size:13px;color:var(--mut);font-weight:400}
+</style>
+<h2 id="t-rit">Rituales de control</h2>
+<p class="lead mut">Marca lo que ya se hizo. Las marcas se guardan en este teléfono.</p>
+<div id="rits"></div>
+</section>
+
+</main>
+
+<style>
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--blue);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:5}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 11px;font-size:12px;font-weight:600;color:var(--mut);text-decoration:none;min-height:56px}
+nav.tabs a i{width:22px;height:6px;border-radius:3px;background:var(--line)}
+nav.tabs a[aria-current=page]{color:var(--ink)}nav.tabs a[aria-current=page] i{background:var(--blue)}
+</style>
+<nav class="tabs" aria-label="Secciones">
+<a href="#niveles"><i></i>Niveles</a><a href="#hoy"><i></i>Hoy</a><a href="#embudo"><i></i>Proceso</a><a href="#equipo"><i></i>Equipo</a><a href="#lina"><i></i>Lina</a><a href="#rituales"><i></i>Rituales</a>
+</nav>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const KPIS=[
+{g:'Estratégico',hide:1,id:'s1',n:'Matrículas frente a la meta',v:82,m:95,d:'max',u:'%',r:1,o:'Comité de dirección',a:'Revisar la mezcla de programas y la capacidad por sede. No subir la inversión en pauta mientras el primer contacto pase de 10 min.'},
+{g:'Estratégico',hide:1,id:'s2',n:'Costo por matrícula del call center',v:185,m:200,d:'min',u:' USD',r:0,o:'Gerente del proyecto',a:'Revisar costo por asesor, por sede y por hora de Lina; mover capacidad a la sede que más convierte.'},
+{g:'Estratégico',hide:1,id:'s3',n:'Proceso resuelto en la app con Lina',v:34,m:50,d:'max',u:'%',r:1,o:'Gerente del proyecto',a:'Ampliar lo que Lina resuelve sola: agenda, carga de documentos, estado de la solicitud y recordatorios de pago.'},
+{g:'Velocidad',id:'t1',r:4,n:'Tiempo al primer contacto',v:47,m:5,d:'min',u:' min',o:'Supervisor de sede',a:'Activar ruteo automático desde el CRM, alerta a los 3 min y reasignación a los 5 min. Lina saluda en menos de 1 min mientras tanto.'},
+{g:'Velocidad',id:'t2',n:'Leads contactados en la primera hora',v:54,m:80,d:'max',u:'%',o:'Coordinador del call center',a:'Ajustar turnos a las horas pico de llegada de leads (noches y fines de semana incluidos).'},
+{g:'Velocidad',id:'t3',r:2,n:'Leads sin gestionar más de 24 h',v:9,m:2,d:'min',u:'%',o:'Supervisor de sede',a:'Barrido a las 11:00 y a las 16:00; lo que quede se reasigna a la sede con capacidad libre.'},
+{g:'Productividad',id:'p1',r:2,n:'Contactabilidad a 48 h',v:63,m:75,d:'max',u:'%',o:'Coordinador del call center',a:'Cadencia mixta: 3 intentos el día 1 (llamada, WhatsApp, llamada) y luego uno cada 48 h por 14 días.'},
+{g:'Productividad',id:'p2',n:'Intentos antes de cerrar un lead',v:3.8,m:8,d:'max',u:'',o:'Supervisor de sede',a:'Bloquear en el CRM el cierre de un lead antes del intento 8, salvo que pida no ser contactado.'},
+{g:'Productividad',id:'p3',r:0,n:'Conversaciones efectivas por asesor al día',v:22,m:25,d:'max',u:'',o:'Analista QA y WFM',a:'Lina filtra los leads fríos; los asesores solo reciben los calificados A y B.'},
+{g:'Conversión',id:'c1',n:'Lead a entrevista u orientación',v:17,m:20,d:'max',u:'%',o:'Coordinador del call center',a:'Lina ofrece agendar en la misma llamada con un clic en la app; recordatorio 24 h y 1 h antes.'},
+{g:'Conversión',id:'c2',n:'Aplicación a matrícula',v:31,m:35,d:'max',u:'%',o:'Supervisor de sede',a:'Secuencia para quien aplicó y no pagó; llamada de cierre con asesor financiero y opciones de pago.'},
+{g:'Conversión',id:'c3',r:3,n:'Lead a matrícula',v:4.1,m:6,d:'max',u:'%',o:'Coordinador del call center',a:'Se mueve al corregir velocidad y contactabilidad. Revisar por sede, programa y asesor cada lunes.'},
+{g:'Calidad',id:'q1',n:'Puntaje de calidad de llamadas',v:86,m:85,d:'max',u:'/100',o:'Analista QA y WFM',a:'Calibración los miércoles con 5 llamadas por asesor y coaching 1 a 1 a los tres más bajos.'},
+{g:'Calidad',id:'q2',r:1,n:'Traspasos de Lina sin pérdida',v:88,m:90,d:'max',u:'%',o:'Coordinador del call center',a:'El asesor recibe el resumen de Lina antes de hablar; si nadie toma el traspaso en 2 min, Lina agenda la llamada.'},
+{g:'Calidad',id:'q3',n:'Leads válidos que llegan del CRM',v:91,m:85,d:'max',u:'%',o:'Equipo de datos',a:'Deduplicar y validar teléfono y correo al entrar; reportar a Performance las fuentes con más leads basura.'}
+];
+const FMT=new Intl.NumberFormat('es',{maximumFractionDigits:1});
+let vals=store.get('nl-kpi-v1',{});
+const val=k=>vals[k.id]!==undefined?vals[k.id]:k.v;
+const stat=k=>{const v=val(k),m=k.m;if(k.d==='min'){if(v<=m)return'ok';return v<=m*1.5?'wa':'ko'}if(v>=m)return'ok';return v>=m*0.85?'wa':'ko'};
+const LBL={ok:'En meta',wa:'Atención',ko:'Crítico'};
+
+const card=k=>{const s=stat(k);return `<details class="k" data-id="${k.id}"><summary><span class="dot d-${s}" aria-hidden="true"></span><span class="nm">${k.n}</span><span class="val">${FMT.format(val(k))}${k.u}</span><span class="meta">Meta ${k.d==='min'?'≤':'≥'} ${FMT.format(k.m)}${k.u} · <span class="pill p-${s}">${LBL[s]}</span></span></summary>
+  <div class="kb"><p><b>Responde:</b> ${k.o}</p><p><b>Si no cumple:</b> ${k.a}</p>
+  <form class="ed"><label class="sm" for="in-${k.id}">Valor real</label><input id="in-${k.id}" inputmode="decimal" value="${FMT.format(val(k))}"><button class="btn" type="submit">Guardar</button></form></div></details>`};
+function drawKpis(){
+ let html='',last='',c={ok:0,wa:0,ko:0};
+ KPIS.filter(k=>!k.hide).forEach(k=>{c[stat(k)]++;
+  if(k.g!==last){html+=`<h3 class="grp">${k.g}</h3>`;last=k.g}
+  html+=card(k)});
+ $('#kpis').innerHTML=html;
+ $('#score').textContent=Math.round(c.ok/KPIS.length*100)+'%';
+ $('#pills').innerHTML=`<span class="pill p-ok">${c.ok} en meta</span><span class="pill p-wa">${c.wa} en atención</span><span class="pill p-ko">${c.ko} críticos</span>`;
+}
+const LV=[
+{n:'Estratégico',c:'var(--wine)',who:'Comité de dirección: universidad y gerente del proyecto',cad:'mensual y trimestral',dec:'metas, presupuesto, asesores por sede y alcance de Lina',per:'meses',ids:['s1','s2','s3'],up:''},
+{n:'Táctico',c:'var(--blue)',who:'Coordinador, líder de Lina y analista QA/WFM',cad:'semanal',dec:'reparto de metas, turnos, guiones y reglas de traspaso',per:'semanas',ids:['c3','p1','q2'],up:'comité de dirección'},
+{n:'Operacional',c:'var(--amb)',who:'Supervisores, Lina con sus agentes y 20 asesores',cad:'diario y en tiempo real',dec:'qué lead se atiende ya y quién lo atiende',per:'días',ids:['t1','t3','p3'],up:'comité táctico del lunes'}];
+function drawNiv(){
+ const by=Object.fromEntries(KPIS.map(k=>[k.id,k]));
+ $('#pyr').innerHTML=LV.map((l,i)=>{const ks=l.ids.map(id=>by[id]);return `<div class="py py${i}" style="width:${[62,81,100][i]}%"><span>${l.n}</span><span class="dots">${ks.map(k=>`<i class="d-${stat(k)}" title="${k.n}"></i>`).join('')}</span></div>`}).join('');
+ $('#lvls').innerHTML=LV.map(l=>{const ks=l.ids.map(id=>by[id]);const up=ks.filter(k=>stat(k)==='ko'&&(k.r||0)>=2);
+  const e=up.length?up.map(k=>`<div class="esc"><b>Escalar:</b> ${k.n} lleva ${k.r} ${l.per} en rojo. ${l.up?'Sube al '+l.up+' con causa y propuesta.':'Decisión del comité este mes.'}</div>`).join(''):`<div class="esc ok">Nada que escalar: este nivel lo resuelve con sus rituales.</div>`;
+  return `<div class="lv" style="--c:${l.c}"><h3>${l.n}</h3><p class="sm mut" style="margin:4px 0 2px">${l.who}</p><p class="sm" style="margin:0 0 10px"><b>Ritmo:</b> ${l.cad}. <b>Decide:</b> ${l.dec}.</p>${ks.map(card).join('')}${e}</div>`}).join('');
+}
+const drawAll=()=>{drawKpis();drawNiv()};
+document.addEventListener('submit',e=>{if(!e.target.closest('details.k'))return;e.preventDefault();const d=e.target.closest('details');const id=d.dataset.id;const raw=e.target.querySelector('input').value.replace(/\s/g,'').replace(',','.');const n=parseFloat(raw);if(!isFinite(n)){e.target.querySelector('input').setCustomValidity('Escribe un número');e.target.querySelector('input').reportValidity();return}vals[id]=n;store.set('nl-kpi-v1',vals);drawAll();const nd=document.querySelector(`.view.on details[data-id="${id}"]`);if(nd)nd.open=true});
+document.addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
+$('#reset').addEventListener('click',()=>{vals={};store.set('nl-kpi-v1',vals);drawAll()});
+
+const ROUTE=[['Leads recibidos del CRM',1000],['Atendidos por Lina',870],['Contactados por asesor',630],['Entrevista u orientación',170],['Aplicaciones',132],['Matrículas',41]];
+$('#route').innerHTML=ROUTE.map(([n,v])=>`<div class="st"><b>${n}</b><span class="n">${FMT.format(v)}</span><span class="bar"><i style="width:${v/ROUTE[0][1]*100}%"></i></span></div>`).join('');
+
+const ST=[
+{l:1,n:'El lead entra al CRM',sla:'Al instante',w:'Agente de datos',t:'Se valida teléfono y correo, se eliminan duplicados y se marca fuente, campaña y programa.'},
+{l:1,n:'Lina saluda y califica',sla:'Menos de 1 min',w:'Lina',t:'Por voz en la app o por WhatsApp: confirma programa de interés, perfil, plazos y forma de pago. Asigna puntaje A, B o C.'},
+{l:1,n:'Asignación a un asesor',sla:'Menos de 1 min',w:'Agente de ruteo',t:'Por sede, programa y disponibilidad, en turno rotativo. Los leads A van primero; los C pasan a seguimiento automático.'},
+{l:0,n:'Primer contacto humano',sla:'Máximo 5 min',w:'Asesor',t:'El asesor llama con el resumen de Lina en pantalla. Si no contesta, arranca la cadencia de 14 días.'},
+{l:0,n:'Entrevista u orientación',sla:'Máximo 48 h',w:'Asesor',t:'Videollamada o llamada para explicar el programa, la metodología online, el precio y la financiación. Lina recuerda la cita.'},
+{l:1,n:'Aplicación y documentos',sla:'Máximo 7 días',w:'Lina y agente de seguimiento',t:'Lina guía la carga de documentos en la app y avisa lo que falta. El asesor solo interviene si hay dudas.'},
+{l:0,n:'Admisión',sla:'Máximo 72 h',w:'Universidad',t:'Admisiones revisa y responde. El coordinador escala los casos que pasen del plazo.'},
+{l:0,n:'Pago y matrícula',sla:'Antes del cierre de cohorte',w:'Asesor y asesor financiero',t:'Llamada de cierre, opciones de pago y becas aprobadas. Se confirma la matrícula y se entrega a bienvenida.'}];
+$('#metro').innerHTML=ST.map(s=>`<div class="stn${s.l?' lina':''}"><h3>${s.n}</h3><div class="tags"><span class="tag${s.l?' b':''}">${s.w}</span><span class="tag">${s.sla}</span></div><p>${s.t}</p></div>`).join('');
+
+const ROLES=[
+{n:'Coordinador del call center',q:'1',f:['Responde por la conversión lead a matrícula de todas las sedes','Reparte metas por sede, programa y asesor','Dirige el comité táctico de los lunes con Performance y Data','Escala a la universidad los cuellos de botella de admisión']},
+{n:'Supervisores de sede',q:'1 por cada 7 a 10 asesores',f:['Huddle diario de 10 min y barridos de leads a las 11:00 y 16:00','Escucha llamadas y da coaching en vivo','Vigila tiempo al primer contacto y leads sin gestionar']},
+{n:'Asesores de admisión',q:'20',f:['Toman los leads que Lina califica y ruteó','Orientan, agendan entrevistas y cierran la matrícula','Registran cada intento y resultado en el CRM']},
+{n:'Analista de QA y WFM',q:'1',f:['Arma turnos según las horas pico de llegada de leads','Califica llamadas con una rúbrica única','Prepara la calibración de los miércoles']},
+{n:'Asesor financiero',q:'1 compartido',f:['Becas, descuentos y planes de pago aprobados','Llamada de cierre de los casos trabados por precio']}];
+$('#roles').innerHTML=ROLES.map(r=>`<div class="role"><h3>${r.n}<span>${r.q}</span></h3><ul>${r.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const SEDES=[['Sede A',8,'38 min','4,6%'],['Sede B',7,'52 min','3,9%'],['Sede C',5,'55 min','3,5%']];
+$('#sedes').innerHTML=SEDES.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+const AG=[
+{m:1,n:'Lina, avatar de voz',t:'Atiende 24/7 dentro de la app, como el asistente de un banco: saluda, resuelve dudas frecuentes, califica, agenda y guía la carga de documentos.'},
+{n:'Agente de ruteo',t:'Decide a qué asesor va cada lead según sede, programa, puntaje y disponibilidad. Reasigna si nadie llama en 5 min.'},
+{n:'Copiloto del asesor',t:'Antes de cada llamada muestra el resumen de lo que habló Lina, el puntaje y respuestas sugeridas a las objeciones.'},
+{n:'Agente de seguimiento',t:'Ejecuta la cadencia de 14 días y las secuencias para quien aplicó y no pagó o fue admitido y no se matriculó.'},
+{n:'Agente de calidad',t:'Transcribe y califica el 100% de las llamadas y conversaciones de Lina; marca las que el supervisor debe escuchar.'},
+{n:'Agente de datos',t:'Limpia el CRM, actualiza este tablero y avisa cuando un indicador cambia de color.'}];
+$('#agents').innerHTML=AG.map(a=>`<div class="ag${a.m?' main':''}"><h3><i aria-hidden="true"></i>${a.n}</h3><p>${a.t}</p></div>`).join('');
+const HO=['El lead tiene puntaje A: listo para hablar de matrícula','Pide hablar con una persona','La duda es de precio, beca o financiación','Detecta frustración o dos respuestas sin resolver','El caso es una excepción académica o de documentos'];
+$('#handoff').innerHTML=HO.map((x,i)=>`<div class="rule"><b>${i+1}</b><span>${x}</span></div>`).join('');
+const NV=['Promete becas, descuentos o fechas que la universidad no aprobó','Da información de títulos o requisitos sin el texto oficial','Cierra un lead: solo un asesor puede descartarlo'];
+$('#never').innerHTML=NV.map((x,i)=>`<div class="rule"><b>×</b><span>${x}</span></div>`).join('');
+
+const RIT={Diario:['8:00 · Huddle de 10 min por sede: metas del día y leads A pendientes','11:00 · Barrido de leads sin gestionar y reasignación','16:00 · Corte de tiempo al primer contacto por asesor','Cierre · Lina y el agente de datos envían el resumen del día'],
+Semanal:['Lunes · Comité táctico de 45 min con Performance y Data','Miércoles · Calibración de calidad: 5 llamadas por asesor','Viernes · Coaching 1 a 1 con los 3 asesores de menor conversión','Viernes · Ajuste de turnos para la semana siguiente'],
+Mensual:['Revisión por cohorte con admisiones de la universidad','Ajuste del puntaje de Lina y de los guiones','Revisión de metas por sede y reconocimiento al mejor equipo']};
+let done=store.get('nl-rit-v1',{});
+function drawRit(){$('#rits').innerHTML=Object.entries(RIT).map(([f,items])=>{const n=items.filter((_,i)=>done[f+i]).length;return`<h3 class="grp">${f} <span class="prog">${n} de ${items.length}</span></h3>`+items.map((x,i)=>`<label class="chk${done[f+i]?' done':''}"><input type="checkbox" data-k="${f+i}"${done[f+i]?' checked':''}><span class="t">${x}</span></label>`).join('')+`<button class="btn ghost" type="button" data-reset="${f}" style="margin-top:10px">Reiniciar ${f.toLowerCase()}</button>`}).join('')}
+$('#rits').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;store.set('nl-rit-v1',done);drawRit()});
+$('#rits').addEventListener('click',e=>{const f=e.target.dataset.reset;if(!f)return;Object.keys(done).forEach(k=>{if(k.startsWith(f))delete done[k]});store.set('nl-rit-v1',done);drawRit()});
+
+const VIEWS={niveles:'v-niv',hoy:'v-hoy',embudo:'v-embudo',equipo:'v-equipo',lina:'v-lina',rituales:'v-rit'};
+function route(){const h=(location.hash||'#niveles').slice(1);const key=VIEWS[h]?h:'niveles';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[key]));document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
+window.addEventListener('hashchange',route);
+drawAll();drawRit();route();
+}
+</script>
+</body>
+</html>
