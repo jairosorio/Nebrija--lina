@@ -81,6 +81,15 @@ header.fijo{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:0;p
 .stt[data-s="1"]{background:color-mix(in srgb,var(--amb) 22%,transparent);border-color:var(--amb);color:#f2cf7e}
 .stt[data-s="2"]{background:color-mix(in srgb,var(--grn) 20%,transparent);border-color:var(--grn);color:#7fdcaa}
 .ac.hecho p{color:var(--mut)}
+.ase{margin-top:34px;border-top:1px solid var(--blue);padding-top:16px}.ase>h2{font-size:clamp(24px,6.5vw,32px)}
+.po{background:var(--card);border-radius:14px;margin:12px 0;border:1px solid var(--line)}
+.po summary{list-style:none;cursor:pointer;padding:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:56px}
+.po summary::-webkit-details-marker{display:none}
+.po summary h3{font-size:20px}.po summary span{color:var(--blue);font-size:22px;line-height:1}
+.po[open] summary span{transform:rotate(45deg)}
+.pob{padding:0 14px 14px}.pob h4{font-size:16px;margin:14px 0 4px;color:var(--blue);font-weight:600}
+.pob ul{margin:0;padding-left:18px}.pob li{margin:4px 0;font-size:15px}
+.esc3{display:grid;gap:8px;margin-top:8px}.esc3 div{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}.esc3 .dot{margin-top:6px}
 </style>
 <h2 id="t-niv">Tablero por niveles</h2>
 <p class="lead mut">Tres niveles, tres indicadores vitales en cada uno. Toca un nivel de la figura para ver cómo le fue mes a mes este año.</p>
@@ -89,6 +98,61 @@ header.fijo{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:0;p
 <p class="sm mut">Cifras de ejemplo. Toca cualquier indicador para cargar el valor real.</p>
 <div id="lvls"></div>
 <div class="plan"><h2>Plan de acción por nivel</h2><p class="lead mut" style="margin-top:6px">Lo que hay que hacer con cada indicador que no está en verde. Toca el estado para cambiarlo: pendiente, en curso o hecho. Se guarda en este celular.</p><div id="plan"></div></div>
+<div class="ase"><h2>Los asesores</h2><p class="lead mut" style="margin-top:6px">Las reglas del equipo de 20 asesores: cómo se motivan, cómo se forman y cómo se les hace seguimiento. Toca cada tema para abrirlo.</p>
+
+<details class="po" open><summary><h3>Políticas de motivación</h3><span aria-hidden="true">+</span></summary><div class="pob">
+<h4>Pago variable</h4><ul>
+<li>Un sueldo fijo más un bono mensual por <b>matrículas cerradas</b>, no por llamadas hechas.</li>
+<li>El bono solo se paga completo si el asesor tiene <b>calidad de llamadas de 85 o más</b>. Así nadie vende a la fuerza.</li>
+<li>Bono extra por matrícula de un lead que <b>Lina le pasó y él cerró</b> en menos de 7 días.</li></ul>
+<h4>Reconocimiento</h4><ul>
+<li>Cada viernes, en el huddle, se nombra al asesor de la semana de cada sede.</li>
+<li>Cada mes, la sede ganadora en conversión recibe un premio de equipo.</li>
+<li>La mejor llamada del mes se usa como ejemplo en la formación, con el nombre del asesor.</li></ul>
+<h4>Crecimiento</h4><ul>
+<li>Camino claro: <b>asesor → asesor senior → supervisor de sede</b>.</li>
+<li>Para subir: 6 meses en verde en conversión y calidad, y haber acompañado a un asesor nuevo.</li></ul>
+<h4>Bienestar</h4><ul>
+<li>Turnos publicados con una semana de anticipación y repartidos con justicia, incluidas noches y fines de semana.</li>
+<li>Pausas cortas cada 2 horas de llamadas.</li>
+<li>Lina filtra los leads fríos: el asesor gasta su tiempo en gente interesada.</li></ul>
+</div></details>
+
+<details class="po"><summary><h3>Políticas de formación</h3><span aria-hidden="true">+</span></summary><div class="pob">
+<h4>Entrada (primeras 2 semanas)</h4><ul>
+<li>Semana 1: los 18 programas online, el proceso de admisión, becas, precios y pagos.</li>
+<li>Semana 2: el CRM, cómo recibir un lead de Lina, guiones y respuestas a las 5 objeciones principales.</li>
+<li>Escucha llamadas de un asesor senior y hace llamadas acompañado.</li>
+<li><b>Certificación</b> antes de recibir leads solo: examen de programas y 3 llamadas de prueba con nota de 80 o más.</li></ul>
+<h4>Formación continua</h4><ul>
+<li>30 minutos cada semana por sede: un tema, un programa o una objeción.</li>
+<li>Calibración de los miércoles: se escuchan llamadas reales y se califican juntos.</li>
+<li>Biblioteca con las mejores llamadas, para escuchar desde el celular.</li></ul>
+<h4>Actualización por cohorte</h4><ul>
+<li>Antes de cada cohorte: novedades de programas, fechas, becas y precios aprobados por la universidad.</li>
+<li>Repaso corto con 5 preguntas para comprobar que todos lo tienen claro.</li></ul>
+</div></details>
+
+<details class="po"><summary><h3>Seguimiento y control</h3><span aria-hidden="true">+</span></summary><div class="pob">
+<h4>Ficha de cada asesor (se mira cada semana)</h4><ul>
+<li><b>Tiempo al primer contacto:</b> 5 minutos o menos.</li>
+<li><b>Conversaciones efectivas al día:</b> 25 o más.</li>
+<li><b>Conversión de lead a matrícula:</b> 6% o más.</li>
+<li><b>Calidad de llamadas:</b> 85 o más sobre 100.</li>
+<li><b>CRM al día:</b> cada intento registrado el mismo día.</li></ul>
+<h4>Cada cuánto</h4><ul>
+<li>Diario: el supervisor revisa los tiempos de contacto y los leads sin gestionar.</li>
+<li>Semanal: ficha del asesor y escucha de 5 llamadas.</li>
+<li>Mensual: conversación 1 a 1 con el supervisor sobre su avance.</li></ul>
+<h4>Qué pasa según el color de su ficha</h4>
+<div class="esc3">
+<div><span class="dot d-ok" aria-hidden="true"></span><span><b>Verde:</b> sigue igual, entra al reconocimiento y suma para subir de cargo.</span></div>
+<div><span class="dot d-wa" aria-hidden="true"></span><span><b>Amarillo:</b> coaching del supervisor esa misma semana, con 2 llamadas escuchadas juntos.</span></div>
+<div><span class="dot d-ko" aria-hidden="true"></span><span><b>Rojo 2 semanas seguidas:</b> plan de mejora de 30 días por escrito, con metas y acompañamiento de un asesor senior.</span></div>
+<div><span class="dot d-ko" aria-hidden="true"></span><span><b>Sin mejora a los 30 días:</b> el coordinador decide con Recursos Humanos: cambio de tarea, más formación u otra decisión.</span></div>
+</div>
+</div></details>
+</div>
 </section>
 
 <section class="view" id="v-hoy" aria-labelledby="t-hoy">
