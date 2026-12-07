@@ -89,6 +89,10 @@ header.fijo{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:0;p
 .po[open] summary span{transform:rotate(45deg)}
 .pob{padding:0 14px 14px}.pob h4{font-size:16px;margin:14px 0 4px;color:var(--blue);font-weight:600}
 .pob ul{margin:0;padding-left:18px}.pob li{margin:4px 0;font-size:15px}
+.py3{background:var(--ink);color:var(--bg)}
+.hb{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:8px;align-items:center;margin:8px 0;font-size:15px}
+.hb .tr{position:relative;height:16px;background:var(--bg);border-radius:4px}.hb .tr i{display:block;height:100%;border-radius:4px}
+.hb .mk{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--ink);opacity:.8}.hb b{text-align:right;font-variant-numeric:tabular-nums}
 .fa{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:12px 14px;margin:10px 0}
 .fah{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.fah b{font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}.chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
@@ -97,7 +101,7 @@ header.fijo{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:0;p
 .esc3{display:grid;gap:8px;margin-top:8px}.esc3 div{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}.esc3 .dot{margin-top:6px}
 </style>
 <h2 id="t-niv">Tablero por niveles</h2>
-<p class="lead mut">Tres niveles, tres indicadores vitales en cada uno. Toca un nivel de la figura para ver cómo le fue mes a mes este año.</p>
+<p class="lead mut">Tres niveles, tres indicadores vitales en cada uno. Toca un nivel de la figura para ver cómo le fue mes a mes este año, o toca «Asesores» para ver su seguimiento.</p>
 <div class="pyr" id="pyr"></div>
 <div id="hist" aria-live="polite"></div>
 <p class="sm mut">Cifras de ejemplo. Toca cualquier indicador para cargar el valor real.</p>
@@ -335,7 +339,8 @@ const LV=[
 {n:'Operacional',c:'var(--amb)',who:'Supervisores, Lina con sus agentes y 20 asesores',cad:'diario y en tiempo real',dec:'qué lead se atiende ya y quién lo atiende',per:'días',ids:['t1','t3','p3'],up:'comité táctico del lunes'}];
 function drawNiv(){
  const by=Object.fromEntries(KPIS.map(k=>[k.id,k]));
- $('#pyr').innerHTML=LV.map((l,i)=>{const ks=l.ids.map(id=>by[id]);return `<div style="width:${[62,81,100][i]}%;margin:0 auto"><button type="button" class="py py${i}" data-lv="${i}" aria-expanded="${openLv===i}" aria-controls="hist"><span>${l.n}</span><span class="dots">${ks.map(k=>`<i class="d-${stat(k)}" title="${k.n}"></i>`).join('')}<b aria-hidden="true">${openLv===i?'−':'+'}</b></span></button></div>`}).join('');
+ $('#pyr').innerHTML=LV.map((l,i)=>{const ks=l.ids.map(id=>by[id]);return `<div style="width:${[62,81,100][i]}%;margin:0 auto"><button type="button" class="py py${i}" data-lv="${i}" aria-expanded="${openLv===i}" aria-controls="hist"><span>${l.n}</span><span class="dots">${ks.map(k=>`<i class="d-${stat(k)}" title="${k.n}"></i>`).join('')}<b aria-hidden="true">${openLv===i?'−':'+'}</b></span></button></div>`}).join('')
+  +`<div style="width:100%;margin:6px auto 0"><button type="button" class="py py3" data-lv="3" aria-expanded="${openLv===3}" aria-controls="hist"><span>Asesores</span><span class="dots">${aseData().map(a=>`<i class="d-${a.g}" title="${a.n}"></i>`).join('')}<b aria-hidden="true">${openLv===3?'−':'+'}</b></span></button></div>`;
  drawHist(by);
  $('#lvls').innerHTML=LV.map(l=>{const ks=l.ids.map(id=>by[id]);const up=ks.filter(k=>stat(k)==='ko'&&(k.r||0)>=2);
   const e=up.length?up.map(k=>`<div class="esc"><b>Escalar:</b> ${k.n} lleva ${k.r} ${l.per} en rojo. ${l.up?'Sube al '+l.up+' con causa y propuesta.':'Decisión del comité este mes.'}</div>`).join(''):`<div class="esc ok">Nada que escalar: este nivel lo resuelve con sus rituales.</div>`;
@@ -347,6 +352,7 @@ const YEAR=new Date().getFullYear();
 const serie=k=>{const end=val(k),a=k.y0;return MES.map((_,i)=>{if(i===11)return end;const base=a+(end-a)*i/11;const n=Math.sin((i+1)*2.3+k.id.charCodeAt(1))*Math.abs(end-a)*0.12;const v=base+n;return Math.abs(end)<10?Math.round(v*10)/10:Math.round(v)})};
 function drawHist(by){
  const h=$('#hist');if(openLv<0){h.innerHTML='';return}
+ if(openLv===3){h.innerHTML=histAse();return}
  const l=LV[openLv],ks=l.ids.map(id=>by[id]),S=ks.map(serie);
  const cell=(k,v)=>`<td><i class="d-${statV(k,v)}" aria-hidden="true"></i>${FMT.format(v)}${k.u==='%'?'%':''}</td>`;
  const verdes=ks.map((k,j)=>S[j].filter(v=>statV(k,v)==='ok').length);
@@ -381,18 +387,36 @@ const ASE=[
 {n:'Mariana Castro',s:'Sede C',t:5,c:24,v:6.1,q:83,r:96,sem:0,mv:2},
 {n:'Paula Herrera',s:'Sede C',t:9,c:19,v:3.8,q:74,r:82,sem:5,mv:0},
 {n:'Juliana Vargas',s:'Sede A',t:2,c:34,v:8.9,q:95,r:100,sem:0,mv:7}];
-function drawAse(){
+function aseData(){
  const st=(f,v)=>statV({d:f[3],m:f[4]},v);
- const cnt={ok:0,wa:0,ko:0};
- const rows=[...ASE].sort((a,b)=>b.v-a.v).map(a=>{const ss=FM.map(f=>st(f,a[f[0]]));const rojos=ss.filter(x=>x==='ko').length;
-  const g=rojos>=2?'ko':(rojos||ss.includes('wa'))?'wa':'ok';cnt[g]++;
+ return ASE.map((a,ix)=>{const ss=FM.map(f=>st(f,a[f[0]]));const rojos=ss.filter(x=>x==='ko').length;
+  const g=rojos>=2?'ko':(rojos||ss.includes('wa'))?'wa':'ok';
   const acc=g==='ok'?(a.mv>=6?`Verde ${a.mv} meses: candidata a asesora senior. Entra al reconocimiento del mes.`:'Sigue igual y entra al reconocimiento de la semana.')
    :g==='wa'?'Coaching del supervisor esta semana, con 2 llamadas escuchadas juntas, en lo que salió en amarillo o rojo.'
    :a.sem>=5?`Lleva ${a.sem} semanas en rojo y el plan de 30 días no dio resultado: el coordinador decide con Recursos Humanos.`
    :a.sem>=2?`Lleva ${a.sem} semanas en rojo: plan de mejora de 30 días por escrito, acompañada por una asesora senior.`:'Primera semana en rojo: coaching inmediato del supervisor.';
-  return `<div class="fa"><div class="fah"><b>${a.n}</b><span class="pill p-${g}">${a.s} · ${LBL[g]}</span></div>
-  <div class="chips">${FM.map((f,j)=>`<span><i class="d-${ss[j]}" aria-hidden="true"></i>${f[1]} ${FMT.format(a[f[0]])}${f[2]}</span>`).join('')}</div>
-  <p><b>Qué se hace:</b> ${acc}</p></div>`}).join('');
+  const quien=g==='ko'&&a.sem>=5?'Coordinador y Recursos Humanos':'Supervisor de la '+a.s;
+  const plazo=g==='wa'?'Esta semana':a.sem>=5?'Este mes':'Próximos 30 días';
+  return {...a,key:'a'+ix,ss,g,acc,quien,plazo}}).sort((a,b)=>b.v-a.v);
+}
+const fichaAse=(a,btn)=>{const e=plan[a.key]||0;return `<div class="fa"><div class="fah"><b>${a.n}</b><span class="pill p-${a.g}">${a.s} · ${LBL[a.g]}</span></div>
+  <div class="chips">${FM.map((f,j)=>`<span><i class="d-${a.ss[j]}" aria-hidden="true"></i>${f[1]} ${FMT.format(a[f[0]])}${f[2]}</span>`).join('')}</div>
+  <p><b>Qué se hace:</b> ${a.acc}</p>${btn&&a.g!=='ok'?`<p class="sm mut" style="margin-top:4px">Responde: ${a.quien} · Plazo: ${a.plazo}</p><button type="button" class="stt" data-k="${a.key}" data-s="${e}" aria-label="Estado del plan de ${a.n}: ${EST[e]}. Tocar para cambiar">${EST[e]}</button>`:''}</div>`};
+function histAse(){
+ const A=aseData(),top=Math.max(...A.map(a=>a.v),6)*1.15,c={ok:0,wa:0,ko:0};A.forEach(a=>c[a.g]++);
+ const pend=A.filter(a=>a.g!=='ok'),hechas=pend.filter(a=>plan[a.key]===2).length;
+ return `<div class="hist"><h3>Asesores: seguimiento</h3><p class="sm mut" style="margin:4px 0 0">Nombres ficticios y cifras de ejemplo. La línea punteada es la meta.</p>
+ <div class="pills" style="margin:10px 0"><span class="pill p-ok">${c.ok} en verde</span><span class="pill p-wa">${c.wa} en amarillo</span><span class="pill p-ko">${c.ko} en rojo</span></div>
+ <div class="ch"><div class="chh"><b>Conversión de lead a matrícula</b><span class="sm mut">Meta ≥ 6%</span></div>
+ ${A.map(a=>`<div class="hb"><span>${a.n.split(' ')[0]}</span><span class="tr"><i class="d-${statV({d:'max',m:6},a.v)}" style="width:${a.v/top*100}%"></i><span class="mk" style="left:${6/top*100}%"></span></span><b>${FMT.format(a.v)}%</b></div>`).join('')}</div>
+ <div class="ch"><div class="chh"><b>Primer contacto</b><span class="sm mut">Meta ≤ 5 min · más corto es mejor</span></div>
+ ${(()=>{const t2=Math.max(...A.map(a=>a.t),5)*1.15;return A.map(a=>`<div class="hb"><span>${a.n.split(' ')[0]}</span><span class="tr"><i class="d-${statV({d:'min',m:5},a.t)}" style="width:${a.t/t2*100}%"></i><span class="mk" style="left:${5/t2*100}%"></span></span><b>${a.t} min</b></div>`).join('')})()}</div>
+ <div class="pl" style="--c:var(--ink)"><div class="plh"><h3>Plan de acción · Asesores</h3><span class="sm mut">${pend.length} ${pend.length===1?'acción':'acciones'} · ${hechas} ${hechas===1?'hecha':'hechas'}</span></div>
+ ${A.map(a=>fichaAse(a,true)).join('')}</div></div>`;
+}
+function drawAse(){
+ const cnt={ok:0,wa:0,ko:0};
+ const rows=aseData().map(a=>{cnt[a.g]++;return fichaAse(a,false)}).join('');
  $('#ase7').innerHTML=rows;
  $('#aseRes').innerHTML=`<span class="pill p-ok">${cnt.ok} en verde</span><span class="pill p-wa">${cnt.wa} en amarillo</span><span class="pill p-ko">${cnt.ko} en rojo</span>`;
 }
