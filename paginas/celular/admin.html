@@ -89,6 +89,11 @@ header.fijo{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:0;p
 .po[open] summary span{transform:rotate(45deg)}
 .pob{padding:0 14px 14px}.pob h4{font-size:16px;margin:14px 0 4px;color:var(--blue);font-weight:600}
 .pob ul{margin:0;padding-left:18px}.pob li{margin:4px 0;font-size:15px}
+.fa{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:12px 14px;margin:10px 0}
+.fah{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.fah b{font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}.chips span{display:inline-flex;align-items:center;gap:6px;font-size:14px;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chips i{width:9px;height:9px;border-radius:50%}
+.fa p{margin:0;font-size:15px}
 .esc3{display:grid;gap:8px;margin-top:8px}.esc3 div{display:grid;grid-template-columns:12px minmax(0,1fr);gap:10px;align-items:start;font-size:15px}.esc3 .dot{margin-top:6px}
 </style>
 <h2 id="t-niv">Tablero por niveles</h2>
@@ -152,6 +157,11 @@ header.fijo{position:sticky;top:0;z-index:6;background:var(--bg);padding-top:0;p
 <div><span class="dot d-ko" aria-hidden="true"></span><span><b>Sin mejora a los 30 días:</b> el coordinador decide con Recursos Humanos: cambio de tarea, más formación u otra decisión.</span></div>
 </div>
 </div></details>
+
+<h3 class="grp" style="font-size:22px;margin-top:26px">Ejemplo: fichas de 7 asesoras</h3>
+<p class="sm mut" style="margin:0 0 4px">Nombres ficticios y cifras de ejemplo, para revisar cómo se aplican las políticas. Ordenadas de mejor a peor conversión.</p>
+<div class="pills" id="aseRes" style="margin:8px 0"></div>
+<div id="ase7"></div>
 </div>
 </section>
 
@@ -362,7 +372,31 @@ function planCard(i,by,tit){const l=LV[i];const ks=l.ids.map(id=>by[id]).filter(
   return `<div class="pl" style="--c:${l.c}"><div class="plh"><h3>${tit||l.n}</h3><span class="sm mut">${ks.length?`${ks.length} ${ks.length===1?'acción':'acciones'} · ${hechas} ${hechas===1?'hecha':'hechas'}`:'Sin acciones'}</span></div>${body}</div>`}
 function drawPlan(){const by=Object.fromEntries(KPIS.map(k=>[k.id,k]));$('#plan').innerHTML=LV.map((_,i)=>planCard(i,by)).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('button.stt');if(!b)return;const k=b.dataset.k,box=b.closest('#hist')?'#hist':'#plan';plan[k]=((plan[k]||0)+1)%3;store.set('nl-plan-v1',plan);drawPlan();drawHist(Object.fromEntries(KPIS.map(x=>[x.id,x])));const nb=document.querySelector(`${box} button.stt[data-k="${k}"]`);if(nb)nb.focus()});
-const drawAll=()=>{drawKpis();drawNiv();drawPlan()};
+const FM=[['t','1er contacto',' min','min',5],['c','Conversaciones/día','','max',25],['v','Conversión','%','max',6],['q','Calidad','','max',85],['r','CRM al día','%','max',95]];
+const ASE=[
+{n:'Valentina Ríos',s:'Sede A',t:3,c:31,v:7.8,q:92,r:99,sem:0,mv:4},
+{n:'Camila Ortega',s:'Sede A',t:4,c:28,v:6.4,q:88,r:97,sem:0,mv:3},
+{n:'Laura Méndez',s:'Sede B',t:6,c:26,v:5.6,q:86,r:94,sem:0,mv:1},
+{n:'Daniela Suárez',s:'Sede B',t:12,c:21,v:4.2,q:79,r:90,sem:2,mv:0},
+{n:'Mariana Castro',s:'Sede C',t:5,c:24,v:6.1,q:83,r:96,sem:0,mv:2},
+{n:'Paula Herrera',s:'Sede C',t:9,c:19,v:3.8,q:74,r:82,sem:5,mv:0},
+{n:'Juliana Vargas',s:'Sede A',t:2,c:34,v:8.9,q:95,r:100,sem:0,mv:7}];
+function drawAse(){
+ const st=(f,v)=>statV({d:f[3],m:f[4]},v);
+ const cnt={ok:0,wa:0,ko:0};
+ const rows=[...ASE].sort((a,b)=>b.v-a.v).map(a=>{const ss=FM.map(f=>st(f,a[f[0]]));const rojos=ss.filter(x=>x==='ko').length;
+  const g=rojos>=2?'ko':(rojos||ss.includes('wa'))?'wa':'ok';cnt[g]++;
+  const acc=g==='ok'?(a.mv>=6?`Verde ${a.mv} meses: candidata a asesora senior. Entra al reconocimiento del mes.`:'Sigue igual y entra al reconocimiento de la semana.')
+   :g==='wa'?'Coaching del supervisor esta semana, con 2 llamadas escuchadas juntas, en lo que salió en amarillo o rojo.'
+   :a.sem>=5?`Lleva ${a.sem} semanas en rojo y el plan de 30 días no dio resultado: el coordinador decide con Recursos Humanos.`
+   :a.sem>=2?`Lleva ${a.sem} semanas en rojo: plan de mejora de 30 días por escrito, acompañada por una asesora senior.`:'Primera semana en rojo: coaching inmediato del supervisor.';
+  return `<div class="fa"><div class="fah"><b>${a.n}</b><span class="pill p-${g}">${a.s} · ${LBL[g]}</span></div>
+  <div class="chips">${FM.map((f,j)=>`<span><i class="d-${ss[j]}" aria-hidden="true"></i>${f[1]} ${FMT.format(a[f[0]])}${f[2]}</span>`).join('')}</div>
+  <p><b>Qué se hace:</b> ${acc}</p></div>`}).join('');
+ $('#ase7').innerHTML=rows;
+ $('#aseRes').innerHTML=`<span class="pill p-ok">${cnt.ok} en verde</span><span class="pill p-wa">${cnt.wa} en amarillo</span><span class="pill p-ko">${cnt.ko} en rojo</span>`;
+}
+const drawAll=()=>{drawKpis();drawNiv();drawPlan();drawAse()};
 document.addEventListener('submit',e=>{if(!e.target.closest('details.k'))return;e.preventDefault();const d=e.target.closest('details');const id=d.dataset.id;const raw=e.target.querySelector('input').value.replace(/\s/g,'').replace(',','.');const n=parseFloat(raw);if(!isFinite(n)){e.target.querySelector('input').setCustomValidity('Escribe un número');e.target.querySelector('input').reportValidity();return}vals[id]=n;store.set('nl-kpi-v1',vals);drawAll();const nd=document.querySelector(`.view.on details[data-id="${id}"]`);if(nd)nd.open=true});
 document.addEventListener('input',e=>{if(e.target.setCustomValidity)e.target.setCustomValidity('')});
 $('#reset').addEventListener('click',()=>{vals={};store.set('nl-kpi-v1',vals);drawAll()});
