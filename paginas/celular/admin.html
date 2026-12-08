@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LINA · Panel administrativo</title>
-<meta name="claude:search" content="Panel administrativo dentro de la app LINA para manejar el call center de admisiones desde el celular. Tiene un tablero por niveles estratégico, táctico y operacional con tres indicadores cada uno y alertas de escalamiento, semáforo de indicadores editables, la ruta del lead como una línea de metro desde el CRM hasta la matrícula, roles del equipo por sede, el avatar de voz Lina con sus agentes de apoyo y una lista de rituales de control. Funciona como una app móvil de gestión de un contact center.">
+<meta name="claude:search" content="Panel administrativo dentro de la app LINA para manejar el call center de admisiones desde el celular. Tiene un mini-CRM de práctica con leads inventados, un tablero por niveles estratégico, táctico y operacional con tres indicadores cada uno y alertas de escalamiento, semáforo de indicadores editables, la ruta del lead como una línea de metro desde el CRM hasta la matrícula, roles del equipo por sede, el avatar de voz Lina con sus agentes de apoyo y una lista de rituales de control. Funciona como una app móvil de gestión de un contact center.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=EB+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="icon" href="icon-192.png">
@@ -267,6 +267,48 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mut)
 <div id="never"></div>
 </section>
 
+<section class="view" id="v-crm" aria-labelledby="t-crm">
+<style>
+.cm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 14px}
+.cm div{background:var(--card);border-radius:12px;padding:10px 12px}.cm b{display:block;font-size:26px;font-family:'IM Fell English',Georgia,serif;font-weight:400;color:var(--blue);line-height:1.1}
+.stg{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.stg button{flex:none;min-height:40px;padding:0 12px;border-radius:20px;border:1px solid var(--line);background:transparent;cursor:pointer;white-space:nowrap}
+.stg button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--on);font-weight:600}
+.srch{width:100%;font-size:16px;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin-bottom:10px}
+.ld{background:var(--card);border-radius:14px;border:1px solid var(--line);margin:0 0 8px}
+.ld summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;min-height:56px}
+.ld summary::-webkit-details-marker{display:none}
+.ld .nm{font-weight:600;font-size:17px}.ld .sub{grid-column:1/3;font-size:14px;color:var(--mut)}
+.sc{font-weight:700;border-radius:8px;padding:0 8px;font-size:14px;align-self:start}
+.scA{background:color-mix(in srgb,var(--grn) 22%,transparent);color:#7fdcaa}.scB{background:color-mix(in srgb,var(--amb) 22%,transparent);color:#f2cf7e}.scC{background:var(--bg);color:var(--mut)}
+.ldb{padding:0 14px 14px;font-size:15px}
+.ldb form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
+.ldb select,.ldb input,.nf select,.nf input{font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);max-width:100%}
+.hs{margin:10px 0 0;padding:0;list-style:none;border-left:2px solid var(--blue)}.hs li{padding:2px 0 6px 12px;font-size:14px}.hs time{color:var(--mut);display:block;font-size:13px}
+.nf{background:var(--card);border-radius:14px;border:1px solid var(--blue);padding:14px;margin:0 0 14px;display:grid;gap:10px}
+.nf label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.err{color:#ff9c95;font-size:14px;min-height:1em}
+.nf[hidden]{display:none}
+</style>
+<h2 id="t-crm">Mini-CRM de práctica</h2>
+<p class="lead mut">Así se trabaja un lead desde que llega hasta la matrícula. Todo es inventado y se guarda solo en este celular: se puede practicar sin miedo.</p>
+<div class="cm" id="crmM"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn" type="button" id="crmNew">+ Nuevo lead</button><button class="btn ghost" type="button" id="crmReset">Reiniciar ejemplo</button></div>
+<form class="nf" id="crmForm" hidden>
+<label>Nombre del estudiante<input id="fN" autocomplete="off" placeholder="María Fernanda Ruiz"></label>
+<label>Programa<select id="fP"></select></label>
+<label>De dónde llegó<select id="fS"><option>LINA</option><option>Facebook</option><option>Google</option><option>Página web</option></select></label>
+<label>Interés que le dio LINA<select id="fI"><option value="A">A · listo para matricularse</option><option value="B" selected>B · interesado</option><option value="C">C · solo mirando</option></select></label>
+<div class="err" id="fE" aria-live="polite"></div>
+<div style="display:flex;gap:8px"><button class="btn" type="submit">Guardar y asignar</button><button class="btn ghost" type="button" id="fX">Cancelar</button></div>
+</form>
+<div class="stg" id="crmStg" role="group" aria-label="Filtrar por etapa"></div>
+<input class="srch" id="crmQ" type="search" placeholder="Buscar por nombre" aria-label="Buscar lead por nombre">
+<div id="crmList"></div>
+<h3 class="grp">Leads por asesora</h3>
+<div class="scroll"><table><thead><tr><th>Asesora</th><th>Leads</th><th>Sin contactar</th><th>Matriculados</th></tr></thead><tbody id="crmAse"></tbody></table></div>
+</section>
+
 <section class="view" id="v-rit" aria-labelledby="t-rit">
 <style>
 .chk{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;min-height:44px}
@@ -282,13 +324,13 @@ th:first-child,td:first-child{text-align:left}th{font-size:13px;color:var(--mut)
 </main>
 
 <style>
-nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--blue);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));z-index:5}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--blue);padding-bottom:env(safe-area-inset-bottom);display:grid;grid-template-columns:repeat(7,minmax(0,1fr));z-index:5}
 nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 11px;font-size:12px;font-weight:600;color:var(--mut);text-decoration:none;min-height:56px}
 nav.tabs a i{width:22px;height:6px;border-radius:3px;background:var(--line)}
 nav.tabs a[aria-current=page]{color:var(--ink)}nav.tabs a[aria-current=page] i{background:var(--blue)}
 </style>
 <nav class="tabs" aria-label="Secciones">
-<a href="#niveles"><i></i>Niveles</a><a href="#hoy"><i></i>Hoy</a><a href="#embudo"><i></i>Proceso</a><a href="#equipo"><i></i>Equipo</a><a href="#lina"><i></i>Lina</a><a href="#rituales"><i></i>Rituales</a>
+<a href="#niveles"><i></i>Niveles</a><a href="#crm"><i></i>CRM</a><a href="#hoy"><i></i>Hoy</a><a href="#embudo"><i></i>Proceso</a><a href="#equipo"><i></i>Equipo</a><a href="#lina"><i></i>Lina</a><a href="#rituales"><i></i>Rituales</a>
 </nav>
 
 <script>
@@ -471,7 +513,72 @@ function drawRit(){$('#rits').innerHTML=Object.entries(RIT).map(([f,items])=>{co
 $('#rits').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;done[k]=e.target.checked;store.set('nl-rit-v1',done);drawRit()});
 $('#rits').addEventListener('click',e=>{const f=e.target.dataset.reset;if(!f)return;Object.keys(done).forEach(k=>{if(k.startsWith(f))delete done[k]});store.set('nl-rit-v1',done);drawRit()});
 
-const VIEWS={niveles:'v-niv',hoy:'v-hoy',embudo:'v-embudo',equipo:'v-equipo',lina:'v-lina',rituales:'v-rit'};
+const ETA=['Nuevo','Contactado','Entrevista','Papeles','Pago','Matriculado','Perdido'];
+const PROG=['Máster en Marketing Digital','MBA online','Grado en ADE online','Máster en Educación','Máster en Ciberseguridad','Grado en Psicología online'];
+const RES=['Contestó y está interesado','No contestó','Pidió que lo llamen después','Agendó entrevista'];
+const MOT=['Precio','No contesta','Eligió otra universidad','No es el momento'];
+const ASN=ASE.map(a=>a.n);
+const H=3600e3;
+function seed(){const now=Date.now();const L=[
+['Andrés Gómez',0,'LINA','A',0,0.2],['Sofía Martínez',1,'Facebook','B',0,3],['Carlos Pérez',2,'Google','C',0,26],
+['Lucía Romero',3,'LINA','A',1,30],['Miguel Torres',4,'Página web','B',1,50],['Isabella Díaz',0,'LINA','A',2,72],
+['Santiago López',5,'Facebook','B',2,90],['Gabriela Rojas',1,'LINA','A',3,120],['Felipe Navarro',3,'Google','B',3,150],
+['Natalia Cruz',0,'LINA','A',4,200],['Tomás Silva',2,'Página web','A',5,300],['Sara Jiménez',4,'LINA','A',5,340],
+['Diego Morales',5,'Facebook','C',6,180],['Ana Beltrán',1,'Google','B',6,260]];
+ return{rr:L.length%ASN.length,leads:L.map((x,i)=>{const t=now-x[5]*H;const h=[{t,x:`Llegó desde ${x[2]}. LINA lo calificó ${x[3]} y lo asignó a ${ASN[i%ASN.length]}.`}];
+  if(x[4]>=1)h.push({t:t+0.1*H,x:'Llamada: contestó y está interesado.'});
+  if(x[4]>=2&&x[4]<6)h.push({t:t+20*H,x:'Llamada: agendó entrevista.'});
+  if(x[4]>=3&&x[4]<6)h.push({t:t+48*H,x:'Pasó a Papeles.'});
+  if(x[4]>=4&&x[4]<6)h.push({t:t+96*H,x:'Pasó a Pago.'});
+  if(x[4]===5)h.push({t:t+150*H,x:'Pasó a Matriculado.'});
+  if(x[4]===6)h.push({t:t+60*H,x:'Marcado como perdido: '+(i%2?'Precio':'Eligió otra universidad')+'.'});
+  return{id:'L'+(i+1),n:x[0],prog:PROG[x[1]],src:x[2],sc:x[3],st:x[4],ase:ASN[i%ASN.length],h,next:x[4]===0?'Llamar hoy':'',int:x[4]>=1?1:0}})};}
+let crm=store.get('nl-crm-v1',null);if(!crm||!Array.isArray(crm.leads))crm=seed();
+let fil=-1,openL='',q='';
+const saveC=()=>store.set('nl-crm-v1',crm);
+const fecha=t=>new Date(t).toLocaleString('es-CO',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+const hace=t=>{const m=Math.round((Date.now()-t)/6e4);return m<1?'hace un momento':m<60?`hace ${m} min`:m<1440?`hace ${Math.round(m/60)} h`:(d=>`hace ${d} ${d===1?'día':'días'}`)(Math.round(m/1440))};
+const log=(l,x)=>l.h.push({t:Date.now(),x});
+function drawCrm(){
+ const L=crm.leads,tot=L.length,sin=L.filter(l=>l.st===0).length,mat=L.filter(l=>l.st===5).length,proc=L.filter(l=>l.st>0&&l.st<5).length;
+ $('#crmM').innerHTML=`<div><b>${tot}</b><span class="sm mut">leads en total</span></div><div><b>${sin}</b><span class="sm mut">sin contactar</span></div><div><b>${proc}</b><span class="sm mut">en proceso</span></div><div><b>${tot?FMT.format(mat/tot*100):0}%</b><span class="sm mut">${mat} matriculados</span></div>`;
+ $('#crmStg').innerHTML=[`<button type="button" data-f="-1" aria-pressed="${fil===-1}">Todos ${tot}</button>`].concat(ETA.map((e,i)=>`<button type="button" data-f="${i}" aria-pressed="${fil===i}">${e} ${L.filter(l=>l.st===i).length}</button>`)).join('');
+ const vis=L.filter(l=>(fil<0||l.st===fil)&&l.n.toLowerCase().includes(q)).sort((a,b)=>a.st-b.st||b.h[0].t-a.h[0].t);
+ $('#crmList').innerHTML=vis.length?vis.map(l=>{const last=l.h[l.h.length-1];
+  return `<details class="ld" data-id="${l.id}"${openL===l.id?' open':''}><summary><span class="nm">${esc(l.n)}</span><span class="sc sc${l.sc}" title="Interés">${l.sc}</span><span class="sub">${esc(l.prog)} · ${ETA[l.st]} · ${esc(l.ase)}</span><span class="sub">${l.st===0?'Sin contactar · llegó '+hace(l.h[0].t):'Último movimiento '+hace(last.t)}${l.next?' · Pendiente: '+esc(l.next):''}</span></summary>
+  <div class="ldb"><p class="sm mut" style="margin:0">Llegó desde ${esc(l.src)} · ${l.int} ${l.int===1?'intento':'intentos'} de contacto</p>
+  ${l.st<5?`<form data-a="call"><select aria-label="Resultado del contacto">${RES.map(r=>`<option>${r}</option>`).join('')}</select><button class="btn" type="submit">Registrar contacto</button></form>
+  ${l.st<5&&l.st>0?`<form data-a="adv"><button class="btn ghost" type="submit">Pasar a ${ETA[l.st+1]}</button></form>`:''}
+  <form data-a="next"><input aria-label="Próxima tarea" placeholder="Próxima tarea" value="${esc(l.next)}"><button class="btn ghost" type="submit">Guardar tarea</button></form>
+  <form data-a="ase"><select aria-label="Asesora">${ASN.map(a=>`<option${a===l.ase?' selected':''}>${esc(a)}</option>`).join('')}</select><button class="btn ghost" type="submit">Reasignar</button></form>
+  <form data-a="lost"><select aria-label="Motivo">${MOT.map(m=>`<option>${m}</option>`).join('')}</select><button class="btn ghost" type="submit">Marcar perdido</button></form>`
+  :l.st===6?`<form data-a="back"><button class="btn ghost" type="submit">Recuperar: volver a Contactado</button></form>`:'<p style="margin:10px 0 0">Matriculado. Pasa a bienvenida.</p>'}
+  <ul class="hs">${[...l.h].reverse().map(h=>`<li><time>${fecha(h.t)}</time>${esc(h.x)}</li>`).join('')}</ul></div></details>`}).join(''):'<p class="mut">No hay leads aquí.</p>';
+ $('#crmAse').innerHTML=ASN.map(a=>{const m=L.filter(l=>l.ase===a);return`<tr><td>${esc(a)}</td><td>${m.length}</td><td>${m.filter(l=>l.st===0).length}</td><td>${m.filter(l=>l.st===5).length}</td></tr>`}).join('');
+}
+$('#fP').innerHTML=PROG.map(p=>`<option>${p}</option>`).join('');
+$('#crmNew').addEventListener('click',()=>{$('#crmForm').hidden=false;$('#fN').focus()});
+$('#fX').addEventListener('click',()=>{$('#crmForm').hidden=true;$('#fE').textContent=''});
+$('#fN').addEventListener('input',()=>{$('#fE').textContent=''});
+$('#crmForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#fN').value.trim();if(n.length<3){$('#fE').textContent='Escriba el nombre del estudiante.';$('#fN').focus();return}
+ const ase=ASN[crm.rr%ASN.length];crm.rr++;const sc=$('#fI').value,src=$('#fS').value;
+ const l={id:'L'+Date.now(),n:n.slice(0,60),prog:$('#fP').value,src,sc,st:0,ase,h:[],next:'Llamar en menos de 5 minutos',int:0};
+ log(l,`Llegó desde ${src}. LINA lo calificó ${sc} y lo asignó a ${ase}.`);crm.leads.unshift(l);saveC();
+ $('#fN').value='';$('#crmForm').hidden=true;fil=-1;q='';$('#crmQ').value='';openL=l.id;drawCrm();});
+$('#crmReset').addEventListener('click',()=>{crm=seed();saveC();fil=-1;openL='';drawCrm()});
+$('#crmStg').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;fil=+b.dataset.f;drawCrm()});
+$('#crmQ').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();drawCrm()});
+$('#crmList').addEventListener('toggle',e=>{const d=e.target;if(d.matches&&d.matches('details.ld')){if(d.open)openL=d.dataset.id;else if(openL===d.dataset.id)openL=''}},true);
+$('#crmList').addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=f.closest('details.ld'),l=crm.leads.find(x=>x.id===d.dataset.id);if(!l)return;const a=f.dataset.a,v=f.querySelector('select,input')?.value||'';
+ if(a==='call'){l.int++;log(l,'Llamada: '+v.charAt(0).toLowerCase()+v.slice(1)+'.');if(v!=='No contestó'&&l.st===0)l.st=1;if(v==='Agendó entrevista'&&l.st<2)l.st=2;if(v==='No contestó')l.next=l.int>=8?'Ya van 8 intentos: revisar con el supervisor':'Volver a intentar en 48 h';else if(l.next==='Llamar en menos de 5 minutos'||l.next==='Llamar hoy')l.next=''}
+ if(a==='adv'&&l.st<5){l.st++;log(l,'Pasó a '+ETA[l.st]+'.');if(l.st===5)l.next=''}
+ if(a==='next'){l.next=v.trim().slice(0,80);log(l,l.next?'Tarea: '+l.next+'.':'Tarea borrada.')}
+ if(a==='ase'&&v!==l.ase){log(l,`Reasignado de ${l.ase} a ${v}.`);l.ase=v}
+ if(a==='lost'){l.st=6;l.next='';log(l,'Marcado como perdido: '+v+'.')}
+ if(a==='back'){l.st=1;log(l,'Recuperado: vuelve a Contactado.')}
+ saveC();openL=l.id;drawCrm();});
+drawCrm();
+const VIEWS={crm:'v-crm',niveles:'v-niv',hoy:'v-hoy',embudo:'v-embudo',equipo:'v-equipo',lina:'v-lina',rituales:'v-rit'};
 function route(){const h=(location.hash||'#niveles').slice(1);const key=VIEWS[h]?h:'niveles';document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id===VIEWS[key]));document.querySelectorAll('nav.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});window.scrollTo(0,0)}
 const pila=[];let atras=false;
 window.addEventListener('hashchange',()=>{const k=(location.hash||'#niveles').slice(1);if(!atras&&pila[pila.length-1]!==k)pila.push(k);atras=false;route()});
