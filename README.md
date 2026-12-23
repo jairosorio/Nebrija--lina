@@ -45,6 +45,11 @@ LINA habla como mujer colombiana. Usa la voz del navegador de quien la escucha: 
 - En **Microsoft Edge** (Windows) hay voz colombiana de mujer, Salomé: ahí suena con acento colombiano.
 - En **Chrome** y en **Safari** normalmente no hay voz colombiana: LINA usa una voz latinoamericana de mujer (de México o Estados Unidos).
 
+## El video de bienvenida (solo en la app en celular)
+Al entrar, LINA saluda en un video (`paginas/celular/bienvenida.mp4`) con el micrófono a la vista. Si se toca el micrófono o el teclado, el video se corta y LINA atiende. Si el video no carga, saluda con la voz del navegador.
+
+Desde el 23 de diciembre de 2026 la app en celular usa una sola imagen de LINA, `lina/biblioteca.webp`, con el mismo encuadre del video. Por eso ahí no cambia de gesto, no parpadea ni mueve la boca. Los gestos anteriores siguen en la carpeta `lina/`.
+
 ## El cuerpo de LINA
 LINA respira y se mece muy suave todo el tiempo, y se mueve un poco más mientras habla (como un leve movimiento de cabeza y hombros). Se mueve la foto completa, muy poco, para que nunca se salga del marco. Es gratis: lo hace el mismo navegador. Si la persona pidió «reducir movimiento» en su equipo, LINA se queda quieta.
 

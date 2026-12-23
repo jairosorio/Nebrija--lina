@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="LINA">
-<link rel="preload" as="image" href="lina/saludo.webp">
+<link rel="preload" as="image" href="lina/biblioteca.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=Cormorant+Garamond:ital,wght@1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
@@ -279,10 +279,11 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
  <main class="stage" id="main">
   <h1 class="sr">LINA, asistente virtual de la Universidad Nebrija</h1>
   <figure class="arch" id="arch" style="margin:0">
-   <img id="imgA" src="lina/saludo.webp" width="560" height="700" alt="LINA, asistente virtual, saludando" decoding="async" fetchpriority="high">
+   <img id="imgA" src="lina/biblioteca.webp" width="941" height="1672" alt="LINA, asistente virtual, en la biblioteca" decoding="async" fetchpriority="high">
    <img id="imgB" src="" width="560" height="700" alt="" aria-hidden="true" decoding="async">
-   <img id="imgL" src="lina/lids-saludo.png" width="560" height="700" alt="" aria-hidden="true" decoding="async">
    <canvas class="boca" id="boca" width="560" height="700" aria-hidden="true" style="pointer-events:none"></canvas>
+   <video id="bLina" poster="bienvenida-lina.webp" playsinline preload="none" src="bienvenida.mp4" aria-label="Video de bienvenida de LINA, asistente virtual"></video>
+   <button id="bSon" type="button" hidden>Activar sonido</button>
    <div class="caps">
     <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <div class="subs">
@@ -719,11 +720,10 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  const setState = st => {
   if (st === 'programa') st = 'hablando';
   if (st === cur) return; cur = st; lastSwap = Date.now();
-  back.onload = () => { back.style.opacity = 1; front.style.opacity = 0; back.alt = 'LINA, asistente virtual, ' + ALT[st]; back.removeAttribute('aria-hidden'); front.alt = ''; front.setAttribute('aria-hidden', 'true'); [front, back] = [back, front]; };
-  back.src = 'lina/' + st + '.webp';
+/* Una sola imagen de LINA para todos los momentos (pedido del 2026-12-23). Los gestos anteriores siguen en lina/. */
+  front.alt = 'LINA, asistente virtual, ' + ALT[st];
  };
  const toIdle = () => { clearTimeout(idleT); idleT = setTimeout(() => { if (!arch.classList.contains('talk') && cur !== 'despedida') setState('reposo'); }, 20000); };
- addEventListener('load', () => setTimeout(() => Object.keys(ALT).forEach(k => { const i = new Image(); i.src = 'lina/' + k + '.webp'; }), 800));
 
  let toastT;
  const toast = t => { toastEl.textContent = t; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => toastEl.classList.remove('show'), 6000); };
@@ -1065,18 +1065,47 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   const vigia = () => setTimeout(() => { if (abriendo) { abriendo = false; try { rec.abort(); } catch (e) {} quieto(); if (kb.hidden) noMic('El micrófono no respondió. Revise que Chrome tenga permiso de micrófono y vuelva a tocar el sello, o escríbeme.'); } }, 15000);
   try { navigator.permissions.query({ name: 'microphone' }).then(r => { if (r.state !== 'prompt') vigia(); }, vigia); } catch (e) { vigia(); }
  });
+ /* Video de bienvenida: LINA saluda aquí, con el micrófono a la vista. Si falla, saluda con su voz como siempre. */
+ window.linaVideo = (() => {
+  const v = $('bLina'), son = $('bSon'); let t = null, activo = false;
+  const cerrar = () => { if (!activo) return false; activo = false; clearTimeout(t); try { v.pause(); } catch (e) {} arch.classList.remove('video', 'mudo'); son.hidden = true; return true; };
+  const fin = () => { if (cerrar()) { setState('saludo'); show(say, H[0].text); toIdle(); } };
+  const falla = () => { if (cerrar()) window.linaHello(); };
+  const empezar = () => {
+   if (activo) return;
+   if (v.error) { setTimeout(window.linaHello, 800); return; }
+   try { speechSynthesis.cancel(); } catch (e) {}
+   activo = true; arch.classList.remove('talk'); arch.classList.add('video'); arch.classList.toggle('mudo', !voiceOn);
+   try { if (v.currentTime) v.currentTime = 0; } catch (e) {}
+   v.muted = !voiceOn; clearTimeout(t); t = setTimeout(falla, 7000);
+   const p = v.play();
+   if (p && p.catch) p.catch(e => { if (!activo) return; if (e && e.name === 'NotAllowedError') { v.muted = true; v.play().then(() => { if (activo) son.hidden = false; }, falla); } else falla(); });
+  };
+  v.addEventListener('playing', () => { clearTimeout(t); t = setTimeout(fin, 60000); });
+  v.addEventListener('ended', fin);
+  v.addEventListener('error', falla);
+  son.addEventListener('click', () => { son.hidden = true; v.muted = false; v.currentTime = 0; v.play().catch(() => {}); });
+  soundBtn.addEventListener('click', () => { if (activo) { v.muted = !voiceOn; son.hidden = true; arch.classList.toggle('mudo', !voiceOn); } });
+  /* Tocar el micrófono, el teclado o cualquier otro botón corta el video y atiende a la persona */
+  document.addEventListener('click', e => {
+   const b = e.target.closest && e.target.closest('button,a,input,[role=button]'); if (!b || b.closest('#boot')) return;
+   if (b.id === 'again' && H.length === 1 && !v.error) { e.stopPropagation(); e.preventDefault(); cerrar(); empezar(); return; }
+   if (activo && b !== son && b !== soundBtn) fin();
+  }, true);
+  document.addEventListener('visibilitychange', () => { if (!activo) return; if (document.hidden) v.pause(); else v.play().catch(() => {}); });
+  return { cargar: () => { try { v.preload = 'auto'; v.load(); } catch (e) {} }, empezar };
+ })();
  window.linaHello = () => { setState('saludo'); show(say, H[0].text); speak(H[0].text); };
  if (prefs.trato === 'usted') { say.textContent = T(SALUDO); H[0].text = say.textContent; }
  requestAnimationFrame(() => say.classList.toggle('more', say.scrollHeight > say.clientHeight + 4));
  toIdle();
  /* Parpadeo de LINA: párpados sobre la foto de cada gesto (src/parpadeo.js) */
- crearParpadeo($('imgL'), { pose: () => cur, puede: () => Date.now() - lastSwap > 800 && !document.getElementById('boot'), poses: Object.keys(ALT) });
  /* Sin movimiento: LINA muestra sus gestos una vez y la app vuelve a la portada (logo dinámico) */
  {
   const ESPERA = 15000, PASO = 1800; /* mismo tiempo en las tres apps: 15 s quieta + 8 gestos x 1,8 s = unos 30 s hasta volver al logo */
   const GESTOS = ['saludo', 'hablando', 'escucha', 'pensando', 'aclara', 'gracias', 'reposo', 'despedida'];
   let tIdle = null, tRot = null, rotando = false;
-  const ocupado = () => !!document.getElementById('boot') || !!mode || arch.classList.contains('talk') || arch.classList.contains('listen') || document.hidden || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.value);
+  const ocupado = () => !!document.getElementById('boot') || !!mode || arch.classList.contains('video') || arch.classList.contains('talk') || arch.classList.contains('listen') || document.hidden || (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && document.activeElement.value);
   const parar = () => { clearTimeout(tRot); if (rotando) { rotando = false; setState('reposo'); } };
   const volver = () => { try { speechSynthesis.cancel(); } catch (x) {} location.reload(); };
   const rotar = (i = 0) => {
@@ -1180,8 +1209,16 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 .app.typing .say{font-size:19px!important}
 .caps{padding-bottom:2px!important}
 
-/* LINA del mismo tamaño que en la entrada: foto completa a lo ancho, sin recortar los lados */
-.arch img,.arch .boca{object-fit:contain!important;object-position:50% 0!important;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%)}
+/* Video de bienvenida (HeyGen) en la pantalla del micrófono, encima del retrato */
+#bLina{position:absolute;z-index:1;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:50% 25%;border-radius:999px 999px 18px 18px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;pointer-events:none}
+.arch.video #bLina{opacity:1;visibility:visible;transition:none}
+.arch.video .caps{visibility:hidden}
+.arch.video.mudo .caps{visibility:visible}
+#bSon{position:absolute;z-index:4;left:50%;bottom:26px;transform:translateX(-50%);min-height:48px;padding:0 22px;border-radius:24px;background:#EFE7D6;color:#1c0605;border:0;font:600 16px var(--body);white-space:nowrap;cursor:pointer}
+#bSon[hidden]{display:none}
+
+/* LINA con el mismo encuadre del video de bienvenida, para que no haya salto al terminar */
+.arch img{object-fit:cover!important;object-position:50% 25%!important}
 </style>
 <div id="boot" role="dialog" aria-modal="true" aria-label="Inicio de la app">
  <div class="st" id="bLogo">
@@ -1206,7 +1243,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  <div class="st" id="bDoor" hidden>
   <canvas id="bDust" aria-hidden="true"></canvas>
   <div class="wTop"><img src="logo-bn.webp" width="56" height="56" alt="Sello Universitas Nebrissensis"><div><b>LINA</b><span><i></i>Asistente virtual · en línea</span></div></div>
-  <div class="wStage"><figure class="wArch"><img src="bienvenida.webp" width="720" height="1276" alt="LINA, asistente virtual, saludando en la biblioteca" decoding="async"></figure></div>
+  <div class="wStage"><figure class="wArch"><img src="bienvenida-lina.webp" width="720" height="1280" alt="LINA, asistente virtual, en la biblioteca" decoding="async"></figure></div>
   <div class="wBot"><button id="bEnter" type="button">Entrar con LINA<span class="bar" aria-hidden="true"></span></button></div>
  </div>
 </div>
@@ -1261,7 +1298,8 @@ window.linaSonido = (() => {
   try { $('bVideo').pause(); } catch (e) {}
   boot.classList.add('out'); app.inert = false; tabs.inert = false;
   setTimeout(() => boot.remove(), 750);
-  if (window.linaHello) setTimeout(window.linaHello, 800); /* espera a que se borre la foto de la entrada */
+  if (window.linaVideo) window.linaVideo.empezar();
+  else if (window.linaHello) setTimeout(window.linaHello, 800); /* espera a que se borre la foto de la entrada */
  };
  const door = () => {
   if (stage === 'door' || finished) return; stage = 'door';
@@ -1286,7 +1324,9 @@ window.linaSonido = (() => {
  };
  const play = () => {
   if (stage !== 'logo') return; stage = 'video';
-  { const im = new Image(); im.src = 'bienvenida.webp'; }
+  { const im = new Image(); im.src = 'bienvenida-lina.webp'; }
+  /* Se carga dentro del toque: así el iPhone deja sonar el video de bienvenida más adelante */
+  if (window.linaVideo) window.linaVideo.cargar();
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
   /* El logo dinámico sale siempre, aunque el celular tenga «reducir movimiento» (así lo pidió Jairo) */
   $('bLogo').hidden = true; $('bVid').hidden = false; $('bSkip').focus({ preventScroll: true });
