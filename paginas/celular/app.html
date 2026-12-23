@@ -716,7 +716,8 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  const ALT = { saludo: 'saludando', hablando: 'explicando', escucha: 'escuchando', pensando: 'pensando', gracias: 'agradecida', aclara: 'aclarando una duda', despedida: 'despidiéndose', reposo: 'sonriendo' };
  let front = $('imgA'), back = $('imgB'), cur = 'saludo', idleT;
  const boca = crearBoca($('boca'), () => front);
- crearCuerpo((c => () => c)([...document.querySelectorAll('#arch img, #arch .boca')]), { hablando: () => arch.classList.contains('talk'), apertura: boca.apertura });
+ /* La foto, los videos y la foto de la entrada se mueven juntos: así no hay salto entre uno y otro */
+ { let capas = null; crearCuerpo(() => { if (!capas && document.getElementById('bLina') && document.readyState !== 'loading') capas = [...document.querySelectorAll('#arch img, #arch .boca, #arch video, #bDoor .wArch img')]; return capas || []; }); }
  let lastSwap = 0;
  const setState = st => {
   if (st === 'programa') st = 'hablando';
@@ -1195,7 +1196,6 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 #boot #bDoor .wStage{position:relative;z-index:2;flex:1;display:flex;justify-content:center;padding:10px 12px 0}
 #boot #bDoor .wArch{margin:0;position:relative;width:min(calc(100vw - 24px),calc((100svh - 288px) * .72),460px);aspect-ratio:4/5.3;border:1px solid #C9A55C;padding:6px;border-radius:999px 999px 24px 24px;background:#1a1612;align-self:flex-start}
 #boot #bDoor .wArch img{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:50% 18%;border-radius:999px 999px 18px 18px;transform:scale(1.04);transition:transform 4s ease-out}
-#boot #bDoor.on .wArch img{transform:none}
 #boot #bDoor .wBot{position:relative;z-index:2;display:flex;justify-content:center;padding:16px 18px calc(28px + env(safe-area-inset-bottom))}
 #boot #bDoor #bEnter{display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-decoration:none;width:min(86vw,340px);min-height:64px;padding:0 24px;border-radius:18px;background:radial-gradient(120% 140% at 50% 30%,#8a2a20,#5a1813);border:2px solid #C9A55C;box-shadow:inset 0 0 0 4px #5a1813,inset 0 0 0 5px rgba(224,194,122,.55),0 8px 16px rgba(0,0,0,.5);color:#E0C27A;font:18px 'IM Fell English SC',Georgia,serif;letter-spacing:.12em}
 #boot #bDoor #bEnter .bar{position:absolute;left:22px;right:22px;width:auto;bottom:9px;height:3px;border-radius:2px;background:#E0C27A;opacity:.7;transform-origin:left;transform:scaleX(0)}
@@ -1203,6 +1203,11 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 #boot #bDoor .wArch{width:100%!important;aspect-ratio:auto!important;border:0!important;padding:0!important;border-radius:0!important;background:none!important;align-self:stretch!important}
 #boot #bDoor .wArch img{inset:0 0 0 4%!important;width:92%!important;height:100%!important;object-fit:cover!important;object-position:50% 4%!important;border-radius:18px!important;border-radius:0!important;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 #boot #bDoor canvas{z-index:3!important}
+/* La foto de la entrada va en el mismo arco, a la misma altura y del mismo tamaño que en la pantalla de hablar (la posición la pone el guion) */
+#boot #bDoor .wStage{position:static!important}
+#boot #bDoor .wArch{position:fixed!important;z-index:2;box-sizing:border-box;border:1px solid var(--gold2)!important;border-radius:999px 999px 24px 24px!important;background:var(--ink2)!important}
+#boot #bDoor .wArch img{inset:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;object-position:50% 25%!important;border-radius:999px 999px 18px 18px!important;-webkit-mask-image:none!important;mask-image:none!important;transition:none!important}
+#boot #bDoor .wBot{position:fixed!important;left:0;right:0;bottom:0;z-index:4;padding:0 18px calc(18px + env(safe-area-inset-bottom))!important}
 #ajBtn{margin-left:-4px}
 
 /* Barra inferior: Inicio · Teclado · Micrófono · Repetir · Mensajes */
@@ -1326,6 +1331,8 @@ window.linaSonido = (() => {
   $('bLogo').hidden = true; $('bVid').hidden = true; const d = $('bDoor'); d.hidden = false;
   /* Campanitas cuando aparece LINA (las mismas de Casa Dental) */
   try { const S = window.linaSonido; if (S && S.get()) { S.chime(.15, .22); S.tone(.15, 523.25, 2.4, .12); S.tone(.15, 784, 2.4, .08); } } catch (e) {}
+  const cuadrar = () => { const a = $('arch').getBoundingClientRect(), w = d.querySelector('.wArch').style; for (const [k, v] of [['left', a.left], ['top', a.top], ['width', a.width], ['height', a.height]]) w.setProperty(k, v + 'px', 'important'); };
+  cuadrar(); addEventListener('resize', cuadrar);
   requestAnimationFrame(() => d.classList.add('on'));
   $('bEnter').focus({ preventScroll: true });
   doorT = setTimeout(finish, movil ? 1500 : 3600);
