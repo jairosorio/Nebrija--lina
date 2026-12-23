@@ -283,6 +283,7 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
    <img id="imgB" src="" width="560" height="700" alt="" aria-hidden="true" decoding="async">
    <canvas class="boca" id="boca" width="560" height="700" aria-hidden="true" style="pointer-events:none"></canvas>
    <video id="bLina" poster="bienvenida-lina.webp" playsinline preload="none" src="bienvenida.mp4" aria-label="Video de bienvenida de LINA, asistente virtual"></video>
+   <video id="bHabla" muted loop playsinline preload="none" src="lina/habla.mp4" aria-hidden="true" tabindex="-1"></video>
    <button id="bSon" type="button" hidden>Activar sonido</button>
    <div class="caps">
     <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -1065,6 +1066,22 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   const vigia = () => setTimeout(() => { if (abriendo) { abriendo = false; try { rec.abort(); } catch (e) {} quieto(); if (kb.hidden) noMic('El micrófono no respondió. Revise que Chrome tenga permiso de micrófono y vuelva a tocar el sello, o escríbeme.'); } }, 15000);
   try { navigator.permissions.query({ name: 'microphone' }).then(r => { if (r.state !== 'prompt') vigia(); }, vigia); } catch (e) { vigia(); }
  });
+ /* LINA habla: mientras contesta se repite, sin sonido, el clip de HeyGen encima de la foto. Si no carga, queda la foto. */
+ {
+  const h = $('bHabla'); let hablando = false, tH = null;
+  h.muted = true;
+  const mirar = () => {
+   const si = arch.classList.contains('talk') && !arch.classList.contains('video');
+   if (si === hablando) return; hablando = si; clearTimeout(tH);
+   if (si) { h.preload = 'auto'; try { h.currentTime = 0; } catch (e) {} const p = h.play(); if (p && p.catch) p.catch(() => {}); }
+   else { h.classList.remove('on'); tH = setTimeout(() => h.pause(), 350); }
+  };
+  h.addEventListener('playing', () => { if (hablando) h.classList.add('on'); });
+  h.addEventListener('error', () => h.classList.remove('on'));
+  new MutationObserver(mirar).observe(arch, { attributes: true, attributeFilter: ['class'] });
+  /* Se descarga después de la bienvenida, para no hacer lenta la entrada */
+  $('bLina').addEventListener('playing', () => setTimeout(() => { if (h.preload === 'none') { h.preload = 'auto'; h.load(); } }, 3000), { once: true });
+ }
  /* Video de bienvenida: LINA saluda aquí, con el micrófono a la vista. Si falla, saluda con su voz como siempre. */
  window.linaVideo = (() => {
   const v = $('bLina'), son = $('bSon'); let t = null, activo = false;
@@ -1210,6 +1227,8 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 .caps{padding-bottom:2px!important}
 
 /* Video de bienvenida (HeyGen) en la pantalla del micrófono, encima del retrato */
+#bHabla{position:absolute;z-index:1;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:50% 25%;border-radius:999px 999px 18px 18px;opacity:0;transition:opacity .3s ease;pointer-events:none}
+#bHabla.on{opacity:1}
 #bLina{position:absolute;z-index:1;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:50% 25%;border-radius:999px 999px 18px 18px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;pointer-events:none}
 .arch.video #bLina{opacity:1;visibility:visible;transition:none}
 .arch.video .caps{visibility:hidden}
