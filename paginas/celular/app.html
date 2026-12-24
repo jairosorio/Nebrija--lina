@@ -803,6 +803,8 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   asesor: 'Claro que sí. Una persona de nuestro equipo te puede ayudar. Déjame tu nombre y tu número en la pantalla, y cuéntame qué quieres estudiar. Así ya sabe cómo ayudarte.',
   grados: 'Tenemos varios grados online, en español. Por ejemplo, Economía y Negocios Internacionales, Relaciones Internacionales, Derecho, Marketing y Criminología. Puedes estudiar desde cualquier país. Para entrar necesitas tu bachillerato. ¿Cuál te llama más la atención?',
   masteres: 'Tenemos másteres para muchos perfiles, y varios los puedes estudiar online. Un máster te sirve para especializarte o para cambiar de rumbo en tu trabajo. Para entrar necesitas un título universitario. Cuéntame, ¿qué estudiaste y en qué te gustaría trabajar?',
+  online: 'Estudiar online te da algo muy valioso, que es tu tiempo. Estudias desde tu casa, a la hora que puedas. Las clases en directo quedan grabadas, así que no te pierdes nada. Ves pocas materias a la vez, y tienes un tutor que te acompaña. Así puedes trabajar, cuidar a tu familia y estudiar. ¿Cuántas horas libres tienes a la semana?',
+  internacional: 'Nebrija es una universidad de Madrid, en España, y recibe estudiantes de muchos países. Más de uno de cada cinco alumnos es internacional. Tiene cinco estrellas, la nota más alta, en la calificación QS Stars. Y tú puedes estudiar desde tu país, en español, con compañeros de otras culturas. Eso te abre puertas y te abre la mente. ¿Desde qué país me hablas?',
   motivacional: 'Piensa en la persona que quieres ser. Tal vez te ves trabajando con otros países, en una empresa grande o en una organización internacional. Para eso hay un grado. Tal vez ya trabajas, y quieres dirigir un equipo o cambiar de rumbo. Para eso hay un máster. Y si sueñas con llevar una empresa más lejos, también hay un camino para ti. No tienes que tenerlo todo claro hoy. Solo tienes que dar el primer paso. Yo te acompaño.',
   empresa: 'En el área de empresa tenemos un grado, el de Economía y Negocios Internacionales. Y cuatro másteres: Management, Internacionalización de Empresas, Recursos Humanos, y Empresas y Destinos Turísticos. ¿Cuál quieres que te explique?',
   gracias: 'Con mucho gusto. Para eso estoy. Si te queda otra duda, toca el micrófono y me preguntas.',
@@ -827,12 +829,28 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  const AYUDA = 'Siento mucho que estés pasando por esto. Soy una asistente virtual y no puedo acompañarte como mereces. Por favor, habla ahora mismo con alguien de tu confianza. Si estás en peligro, llama al número de emergencias de tu país.';
  const DUDA_USTED = 'No tiene que tenerlo todo claro hoy. Tómese su tiempo. Si quiere, dígame un área que le guste, como empresa, tecnología o educación, y le muestro las opciones.';
  const DUDA_OTRA = 'Tómate tu tiempo, no hay afán. Si quieres, dime un área que te guste, como empresa, tecnología o educación, y te muestro las opciones.';
+ /* Lo que la persona contesta a las preguntas de LINA (país, horas libres) y la duda del título */
+ const PAIS = { colombia: 'Colombia', ecuador: 'Ecuador', peru: 'Perú', mexico: 'México', venezuela: 'Venezuela', chile: 'Chile', argentina: 'Argentina', bolivia: 'Bolivia', paraguay: 'Paraguay', uruguay: 'Uruguay', panama: 'Panamá', 'costa rica': 'Costa Rica', guatemala: 'Guatemala', honduras: 'Honduras', nicaragua: 'Nicaragua', 'el salvador': 'El Salvador', 'republica dominicana': 'República Dominicana', cuba: 'Cuba', 'puerto rico': 'Puerto Rico', 'estados unidos': 'Estados Unidos' };
+ const respuestaCorta = texto => {
+  const q = norm(texto);
+  if (/titulo|diploma|convalid|(sirve|vale|valido|reconoc)[a-z]* en/.test(q) && /sirve|vale|valid|reconoc|pais|convalid/.test(q)) return 'El título es de una universidad española. Para usarlo en tu país puede que tengas que convalidarlo, y eso te lo confirma un asesor. ¿Qué programa te interesa?';
+  const k = Object.keys(PAIS).find(x => new RegExp('\\b' + x + '\\b').test(q));
+  if (k && LINA.responder(texto).tema === LINA.DATA.intenciones.por_defecto.id) return 'Qué bueno que me hablas desde ' + PAIS[k] + '. Puedes estudiar online desde allá, en español. ¿Buscas un grado o un máster?';
+  if (/\b(\d+|una?|dos|tres|cuatro|cinco|seis|siete|ocho|diez|doce|quince|veinte|pocas|muchas|varias|algunas|media) (horas?|horitas?)\b|\bhoras? (al|a la|por) (dia|semana)\b|^(los )?(fines de semana|sabados|domingos|de noche|en la noche|por la noche)/.test(q)) return 'Gracias por contarme. Con eso, un asesor te ayuda a ver cuántas materias te quedan cómodas. ¿Buscas un grado o un máster?';
+  return '';
+ };
  let dudas = 0; /* el video sale la primera vez; si la duda sigue, una respuesta corta */
  const clipPara = texto => {
   if (prefs.trato === 'usted' || enRiesgo(texto)) return '';
   if (enDuda(texto)) return dudas ? '' : 'motivacional';
   const q = norm(texto), t = LINA.responder(texto).tema;
   if (t === 'persona') return /queja|reclam|reembols/.test(q) ? '' : 'asesor';
+  if (t === 'online') return /\b(cuando|fecha|que dia)/.test(q) ? '' : 'online';
+  if (t === 'historia' || t === LINA.DATA.intenciones.por_defecto.id) {
+   if (respuestaCorta(texto)) return '';
+   if (/no tengo (mucho |nada de |casi )?tiempo|trabajo (todo el dia|mucho|tiempo completo|de noche)|me queda (poco )?tiempo|(desde|en) (mi )?casa|ventaja|a mi ritmo|soy (mama|papa|madre|padre)|tengo hijos/.test(q)) return 'online';
+   if (!/quien (fue|era|es)|historia|1492|gramatica|elio/.test(q) && /internacional|otro pais|otros paises|extranjer|espan|madrid|donde (queda|esta|es)|de donde (es|son)|que pais|prestigio|reconocid|ranking|estrellas|(buena|mejor) universidad|por que (estudiar en )?(la )?nebrija|que es (la )?(universidad )?nebrija|viajar/.test(q)) return 'internacional';
+  }
   const m = /master|maestria|pos(t)?grado/.test(q), g = /grado/.test(q.replace(/post?grado/g, ''));
   if (t === 'masteres' || t === 'grados') return m && g ? 'programas' : m ? 'masteres' : g ? 'grados' : 'programas';
   if (t === 'area') return /empresa/.test(q) ? 'empresa' : '';
@@ -891,7 +909,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   setTimeout(() => {
    const riesgo = enRiesgo(text), duda = !riesgo && enDuda(text);
    const m1 = LINA.responder(text), mod = m1.programas.length === 1 && (datos(m1.programas[0]).modalidad_web || 'por confirmar');
-   const c = clipPara(text), r0 = riesgo ? T(AYUDA) : duda ? (prefs.trato === 'usted' ? DUDA_USTED : DUDA_OTRA) : T(mod && mod !== 'Online' ? brain(text).replace('es online,', 'modalidad ' + mod.toLowerCase() + ',') : brain(text)), r = c ? CLIPS[c] : r0; last = r;
+   const c = clipPara(text), r0 = riesgo ? T(AYUDA) : duda ? (prefs.trato === 'usted' ? DUDA_USTED : DUDA_OTRA) : respuestaCorta(text) && !c ? T(respuestaCorta(text)) : T(mod && mod !== 'Online' ? brain(text).replace('es online,', 'modalidad ' + mod.toLowerCase() + ',') : brain(text)), r = c ? CLIPS[c] : r0; last = r;
    if (duda) dudas++;
    H.push({ who: 'l', text: r, card: riesgo || duda ? '' : cardsFor(text, r0) }); if (mode === 'chat') renderChat();
    setState(riesgo || duda ? 'aclara' : stateFor(text, r)); show(say, r); botonPerfil(riesgo ? '' : duda ? 'programas' : c, riesgo || duda ? null : m1); busy = false;
