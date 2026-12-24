@@ -7,15 +7,24 @@ function crearLina(DATA) {
   const I = DATA.intenciones;
 
   // Formato corto que ya usan las páginas: [G|M, nombre, área]
-  const P = programas.map(p => [p.tipo === 'grado' ? 'G' : 'M', p.nombre, p.area]);
+  const P = programas.map(p => [p.tipo === 'grado' ? 'G' : 'M', p.nombre_web || p.nombre, p.area]);
   const kind = k => k === 'G' ? 'Grado' : 'Máster universitario';
   const AREAS = [...new Set(P.map(p => p[2]))];
   const STEPS = admision.pasos.map(p => p.nombre + ': ' + p.lina);
   const list = arr => arr.map(p => '· ' + kind(p[0]) + ' en ' + p[1]).join('\n');
-  const findProg = q => P.filter(p => {
-    const n = norm(p[1]);
+  // Se busca por el nombre de hoy en la web y también por el que tenía antes
+  const nombra = (q, nombre) => {
+    const n = norm(nombre);
     return q.includes(n) || n.split(/\s+/).filter(w => w.length > 5 && q.includes(w)).length >= 2 || (n.length < 22 && q.includes(n.split(' (')[0]));
-  });
+  };
+  const findProg = q => {
+    const l = P.filter((p, i) => nombra(q, p[1]) || nombra(q, programas[i].nombre));
+    // «Economía y Negocios Internacionales» no debe traer también «Negocios Internacionales»
+    const l2 = l.filter(p => !l.some(o => o !== p && o[1].length > p[1].length && norm(o[1]).includes(norm(p[1])) && q.includes(norm(o[1]))));
+    if (l2.length < 2 || !/\b(grado|master|maestria)\b/.test(q)) return l2;
+    const nivel = l2.filter(p => p[0] === (/\bgrado\b/.test(q) ? 'G' : 'M'));
+    return nivel.length ? nivel : l2;
+  };
   const fill = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
 
   const temas = I.temas.map(t => ({

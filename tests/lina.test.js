@@ -12,7 +12,7 @@ const LINA = crearLina({ programas: leer('programas.json'), admision: leer('admi
 // El prototipo tenía 18 programas. Los grados G-03 a G-08 se agregaron el 24 de diciembre de 2026: para comparar, se quitan.
 const NUEVOS = ['G-03', 'G-04', 'G-05', 'G-06', 'G-07', 'G-08'];
 const cat = leer('programas.json');
-const LINA18 = crearLina({ programas: { ...cat, programas: cat.programas.filter(p => !NUEVOS.includes(p.ref)) }, admision: leer('admision.json'), intenciones: leer('intenciones.json') });
+const LINA18 = crearLina({ programas: { ...cat, programas: cat.programas.filter(p => !NUEVOS.includes(p.ref)).map(p => ({ ...p, nombre_web: null })) }, admision: leer('admision.json'), intenciones: leer('intenciones.json') });
 const gesto = g => (g === 'programa' ? 'hablando' : g);
 
 const PREGUNTAS = [
@@ -26,7 +26,7 @@ const PREGUNTAS = [
   'Másteres de empresa', 'máster en educación', 'grado en empresa', 'postgrado en tecnología', 'grado en tecnología',
   'qué tienen de seguridad', 'comunicación',
   'qué másteres tienen', 'maestría',
-  'Relaciones Internacionales', 'máster en relaciones internacionales',
+  'Relaciones Internacionales',
   'Quiero información del programa Computación Cuántica', 'Management', 'ciberdelincuencia',
   'Atención Temprana', 'Periodismo Digital y de Datos', 'diseño industrial',
   'Quiero información del programa Economía y Negocios Internacionales',
@@ -49,6 +49,7 @@ test('corrige los errores del prototipo', () => {
   const tema = q => LINA.responder(q).tema;
   assert.strictEqual(tema('¿Qué documentos necesito?'), 'requisitos');
   assert.match(LINA.brain('homologación de mi título'), /^Necesitas:[\s\S]*para máster[\s\S]*no hay que homologarlo/); // antes pedía homologar siempre
+  assert.strictEqual(LINA.responder('máster en relaciones internacionales').programas.length, 1); // antes preguntaba cuál, aunque ya dijeron máster
   assert.strictEqual(tema('posgrado'), 'masteres'); // antes mostraba los grados
   assert.strictEqual(tema('¿Cuánto dura?'), LINA.DATA.intenciones.por_defecto.id); // antes daba el precio
   assert.strictEqual(tema('Quiero hablar con un asesor'), 'persona'); // antes no lo entendía
@@ -63,7 +64,7 @@ test('cada programa responde con su ficha', () => {
   for (const p of LINA.DATA.programas.programas) {
     const r = LINA.responder('Quiero información del programa ' + p.nombre);
     assert.strictEqual(r.tema, 'programa', p.nombre);
-    assert.ok(r.texto.includes(p.nombre), p.nombre);
+    assert.ok(r.texto.includes(p.nombre_web || p.nombre), p.nombre);
   }
 });
 
@@ -114,4 +115,14 @@ test('voz de mujer', () => {
   // Solo hombres o sin español: no elige (no forzamos voz de hombre)
   assert.strictEqual(LINA.elegirVoz([v('Jorge', 'es-ES'), v('Diego', 'es-AR')]), null);
   assert.strictEqual(LINA.elegirVoz([v('Samantha', 'en-US')]), null);
+});
+
+test('los programas salen con el nombre de hoy y se encuentran también por el viejo', () => {
+  const uno = q => { const l = LINA.responder(q).programas; assert.strictEqual(l.length, 1, q); return l[0][1]; };
+  assert.strictEqual(uno('Internacionalización de Empresas'), 'Negocios Internacionales');
+  assert.strictEqual(uno('Liderazgo y Dirección de Recursos Humanos'), 'Liderazgo y Dirección Estratégica de Personas');
+  assert.strictEqual(uno('Management'), 'Gestión Empresarial Global');
+  assert.strictEqual(uno('Economía y Negocios Internacionales'), 'Economía y Negocios Internacionales');
+  assert.strictEqual(uno('Quiero información del máster en Negocios Internacionales'), 'Negocios Internacionales');
+  assert.strictEqual(uno('Quiero información del grado en Administración y Dirección de Empresas'), 'Administración y Dirección de Empresas (ADE)');
 });
