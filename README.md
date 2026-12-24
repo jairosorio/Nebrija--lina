@@ -4,7 +4,7 @@ LINA, asistente virtual de la Universidad Nebrija. El proyecto viene de Claude C
 
 ## Contenido
 - [`docs/argumentario.md`](docs/argumentario.md): quién es LINA, cómo habla, reglas, respuestas por tema, objeciones y pendientes.
-- [`data/programas.json`](data/programas.json): base de datos de programas online (18: 2 grados y 16 másteres).
+- [`data/programas.json`](data/programas.json): base de datos de programas online (24: 8 grados y 16 másteres).
 - [`data/admision.json`](data/admision.json): pasos de admisión, requisitos, becas, cotización y sedes.
 - [`data/intenciones.json`](data/intenciones.json): las respuestas de LINA por tema, en orden.
 - [`src/lina.js`](src/lina.js): el cerebro de LINA. Lee los tres archivos de datos; no lleva datos dentro.
@@ -53,7 +53,7 @@ Desde el 23 de diciembre de 2026 la app en celular usa una sola imagen de LINA, 
 En la entrada la foto se ve completa, sin arco, y LINA parpadea. Cuando empieza a hablar aparece el arco, sin que LINA cambie de sitio ni de tamaño. Los archivos sin `-media` son del tamaño anterior (24 de diciembre de 2026).
 
 ## Respuestas en video (solo en la app en celular)
-LINA contesta con un video de HeyGen, con voz y labios juntos, cuando le preguntan por programas, grados, másteres, el área de empresa, admisión, becas, precio o un asesor, y también cuando le dan las gracias o se despiden. Los videos están en `paginas/celular/lina/r/`. Los textos están en `CLIPS`, dentro de `app.html`: si cambia un video, hay que cambiar también su texto.
+LINA contesta con un video de HeyGen, con voz y labios juntos, cuando le preguntan por programas, grados, másteres, el área de empresa, admisión, becas, precio o un asesor, y también cuando le dan las gracias o se despiden. Si la persona tiene dudas ("no sé", "estoy pensando", "déjame lo medito"), sale el video de motivación una vez; si sigue la duda, contesta corto con la voz del celular. Si alguien habla de hacerse daño, no sale ningún video: LINA le pide buscar ayuda ya. Los videos están en `paginas/celular/lina/r/`. Los textos están en `CLIPS`, dentro de `app.html`: si cambia un video, hay que cambiar también su texto.
 
 - Las demás preguntas, las quejas y quien prefiere que lo traten de usted se contestan con la voz del celular.
 - Si el video no carga, LINA dice el mismo texto con la voz del celular.

@@ -9,6 +9,10 @@ const ref = require('./referencia-prototipo.js');
 
 const leer = f => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', f), 'utf8'));
 const LINA = crearLina({ programas: leer('programas.json'), admision: leer('admision.json'), intenciones: leer('intenciones.json') });
+// El prototipo tenía 18 programas. Los grados G-03 a G-08 se agregaron el 24 de diciembre de 2026: para comparar, se quitan.
+const NUEVOS = ['G-03', 'G-04', 'G-05', 'G-06', 'G-07', 'G-08'];
+const cat = leer('programas.json');
+const LINA18 = crearLina({ programas: { ...cat, programas: cat.programas.filter(p => !NUEVOS.includes(p.ref)) }, admision: leer('admision.json'), intenciones: leer('intenciones.json') });
 const gesto = g => (g === 'programa' ? 'hablando' : g);
 
 const PREGUNTAS = [
@@ -36,8 +40,8 @@ const PREGUNTAS = [
 test('responde igual que los prototipos', () => {
   for (const q of PREGUNTAS) {
     const viejo = ref.brain(q);
-    assert.strictEqual(LINA.brain(q), viejo, `texto distinto para: "${q}"`);
-    assert.strictEqual(gesto(LINA.stateFor(q)), gesto(ref.stateFor(q, viejo)), `gesto distinto para: "${q}"`);
+    assert.strictEqual(LINA18.brain(q), viejo, `texto distinto para: "${q}"`);
+    assert.strictEqual(gesto(LINA18.stateFor(q)), gesto(ref.stateFor(q, viejo)), `gesto distinto para: "${q}"`);
   }
 });
 
@@ -50,7 +54,7 @@ test('corrige los errores del prototipo', () => {
 });
 
 test('mismos programas y pasos', () => {
-  assert.deepStrictEqual(LINA.P, ref.P);
+  assert.deepStrictEqual(LINA18.P, ref.P);
   assert.deepStrictEqual(LINA.STEPS, ref.STEPS);
 });
 
@@ -69,6 +73,14 @@ test('los datos están bien formados', () => {
     assert.ok(t.id && t.respuesta && t.gesto, 'tema incompleto: ' + JSON.stringify(t).slice(0, 60));
     assert.ok(t.claves || t.tipo, 'tema sin claves: ' + t.id);
   }
+});
+
+test('grados agregados y enlaces oficiales', () => {
+  for (const g of ['Derecho', 'Marketing', 'Criminología', 'Turismo', 'Educación Infantil']) {
+    const x = LINA.responder('grado en ' + g);
+    assert.strictEqual(x.programas.length, 1, g); assert.strictEqual(x.programas[0][1], g);
+  }
+  for (const p of LINA.DATA.programas.programas) assert.ok(p.url_oficial === null || p.url_oficial.startsWith('https://www.nebrija.com/'), p.nombre);
 });
 
 test('mejoras sobre el prototipo', () => {
