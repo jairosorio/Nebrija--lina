@@ -21,7 +21,6 @@ const PREGUNTAS = [
   'Quiero hablar con una persona', 'tengo una queja', 'quiero un reembolso', 'hablar con alguien',
   '¿Cuánto cuesta?', 'precio del máster', 'formas de pago', '¿hay financiación?',
   'Becas', '¿Qué becas hay?', 'algún descuento?',
-  '¿Qué documentos necesito?', 'requisitos para el máster', 'homologación de mi título',
   '¿Cómo es la admisión?', 'quiero inscribirme', 'Quiero empezar mi admisión', 'pasos para matricularme',
   'Ver grados online', 'qué carreras tienen', 'pregrado',
   'Másteres de empresa', 'máster en educación', 'grado en empresa', 'postgrado en tecnología', 'grado en tecnología',
@@ -48,6 +47,8 @@ test('responde igual que los prototipos', () => {
 // Aquí LINA se aparta a propósito del prototipo, que contestaba mal
 test('corrige los errores del prototipo', () => {
   const tema = q => LINA.responder(q).tema;
+  assert.strictEqual(tema('¿Qué documentos necesito?'), 'requisitos');
+  assert.match(LINA.brain('homologación de mi título'), /^Necesitas:[\s\S]*para máster[\s\S]*no hay que homologarlo/); // antes pedía homologar siempre
   assert.strictEqual(tema('posgrado'), 'masteres'); // antes mostraba los grados
   assert.strictEqual(tema('¿Cuánto dura?'), LINA.DATA.intenciones.por_defecto.id); // antes daba el precio
   assert.strictEqual(tema('Quiero hablar con un asesor'), 'persona'); // antes no lo entendía

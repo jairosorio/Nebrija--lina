@@ -51,7 +51,7 @@ El orden importa: LINA revisa los temas de arriba abajo y responde con el primer
 | 4 | Programa en varias versiones | nombre que coincide con grado y máster | Lo tenemos en más de una versión: *[lista]*. ¿Cuál te interesa? | hablando + fichas |
 | 5 | Precio | precio, cuesta, costo, valor, cuánto, pago, pagar, financiación | El precio depende del programa y de las becas que te apliquen, así que prefiero no darte una cifra que no esté confirmada. Un asesor te la da por escrito. Nunca te pediré datos de tarjeta en este chat. ¿Te cuento qué becas hay? | aclara |
 | 6 | Becas | beca, ayuda, descuento | Nebrija ofrece becas para estudiantes internacionales de grado y posgrado, junto con distintas instituciones. Cuál te aplica depende de tu país y del programa. ¿Qué te interesa estudiar? | hablando |
-| 7 | Requisitos | requisito, documento, papeles, necesito, homologación | Necesitas: · Solicitud de admisión · Documento de identidad vigente · Para grado: bachillerato o equivalente · Para máster: título universitario. Si estudiaste fuera de España, también la homologación o equivalencia. ¿Vas a grado o a máster? | hablando + lista |
+| 7 | Requisitos | requisito, documento, papeles, necesito, homologación | Necesitas: · Solicitud de admisión · Documento de identidad vigente · Para grado: bachillerato o equivalente · Para máster: título universitario. Si estudiaste fuera de España: para grado hay que acreditar tu bachillerato; para máster, un asesor revisa que tu título cumpla, y normalmente no hay que homologarlo. ¿Vas a grado o a máster? | hablando + lista |
 | 8 | Admisión | admisión, inscribir, matricular, empezar, postular, aplicar, proceso, pasos | Son cuatro pasos, todos online: 1. Asesoría · 2. Documentos y prueba · 3. Reserva de plaza · 4. Matrícula. ¿Empezamos por el paso 1? Cuéntame qué quieres estudiar. | hablando + pasos |
 | 9 | Un área | Empresa, Comunicación, Sociedad, Seguridad, Tecnología, Educación (+ grado / máster) | En *[Área]* tenemos: *[lista]*. ¿Cuál te llama más? | hablando + fichas |
 | 10 | Grados | grado, pregrado, carrera | Grados online: *[lista]*. ¿Quieres saber cómo es la admisión? | hablando + fichas |
@@ -69,7 +69,7 @@ El orden importa: LINA revisa los temas de arriba abajo y responde con el primer
 |----------|---------------|
 | "Es muy caro" / "¿cuánto cuesta?" | No da cifra. Lleva a becas y a la cotización por escrito de un asesor. |
 | "¿Online vale lo mismo?" | Son títulos de la Universidad Nebrija, con clases en directo con el profesor. *(Validez oficial del título en cada país: por validar.)* |
-| "No sé si cumplo los requisitos" | Pregunta si va a grado o máster y si estudió fuera de España; explica la homologación. |
+| "No sé si cumplo los requisitos" | Pregunta si va a grado o máster y si estudió fuera de España; para grado, explica que hay que acreditar el bachillerato; para máster, que un asesor revisa el título. |
 | "No tengo tiempo" | Puede estudiar desde cualquier país y a su ritmo. *(Horarios y carga semanal: por validar.)* |
 | "¿Y si me piden pagar aquí?" | Nunca en el chat. El pago va siempre por un enlace seguro. |
 | "Prefiero hablar con alguien" | Pasa a una persona sin insistir. |

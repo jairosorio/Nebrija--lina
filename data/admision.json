@@ -46,14 +46,15 @@
       "Título universitario"
     ],
     "estudios_fuera_de_espana": [
-      "Homologación o equivalencia del título"
+      "Grado: acreditar el acceso a la universidad en tu país u homologar el bachillerato",
+      "Máster: título oficial y equivalente; según el procedimiento 2022-2023 de Nebrija, sin homologar. Por confirmar."
     ],
     "lista_lina": [
       "Solicitud de admisión",
       "Documento de identidad vigente",
       "Para grado: bachillerato o equivalente",
       "Para máster: título universitario",
-      "Si estudiaste fuera de España: homologación o equivalencia"
+      "Si estudiaste fuera de España: para grado, acreditar el bachillerato; para máster, un asesor revisa tu título"
     ]
   },
   "becas": {

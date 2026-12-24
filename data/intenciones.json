@@ -174,7 +174,7 @@
         "necesito",
         "homolog"
       ],
-      "respuesta": "Necesitas:\n· Solicitud de admisión\n· Documento de identidad vigente\n· Para grado: bachillerato o equivalente\n· Para máster: título universitario\nSi estudiaste fuera de España, también la homologación o equivalencia. ¿Vas a grado o a máster?",
+      "respuesta": "Necesitas:\n· Solicitud de admisión\n· Documento de identidad vigente\n· Para grado: bachillerato o equivalente\n· Para máster: título universitario\nSi estudiaste fuera de España: para grado hay que acreditar tu bachillerato; para máster, un asesor revisa que tu título cumpla, y normalmente no hay que homologarlo. ¿Vas a grado o a máster?",
       "gesto": "hablando",
       "tarjeta": "requisitos"
     },
