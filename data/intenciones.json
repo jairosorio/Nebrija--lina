@@ -103,7 +103,7 @@
       "claves": [
         "humano",
         "persona",
-        "asesor real",
+        "asesor",
         "hablar con alguien",
         "queja",
         "reclamo",
@@ -145,6 +145,12 @@
         "pago",
         "pagar",
         "financ"
+      ],
+      "excepto": [
+        "cuánto dura",
+        "cuánto tiempo",
+        "cuántos",
+        "cuántas"
       ],
       "respuesta": "El precio depende del programa y de las becas que te apliquen, así que prefiero no darte una cifra que no esté confirmada. Un asesor te la da por escrito. Nunca te pediré datos de tarjeta en este chat. ¿Te cuento qué becas hay?",
       "gesto": "aclara"
