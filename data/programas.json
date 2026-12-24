@@ -2,7 +2,8 @@
   "_meta": {
     "fuente": "Selección de programas online publicados por la Universidad Nebrija, tomada de los prototipos de LINA (web y app).",
     "estado": "Por validar con el catálogo oficial. Los campos en null los confirma un asesor; LINA no los inventa.",
-    "actualizado": "2026-12-04"
+    "actualizado": "2026-12-04",
+    "revision_web": "2026-12-24: enlaces y modalidad tomados de nebrija.com. modalidad_web y nombre_web en null: sin diferencia o sin página encontrada."
   },
   "areas": [
     "Comunicación",
@@ -25,8 +26,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/carreras-universitarias/grado-economia-online/",
+      "estado": "por_validar",
+      "modalidad_web": "Online",
+      "nombre_web": null
     },
     {
       "ref": "G-02",
@@ -40,8 +43,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/carreras-universitarias/grado-en-relaciones-internacionales-online/",
+      "estado": "por_validar",
+      "modalidad_web": "Online",
+      "nombre_web": null
     },
     {
       "ref": "M-03",
@@ -55,8 +60,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/gestion-empresarial/",
+      "estado": "por_validar",
+      "modalidad_web": "Presencial",
+      "nombre_web": "Gestión Empresarial Global - Master in Global Management"
     },
     {
       "ref": "M-04",
@@ -70,8 +77,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/negocios-internacionales/",
+      "estado": "por_validar",
+      "modalidad_web": "Presencial u online",
+      "nombre_web": "Negocios Internacionales"
     },
     {
       "ref": "M-05",
@@ -85,8 +94,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/liderazgo-direccion-rrhh/",
+      "estado": "por_validar",
+      "modalidad_web": "Presencial, híbrida u online",
+      "nombre_web": "Liderazgo y Dirección Estratégica de Personas"
     },
     {
       "ref": "M-06",
@@ -100,8 +111,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/destinos-turisticos-inteligentes/",
+      "estado": "por_validar",
+      "modalidad_web": "Presencial u online",
+      "nombre_web": "Dirección Estratégica de Destinos Turísticos Inteligentes"
     },
     {
       "ref": "M-07",
@@ -115,8 +128,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/organizacion-de-eventos/",
+      "estado": "por_validar",
+      "modalidad_web": "Presencial u online",
+      "nombre_web": null
     },
     {
       "ref": "M-08",
@@ -131,7 +146,9 @@
       "creditos_ects": null,
       "proximo_inicio": null,
       "url_oficial": null,
-      "estado": "por_validar"
+      "estado": "por_validar",
+      "modalidad_web": null,
+      "nombre_web": null
     },
     {
       "ref": "M-09",
@@ -145,8 +162,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/relaciones-internacionales/",
+      "estado": "por_validar",
+      "modalidad_web": "Presencial u online",
+      "nombre_web": null
     },
     {
       "ref": "M-10",
@@ -160,8 +179,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/ciberinteligencia/",
+      "estado": "por_validar",
+      "modalidad_web": "Presencial, híbrida u online",
+      "nombre_web": "Análisis de la Inteligencia y Ciberinteligencia"
     },
     {
       "ref": "M-11",
@@ -175,8 +196,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/ciberdelincuencia/",
+      "estado": "por_validar",
+      "modalidad_web": "Presencial, híbrida u online",
+      "nombre_web": null
     },
     {
       "ref": "M-12",
@@ -191,7 +214,9 @@
       "creditos_ects": null,
       "proximo_inicio": null,
       "url_oficial": null,
-      "estado": "por_validar"
+      "estado": "por_validar",
+      "modalidad_web": null,
+      "nombre_web": null
     },
     {
       "ref": "M-13",
@@ -205,8 +230,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/prevencion-de-riesgos-laborales/",
+      "estado": "por_validar",
+      "modalidad_web": "Online",
+      "nombre_web": "Prevención de Riesgos Laborales"
     },
     {
       "ref": "M-14",
@@ -220,8 +247,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/computacion-cuantica/",
+      "estado": "por_validar",
+      "modalidad_web": "Híbrida",
+      "nombre_web": null
     },
     {
       "ref": "M-15",
@@ -235,8 +264,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/diseno-industrial/",
+      "estado": "por_validar",
+      "modalidad_web": "Híbrida",
+      "nombre_web": null
     },
     {
       "ref": "M-16",
@@ -250,8 +281,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/atencion-diversidad-educativa/",
+      "estado": "por_validar",
+      "modalidad_web": "Online",
+      "nombre_web": null
     },
     {
       "ref": "M-17",
@@ -265,8 +298,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/atencion-temprana/",
+      "estado": "por_validar",
+      "modalidad_web": "Online",
+      "nombre_web": null
     },
     {
       "ref": "M-18",
@@ -280,8 +315,10 @@
       "duracion": null,
       "creditos_ects": null,
       "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar"
+      "url_oficial": "https://www.nebrija.com/programas-postgrado/master/desarrollo-del-lenguaje-dificultades-comunicacion/",
+      "estado": "por_validar",
+      "modalidad_web": "Online",
+      "nombre_web": null
     }
   ]
 }

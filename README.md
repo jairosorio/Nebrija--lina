@@ -60,6 +60,9 @@ LINA contesta con un video de HeyGen, con voz y labios juntos, cuando le pregunt
 - Después del video del asesor se abre el formulario de prueba. No guarda ni envía datos.
 - `lina/entrada.mp4` es el clip de la entrada: LINA parpadea y se acomoda hasta el punto exacto donde arranca el saludo. Si cambia el saludo, hay que rehacer ese clip y `lina/inicio.webp`.
 
+## Botones a la web de la universidad (solo en la app en celular)
+Debajo de la respuesta de LINA sale un botón para ver los perfiles, y cada ficha tiene "Ver perfil en la web". Los enlaces están en `data/programas.json` (`url_oficial`), junto con `modalidad_web` y `nombre_web`, tomados de nebrija.com el 24 de diciembre de 2026. Periodismo Digital y de Datos, y Protección de Datos y Seguridad no aparecieron en el índice de la universidad: su botón lleva a la lista de másteres.
+
 ## El cuerpo de LINA
 LINA respira y se mece muy suave todo el tiempo, y se mueve un poco más mientras habla (como un leve movimiento de cabeza y hombros). Se mueve la foto completa, muy poco, para que nunca se salga del marco. Es gratis: lo hace el mismo navegador. Si la persona pidió «reducir movimiento» en su equipo, LINA se queda quieta.
 
