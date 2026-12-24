@@ -807,6 +807,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   internacional: 'Nebrija es una universidad de Madrid, en España, y recibe estudiantes de muchos países. Más de uno de cada cinco alumnos es internacional. Tiene cinco estrellas, la nota más alta, en la calificación QS Stars. Y tú puedes estudiar desde tu país, en español, con compañeros de otras culturas. Eso te abre puertas y te abre la mente. ¿Desde qué país me hablas?',
   reqGrado: 'Para un grado, primero llenas la solicitud de admisión. Subes una copia de tu documento de identidad, y tus notas de este año y del año anterior. Después haces una prueba, y en algunos grados también una entrevista. Si estudiaste fuera de España, hay que acreditar tu bachillerato, y un asesor te explica cómo se hace desde tu país. ¿En qué país terminaste el colegio?',
   reqMaster: 'Para un máster necesitas un título universitario oficial. Subes tu pasaporte, tu título, tus notas y tu hoja de vida. Después haces una prueba, y según el programa, una entrevista. Si tu título es de otro país, normalmente no tienes que homologarlo para estudiar el máster. Un asesor revisa que cumpla. ¿Qué estudiaste en la universidad?',
+  universidad: 'Con mucho gusto. Nebrija es una universidad privada de Madrid, con más de treinta años de historia. Tiene cuatro campus, cerca de quince mil estudiantes y más de sesenta y ocho mil egresados. Lleva el nombre de Elio Antonio de Nebrija, el autor de la primera gramática del español. Y destaca en algo muy importante, que es el trabajo. En 2026 quedó primera de España en inserción laboral, en el ranking de la Fundación BBVA. Es decir, en cómo les va a sus egresados en el empleo. También tiene cinco estrellas en QS Stars, con la nota más alta en educación online. ¿Quieres que te cuente de los grados o de los másteres?',
   motivacional: 'Piensa en la persona que quieres ser. Tal vez te ves trabajando con otros países, en una empresa grande o en una organización internacional. Para eso hay un grado. Tal vez ya trabajas, y quieres dirigir un equipo o cambiar de rumbo. Para eso hay un máster. Y si sueñas con llevar una empresa más lejos, también hay un camino para ti. No tienes que tenerlo todo claro hoy. Solo tienes que dar el primer paso. Yo te acompaño.',
   empresa: 'En el área de empresa tenemos un grado, el de Economía y Negocios Internacionales. Y cuatro másteres: Management, Internacionalización de Empresas, Recursos Humanos, y Empresas y Destinos Turísticos. ¿Cuál quieres que te explique?',
   gracias: 'Con mucho gusto. Para eso estoy. Si te queda otra duda, toca el micrófono y me preguntas.',
@@ -837,6 +838,16 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   const q = norm(texto);
   if (/titulo|diploma|convalid|(sirve|vale|valido|reconoc)[a-z]* en/.test(q) && /sirve|vale|valid|reconoc|pais|convalid/.test(q)) return 'El título es de una universidad española. Para usarlo en tu país puede que tengas que convalidarlo, y eso te lo confirma un asesor. ¿Qué programa te interesa?';
   if (pideReq(texto)) return CUAL_REQ;
+  const tm = LINA.responder(texto).tema;
+  if (tm === 'historia' || tm === LINA.DATA.intenciones.por_defecto.id) {
+   if (/publica|privada/.test(q)) return 'Es una universidad privada. Y hay becas que pueden ayudarte. ¿Desde qué país vas a estudiar?';
+   if (/(la )?mejor (universidad )?(de|en) |numero uno|la mejor universidad/.test(q)) return 'En inserción laboral quedó primera de España en 2026. En la clasificación general hay otras más arriba, sobre todo por investigación. ¿Qué es lo más importante para ti?';
+   if (/barat|economic[ao]s?\b.*(otra|hay)|(otra|hay).*economic/.test(q)) return 'Es bueno comparar. Mira el precio, las becas, el acompañamiento y los resultados en empleo. ¿Quieres que te cuente de las becas?';
+   if (/otras? universidad|compar(o|ar|ando)|que (la |las )?diferencia/.test(q)) return 'Haces bien en comparar. Pregúntales a todas por el empleo de sus egresados y por el acompañamiento. ¿Qué programa te interesa?';
+   if (/confia|estafa|fraude|es (seri[ao]|legal|verdad|real)|garantia/.test(q)) return 'Haces bien en preguntar. Puedes revisar todo en la página oficial de la universidad, y un asesor te da la información por escrito. ¿Qué te preocupa?';
+   if (/(consig|consegui|encuentr|encontra|salidas?|bolsa de|voy a tener|me dan) ?[a-z]* ?(trabajo|empleo|laboral|profesional)|empleabilidad/.test(q)) return 'Nadie te puede prometer un empleo. Lo que sí hay son prácticas y convenios con empresas. ¿En qué te gustaría trabajar?';
+   if (/viej[ao]|antigu[ao]|que ano (se )?fund/.test(q)) return 'La universidad tiene más de treinta años. El nombre sí viene de lejos: Elio Antonio de Nebrija publicó la primera gramática del español en 1492. ¿Qué te gustaría estudiar?';
+  }
   const k = Object.keys(PAIS).find(x => new RegExp('\\b' + x + '\\b').test(q));
   if (k && LINA.responder(texto).tema === LINA.DATA.intenciones.por_defecto.id && ultimoClip === 'reqGrado') return 'Gracias. Un asesor te explica cómo acreditar tu bachillerato de ' + PAIS[k] + '. ¿Qué grado te interesa?';
   if (k && LINA.responder(texto).tema === LINA.DATA.intenciones.por_defecto.id) return 'Qué bueno que me hablas desde ' + PAIS[k] + '. Puedes estudiar online desde allá, en español. ¿Buscas un grado o un máster?';
@@ -860,7 +871,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (t === 'historia' || t === LINA.DATA.intenciones.por_defecto.id) {
    if (respuestaCorta(texto)) return '';
    if (/no tengo (mucho |nada de |casi )?tiempo|trabajo (todo el dia|mucho|tiempo completo|de noche)|me queda (poco )?tiempo|(desde|en) (mi )?casa|ventaja|a mi ritmo|soy (mama|papa|madre|padre)|tengo hijos/.test(q)) return 'online';
-   if (!/quien (fue|era|es)|historia|1492|gramatica|elio/.test(q) && /internacional|otro pais|otros paises|extranjer|espan|madrid|donde (queda|esta|es)|de donde (es|son)|que pais|prestigio|reconocid|ranking|estrellas|(buena|mejor) universidad|por que (estudiar en )?(la )?nebrija|que es (la )?(universidad )?nebrija|viajar/.test(q)) return 'internacional';
+   const persona = /quien (fue|era|es)|1492|gramatica|elio/.test(q);
+   if (!persona && /(cuenta|cuente|cuentame|cuenteme|habla|hable|hablame|hableme|informacion|saber|conocer|dime|digame|explica|explicame)[a-z ]* (la |esta |su |tu )?(universidad|nebrija|u)\b|que es (la )?(universidad )?(de )?nebrija|como es (la |esta )?(universidad|nebrija)|no (la |los )?conozco|historia de la universidad|prestigio|reconocid|ranking|ranquin|ranking|puesto|estrellas|(buena|que tal|que tan buena)[a-z ]* (universidad|nebrija)|(universidad|nebrija) (es )?(buena|seria|confiable)|por que (estudiar en )?(la )?nebrija|cuantos (estudiantes|alumnos|anos)|campus|sedes|egresados/.test(q)) return 'universidad';
+   if (!persona && !/historia/.test(q) && /internacional|otro pais|otros paises|extranjer|espan|madrid|donde (queda|esta|es)|de donde (es|son)|que pais|viajar/.test(q)) return 'internacional';
   }
   const m = /master|maestria|pos(t)?grado/.test(q), g = /grado/.test(q.replace(/post?grado/g, ''));
   if (t === 'masteres' || t === 'grados') return m && g ? 'programas' : m ? 'masteres' : g ? 'grados' : 'programas';
@@ -883,7 +896,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
    clearTimeout(t); t = setTimeout(falla, 6000);
    const p = v.play(); if (p && p.catch) p.catch(() => { if (activo === c) falla(); });
   };
-  v.addEventListener('playing', () => { if (!activo) return; v.classList.add('on'); clearTimeout(t); t = setTimeout(fin, 45000); });
+  v.addEventListener('playing', () => { if (!activo) return; v.classList.add('on'); clearTimeout(t); t = setTimeout(fin, 60000); });
   v.addEventListener('ended', fin);
   v.addEventListener('error', () => { if (activo) falla(); });
   soundBtn.addEventListener('click', () => { if (activo) v.muted = !voiceOn; });
@@ -904,13 +917,14 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   let h = '';
   const WEB = { reqGrado: 'https://www.nebrija.com/admision/proceso-admision-grado-y-doble-grado/', reqMaster: 'https://www.nebrija.com/admision/proceso-admision-postgrado/' };
   if (WEB[c]) h = `<a href="${WEB[c]}" target="_blank" rel="noopener">Ver la admisión en la web</a>`;
+  else if (c === 'universidad') h = '<button type="button" data-pide="¿Qué grados tienen?">Grados</button><button type="button" data-pide="¿Qué másteres tienen?">Másteres</button>';
   else if (esperaReq) h = '<button type="button" data-req="un grado">Grado</button><button type="button" data-req="un máster">Máster</button>';
   else if (F[c]) h = `<button type="button" data-ver="${F[c][1]}">${F[c][0]}</button>`;
   else if (!c && m && m.tema === 'programa' && m.programas.length === 1) h = enlaceWeb(m.programas[0]).replace('class="verWeb" ', '');
   else if (!c && m && m.tema === 'area' && m.programas.length) h = `<button type="button" data-ver="a:${esc(m.programas[0][2])}">Ver estos programas</button>`;
   perfil$.innerHTML = h; perfil$.hidden = !h;
  };
- perfil$.addEventListener('click', e => { const q = e.target.closest('[data-req]'); if (q) { ask('Requisitos para ' + q.dataset.req); return; } const b = e.target.closest('[data-ver]'); if (b) { pf = b.dataset.ver; openSheet('programas'); } });
+ perfil$.addEventListener('click', e => { const q = e.target.closest('[data-req]'); if (q) { ask('Requisitos para ' + q.dataset.req); return; } const d = e.target.closest('[data-pide]'); if (d) { ask(d.dataset.pide); return; } const b = e.target.closest('[data-ver]'); if (b) { pf = b.dataset.ver; openSheet('programas'); } });
  const ask = text => {
   text = text.trim(); if (!text || busy) return;
   busy = true; clearTimeout(idleT); document.documentElement.classList.remove('noscroll');
