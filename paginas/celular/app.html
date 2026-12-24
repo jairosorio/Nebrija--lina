@@ -1462,13 +1462,13 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 /* Botones a la web de la universidad */
 .fBtns{display:flex;flex-wrap:wrap;gap:8px}
 .verWeb{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:24px;background:#7b1e1a;color:#f6efe0;font:14px var(--sc);letter-spacing:.06em;text-decoration:none}
-.perfil{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.perfil{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
 .perfil[hidden]{display:none}
 .perfil a,.perfil button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:24px;background:#EFE7D6;color:#1c0605;border:0;font:600 16px var(--body);text-decoration:none;cursor:pointer}
 #bEscucha.on,#bHabla.on,#bResp.on{opacity:1}
 #bLina{position:absolute;z-index:1;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:50% 25%;border-radius:999px 999px 18px 18px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;pointer-events:none}
+.arch.video #bLina{opacity:1;visibility:visible;transition:none}
 #arch.fotos #say{max-height:2.75em!important;flex:none}
-.perfil{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
 .perfil.varios{gap:8px}
 .perfil.varios button{padding:0 13px;font-size:15px}
 .arch.video .caps{visibility:hidden}

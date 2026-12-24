@@ -126,3 +126,8 @@ test('los programas salen con el nombre de hoy y se encuentran también por el v
   assert.strictEqual(uno('Quiero información del máster en Negocios Internacionales'), 'Negocios Internacionales');
   assert.strictEqual(uno('Quiero información del grado en Administración y Dirección de Empresas'), 'Administración y Dirección de Empresas (ADE)');
 });
+
+test('el celular muestra el video de saludo mientras suena', () => {
+  const html = require('fs').readFileSync(require('path').join(__dirname, '../paginas/celular/app.html'), 'utf8');
+  assert.match(html, /\.arch\.video #bLina\{[^}]*opacity:1[^}]*\}/);
+});
