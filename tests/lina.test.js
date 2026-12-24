@@ -22,7 +22,7 @@ const PREGUNTAS = [
   'Ver grados online', 'qué carreras tienen', 'pregrado',
   'Másteres de empresa', 'máster en educación', 'grado en empresa', 'postgrado en tecnología', 'grado en tecnología',
   'qué tienen de seguridad', 'comunicación',
-  'qué másteres tienen', 'maestría', 'posgrado',
+  'qué másteres tienen', 'maestría',
   'Relaciones Internacionales', 'máster en relaciones internacionales',
   'Quiero información del programa Computación Cuántica', 'Management', 'ciberdelincuencia',
   'Atención Temprana', 'Periodismo Digital y de Datos', 'diseño industrial',
@@ -39,6 +39,14 @@ test('responde igual que los prototipos', () => {
     assert.strictEqual(LINA.brain(q), viejo, `texto distinto para: "${q}"`);
     assert.strictEqual(gesto(LINA.stateFor(q)), gesto(ref.stateFor(q, viejo)), `gesto distinto para: "${q}"`);
   }
+});
+
+// Aquí LINA se aparta a propósito del prototipo, que contestaba mal
+test('corrige los errores del prototipo', () => {
+  const tema = q => LINA.responder(q).tema;
+  assert.strictEqual(tema('posgrado'), 'masteres'); // antes mostraba los grados
+  assert.strictEqual(tema('¿Cuánto dura?'), LINA.DATA.intenciones.por_defecto.id); // antes daba el precio
+  assert.strictEqual(tema('Quiero hablar con un asesor'), 'persona'); // antes no lo entendía
 });
 
 test('mismos programas y pasos', () => {

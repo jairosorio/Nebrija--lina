@@ -216,6 +216,10 @@
         "pregrado",
         "carrera"
       ],
+      "excepto": [
+        "posgrado",
+        "postgrado"
+      ],
       "lista": "grados",
       "respuesta": "Grados online:\n{lista}\n¿Quieres saber cómo es la admisión?",
       "gesto": "programa"
