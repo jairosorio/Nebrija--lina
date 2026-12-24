@@ -816,13 +816,14 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   internacional: 'Nebrija es una universidad de Madrid, en España, y recibe estudiantes de muchos países. Más de uno de cada cinco alumnos es internacional. Tiene cinco estrellas, la nota más alta, en la calificación QS Stars. Y tú puedes estudiar desde tu país, en español, con compañeros de otras culturas. Eso te abre puertas y te abre la mente. ¿Desde qué país me hablas?',
   reqGrado: 'Para un grado, primero llenas la solicitud de admisión. Subes una copia de tu documento de identidad, y tus notas de este año y del año anterior. Después haces una prueba, y en algunos grados también una entrevista. Si estudiaste fuera de España, hay que acreditar tu bachillerato, y un asesor te explica cómo se hace desde tu país. ¿En qué país terminaste el colegio?',
   reqMaster: 'Para un máster necesitas un título universitario oficial. Subes tu pasaporte, tu título, tus notas y tu hoja de vida. Después haces una prueba, y según el programa, una entrevista. Si tu título es de otro país, normalmente no tienes que homologarlo para estudiar el máster. Un asesor revisa que cumpla. ¿Qué estudiaste en la universidad?',
+  orientacion: 'Para saber qué estudiar, piensa primero en lo que te gusta y en lo que haces bien. ¿Te gusta crear y conectar con la gente? Mira comunicación, para trabajar en marketing o en eventos. ¿Te gusta argumentar y defender lo justo? Mira derecho, para asesorar a personas y empresas. ¿Tienes paciencia y te gusta enseñar? Mira educación, para ayudar a los niños a crecer y aprender. ¿Eres observador y quieres proteger a los demás? Mira seguridad, para investigar y prevenir delitos. ¿Te gustan las matemáticas, o diseñar cosas nuevas? Mira tecnología, para crear lo que viene. Y tú, ¿con cuál te identificas más?',
   universidad: 'Con mucho gusto. Nebrija es una universidad privada de Madrid, con más de treinta años de historia. Tiene cuatro campus, cerca de quince mil estudiantes y más de sesenta y ocho mil egresados. Lleva el nombre de Elio Antonio de Nebrija, el autor de la primera gramática del español. Y destaca en algo muy importante, que es el trabajo. En 2026 quedó primera de España en inserción laboral, en el ranking de la Fundación BBVA. Es decir, en cómo les va a sus egresados en el empleo. También tiene cinco estrellas en QS Stars, con la nota más alta en educación online. ¿Quieres que te cuente de los grados o de los másteres?',
   motivacional: 'Piensa en la persona que quieres ser. Tal vez te ves trabajando con otros países, en una empresa grande o en una organización internacional. Para eso hay un grado. Tal vez ya trabajas, y quieres dirigir un equipo o cambiar de rumbo. Para eso hay un máster. Y si sueñas con llevar una empresa más lejos, también hay un camino para ti. No tienes que tenerlo todo claro hoy. Solo tienes que dar el primer paso. Yo te acompaño.',
   empresa: 'Si te gusta el mundo de los negocios, aquí tienes varios caminos. Hay grados online, como Administración de Empresas, Economía y Negocios Internacionales, y Turismo. Y si ya tienes un título, hay másteres online en negocios internacionales, en dirección de personas y en turismo inteligente. Te sirven para crecer en tu trabajo, o para llevar tu propio negocio más lejos. Cuéntame, ¿quieres trabajar en una empresa o tener la tuya?',
   gracias: 'Con mucho gusto. Para eso estoy. Si te queda otra duda, toca el micrófono y me preguntas.',
   despedida: 'Fue un gusto ayudarte. Gracias por hablar conmigo. Cuando quieras volver, aquí te espero. Que te vaya muy bien.'
  };
- const ARCHIVO = { empresa: 'empresa-2', grados: 'grados-2', masteres: 'masteres-2', reqGrado: 'req-grado', reqMaster: 'req-master' }; /* nombre nuevo al cambiar un video, para que el celular no muestre el viejo */
+ const ARCHIVO = { orientacion: 'orientacion', empresa: 'empresa-2', grados: 'grados-2', masteres: 'masteres-2', reqGrado: 'req-grado', reqMaster: 'req-master' }; /* nombre nuevo al cambiar un video, para que el celular no muestre el viejo */
  /* Duda o indecisión: «no sé», «estoy pensando», «déjame lo medito»… Si además pregunta un dato (precio, becas, documentos, asesor), se contesta el dato. */
  const enDuda = texto => {
   const q = norm(texto).replace(/[¿?¡!.,;:…]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -851,9 +852,28 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (/\bascen(der|so)\b|(subir|mejorar|crecer) (de puesto|de cargo|en (mi|el|la) (trabajo|empresa))|\b(ser|quiero) (jefe|jefa|gerente)\b|(dirigir|manejar|liderar) (gente|personas|equipos?|un equipo)/.test(q) || /trabajar en (una|otra|alguna) empresa/.test(q) || (tras && /^(quiero |quisiera |me gustaria )?(trabajar|en una empresa|la primera|ser emplead)/.test(q))) return { t: 'Muy bien. Si ya tienes un título, mira el máster en Liderazgo y Dirección Estratégica de Personas, sobre todo si manejas gente. Si apenas empiezas, mira el grado en Administración de Empresas. ¿Buscas un grado o un máster?', b: [['Dirección de Personas', 'Quiero información del máster en Liderazgo y Dirección Estratégica de Personas'], ['Administración', 'Quiero información del grado en Administración y Dirección de Empresas']] };
   return null;
  };
+ /* Quien no sabe qué estudiar: LINA lo orienta por gustos y habilidades */
+ const orienta = texto => {
+  const q = norm(texto);
+  if (/beca|precio|cuesta|pagar|document|requisit|asesor/.test(q)) return false;
+  return /no (lo )?se (muy bien |bien |todavia |aun )?(que|cual)( [a-z]+)? ?(estudiar|estudio|escoger|elegir|carrera|area|programa|me gusta)|(que|cual)[a-z ]* (me |nos )?(recomiend|aconsej|sugier)|ayud[a-z]* a (escoger|elegir|decidir)|para que (soy|sirvo)|(que|cual) (carrera |area )?(me conviene|me queda|va conmigo)|\borient(a|e|ar|ame|eme|acion)\b|vocacion|mis (gustos|habilidades|talentos)/.test(q);
+ };
+ const AREA5 = [['Comunicación', 'comunicación'], ['Derecho', 'derecho'], ['Educación', 'educación'], ['Seguridad', 'seguridad'], ['Tecnología', 'tecnología'], ['Empresa', 'empresa']];
+ const gusto = texto => {
+  const q = norm(texto), m = LINA.responder(texto), tec = m.tema === 'area' && /tecnolog/.test(q);
+  const ver = a => [['Ver los programas', 'a:' + a, 1]];
+  if (tec || (m.tema === LINA.DATA.intenciones.por_defecto.id && /matematic|disenar|computador|programar|programacion|robots?\b|inventar|ingenier/.test(q))) return { t: 'En tecnología hay dos másteres, Computación Cuántica y Diseño Industrial. Son en parte presenciales, y para entrar necesitas un título universitario. ¿Qué estudiaste?', b: ver('Tecnología') };
+  if (m.tema !== LINA.DATA.intenciones.por_defecto.id) return null;
+  if (/ensenar|\bninos\b|\bprofe(sor|sora)?\b|\bmaestr[oa]\b|(tengo|soy) (mucha )?(paciencia|paciente)/.test(q)) return { t: 'Qué bonito. Mira el grado en Educación Infantil. Y si ya tienes un título, hay másteres para apoyar a niños que necesitan más ayuda. ¿Buscas un grado o un máster?', b: ver('Educación') };
+  if (/argument|defender|\bjust(o|icia)\b|abogad|debatir|\bleyes\b|discutir/.test(q)) return { t: 'Entonces mira el grado en Derecho, que es online. Si quieres ser abogado en tu país, pregunta antes a un asesor qué te piden allá. ¿En qué país quieres trabajar?', b: [['Ver Derecho', 'Quiero información del grado en Derecho']] };
+  if (/investigar|policia|proteger|delito|crimen|crimenes|observador|detective|hacker/.test(q)) return { t: 'Entonces lo tuyo puede ser la seguridad. Mira el grado en Criminología. Y si ya tienes un título, hay másteres en ciberdelincuencia y en inteligencia. ¿Buscas un grado o un máster?', b: ver('Seguridad') };
+  if (/creativ|\bcrear\b|redes sociales|publicidad|conectar con|hablar con la gente|escribir|organizar (eventos|fiestas)|contar historias/.test(q)) return { t: 'Entonces mira comunicación. Hay un grado en Marketing. Y si ya tienes un título, hay un máster en Organización y Dirección de Eventos. ¿Buscas un grado o un máster?', b: ver('Comunicación') };
+  return null;
+ };
+ const guia = texto => negocio(texto) || gusto(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a usted?', b: AREA5 } : null);
  let botNeg = null;
  const respuestaCorta = texto => {
-  const q = norm(texto), ng = negocio(texto);
+  const q = norm(texto), ng = guia(texto);
   if (ng) return ng.t;
   if (/titulo|diploma|convalid|(sirve|vale|valido|reconoc)[a-z]* en/.test(q) && /sirve|vale|valid|reconoc|pais|convalid/.test(q)) return 'El título es de una universidad española. Para usarlo en tu país puede que tengas que convalidarlo, y eso te lo confirma un asesor. ¿Qué programa te interesa?';
   if (pideReq(texto)) return CUAL_REQ;
@@ -882,8 +902,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  let dudas = 0; /* el video sale la primera vez; si la duda sigue, una respuesta corta */
  const clipPara = texto => {
   if (prefs.trato === 'usted' || enRiesgo(texto)) return '';
+  if (negocio(texto) || gusto(texto)) return '';
+  if (orienta(texto)) return 'orientacion';
   if (enDuda(texto)) return dudas ? '' : 'motivacional';
-  if (negocio(texto)) return '';
   const q = norm(texto), t = LINA.responder(texto).tema;
   if (pideReq(texto) || (esperaReq && nivel(q) && t !== 'programa')) return nivel(q);
   if (t === 'persona') return /queja|reclam|reembols/.test(q) ? '' : 'asesor';
@@ -939,12 +960,13 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   const WEB = { reqGrado: 'https://www.nebrija.com/admision/proceso-admision-grado-y-doble-grado/', reqMaster: 'https://www.nebrija.com/admision/proceso-admision-postgrado/' };
   if (WEB[c]) h = `<a href="${WEB[c]}" target="_blank" rel="noopener">Ver la admisión en la web</a>`;
   else if (c === 'universidad') h = '<button type="button" data-pide="¿Qué grados tienen?">Grados</button><button type="button" data-pide="¿Qué másteres tienen?">Másteres</button>';
-  else if (botNeg && !c && m) h = botNeg.b.map(x => `<button type="button" data-pide="${esc(x[1])}">${esc(x[0])}</button>`).join('');
+  else if (c === 'orientacion') h = AREA5.slice(0, 5).map(x => `<button type="button" data-pide="${x[1]}">${x[0]}</button>`).join('');
+  else if (botNeg && !c && m) h = botNeg.b.map(x => `<button type="button" data-${x[2] ? 'ver' : 'pide'}="${esc(x[1])}">${esc(x[0])}</button>`).join('');
   else if (esperaReq) h = '<button type="button" data-req="un grado">Grado</button><button type="button" data-req="un máster">Máster</button>';
   else if (F[c]) h = `<button type="button" data-ver="${F[c][1]}">${F[c][0]}</button>`;
   else if (!c && m && m.tema === 'programa' && m.programas.length === 1) h = enlaceWeb(m.programas[0]).replace('class="verWeb" ', '');
   else if (!c && m && m.tema === 'area' && m.programas.length) h = `<button type="button" data-ver="a:${esc(m.programas[0][2])}">Ver estos programas</button>`;
-  perfil$.innerHTML = h; perfil$.hidden = !h;
+  perfil$.innerHTML = h; perfil$.hidden = !h; perfil$.classList.toggle('varios', perfil$.children.length > 3); arch.classList.toggle('fotos', c === 'orientacion');
  };
  perfil$.addEventListener('click', e => { const q = e.target.closest('[data-req]'); if (q) { ask('Requisitos para ' + q.dataset.req); return; } const d = e.target.closest('[data-pide]'); if (d) { ask(d.dataset.pide); return; } const b = e.target.closest('[data-ver]'); if (b) { pf = b.dataset.ver; openSheet('programas'); } });
  const ask = text => {
@@ -957,11 +979,11 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   { const c = clipPara(text); if (c) resp.poner(c); } /* se va bajando mientras piensa */
   setState('pensando'); show(say, 'LINA está pensando…'); botonPerfil();
   setTimeout(() => {
-   const riesgo = enRiesgo(text), duda = !riesgo && enDuda(text);
+   const riesgo = enRiesgo(text), duda = !riesgo && !guia(text) && enDuda(text);
    const m1 = LINA.responder(text), mod = m1.programas.length === 1 && (datos(m1.programas[0]).modalidad_web || 'por confirmar');
    const c = clipPara(text), r0 = riesgo ? T(AYUDA) : duda ? (prefs.trato === 'usted' ? DUDA_USTED : DUDA_OTRA) : respuestaCorta(text) && !c ? T(respuestaCorta(text)) : T(mod && mod !== 'Online' ? brain(text).replace('es online,', 'modalidad ' + mod.toLowerCase() + ',') : brain(text)), r = c ? CLIPS[c] : r0; last = r;
    if (duda) dudas++;
-   esperaReq = !c && !riesgo && !duda && pideReq(text); botNeg = !c && !riesgo && !duda ? negocio(text) : null; ultimoClip = c;
+   esperaReq = !c && !riesgo && !duda && pideReq(text); botNeg = !c && !riesgo && !duda ? guia(text) : null; ultimoClip = c;
    H.push({ who: 'l', text: r, card: riesgo || duda ? '' : cardsFor(text, r0) }); if (mode === 'chat') renderChat();
    setState(riesgo || duda ? 'aclara' : stateFor(text, r)); show(say, r); botonPerfil(riesgo ? '' : duda ? 'programas' : c, riesgo || duda ? null : m1); busy = false;
    if (c) resp.decir(c, c === 'asesor' ? pedirDatos : null); else speak(r);
@@ -1445,7 +1467,10 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 .perfil a,.perfil button{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:24px;background:#EFE7D6;color:#1c0605;border:0;font:600 16px var(--body);text-decoration:none;cursor:pointer}
 #bEscucha.on,#bHabla.on,#bResp.on{opacity:1}
 #bLina{position:absolute;z-index:1;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;object-position:50% 25%;border-radius:999px 999px 18px 18px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s;pointer-events:none}
-.arch.video #bLina{opacity:1;visibility:visible;transition:none}
+#arch.fotos #say{max-height:2.75em!important;flex:none}
+.perfil{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:10px}
+.perfil.varios{gap:8px}
+.perfil.varios button{padding:0 13px;font-size:15px}
 .arch.video .caps{visibility:hidden}
 .arch.video.mudo .caps{visibility:visible}
 #bSon{position:absolute;z-index:4;left:50%;bottom:26px;transform:translateX(-50%);min-height:48px;padding:0 22px;border-radius:24px;background:#EFE7D6;color:#1c0605;border:0;font:600 16px var(--body);white-space:nowrap;cursor:pointer}
