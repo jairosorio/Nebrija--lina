@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="LINA">
-<link rel="preload" as="image" href="lina/biblioteca.webp">
+<link rel="preload" as="image" href="lina/media.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English&family=IM+Fell+English+SC&family=Cormorant+Garamond:ital,wght@1,500&family=EB+Garamond:ital@0;1&display=swap" rel="stylesheet">
@@ -279,12 +279,14 @@ html.noscroll{scrollbar-width:none}html.noscroll::-webkit-scrollbar,html.noscrol
  <main class="stage" id="main">
   <h1 class="sr">LINA, asistente virtual de la Universidad Nebrija</h1>
   <figure class="arch" id="arch" style="margin:0">
-   <img id="imgA" src="lina/biblioteca.webp" width="941" height="1672" alt="LINA, asistente virtual, en la biblioteca" decoding="async" fetchpriority="high">
+   <div class="lienzo">
+   <img id="imgA" src="lina/media.webp" width="1080" height="1920" alt="LINA, asistente virtual, en la biblioteca" decoding="async" fetchpriority="high">
    <img id="imgB" src="" width="560" height="700" alt="" aria-hidden="true" decoding="async">
    <canvas class="boca" id="boca" width="560" height="700" aria-hidden="true" style="pointer-events:none"></canvas>
-   <video id="bEscucha" muted loop playsinline preload="none" src="lina/escucha.mp4" aria-hidden="true" tabindex="-1"></video>
-   <video id="bLina" poster="bienvenida-lina.webp" playsinline preload="none" src="bienvenida.mp4" aria-label="Video de bienvenida de LINA, asistente virtual"></video>
-   <video id="bHabla" muted loop playsinline preload="none" src="lina/habla.mp4" aria-hidden="true" tabindex="-1"></video>
+   <video id="bEscucha" muted loop playsinline preload="none" src="lina/escucha-media.mp4" aria-hidden="true" tabindex="-1"></video>
+   <video id="bLina" poster="lina/media.webp" playsinline preload="none" src="bienvenida-media.mp4" aria-label="Video de bienvenida de LINA, asistente virtual"></video>
+   <video id="bHabla" muted loop playsinline preload="none" src="lina/habla-media.mp4" aria-hidden="true" tabindex="-1"></video>
+   </div>
    <button id="bSon" type="button" hidden>Activar sonido</button>
    <div class="caps">
     <div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -718,7 +720,18 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  let front = $('imgA'), back = $('imgB'), cur = 'saludo', idleT;
  const boca = crearBoca($('boca'), () => front);
  /* La foto, los videos y la foto de la entrada se mueven juntos: así no hay salto entre uno y otro */
- { let capas = null; crearCuerpo(() => { if (!capas && document.getElementById('bLina') && document.readyState !== 'loading') capas = [...document.querySelectorAll('#arch img, #arch .boca, #arch video, #bDoor .wArch img')]; return capas || []; }); }
+ { let capas = null; crearCuerpo(() => { if (!capas && document.getElementById('bLina') && document.readyState !== 'loading') capas = [...document.querySelectorAll('#arch img, #arch .boca, #arch video, #bDoor .wArch img, #bDoor .wArch video')]; return capas || []; }); }
+ /* Tamaño y punto de la foto completa: a lo ancho de la pantalla, empezando debajo de la cabecera. La usan el arco y la entrada. */
+ const ajustarLienzo = () => {
+  const a = arch.getBoundingClientRect(); if (!a.width || !a.height) return;
+  const h = Math.max(Math.min(innerWidth, a.width + 24) * 16 / 9, a.height + 16), w = h * 9 / 16;
+  const x = a.left + a.width / 2 - w / 2, y = a.height / h < .5 ? a.top + a.height / 2 - h * .27 : a.top - 8;
+  const st = document.documentElement.style;
+  for (const [k, v] of [['--lw', w], ['--lh', h], ['--lx', x - a.left - 7], ['--ly', y - a.top - 7], ['--px', x], ['--py', y]]) st.setProperty(k, v.toFixed(2) + 'px');
+ };
+ ajustarLienzo(); addEventListener('resize', ajustarLienzo); addEventListener('load', ajustarLienzo);
+ if (window.ResizeObserver) new ResizeObserver(ajustarLienzo).observe(arch);
+ window.linaAjustar = ajustarLienzo;
  let lastSwap = 0;
  const setState = st => {
   if (st === 'programa') st = 'hablando';
@@ -1217,10 +1230,15 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 #boot #bDoor .wArch{width:100%!important;aspect-ratio:auto!important;border:0!important;padding:0!important;border-radius:0!important;background:none!important;align-self:stretch!important}
 #boot #bDoor .wArch img{inset:0 0 0 4%!important;width:92%!important;height:100%!important;object-fit:cover!important;object-position:50% 4%!important;border-radius:18px!important;border-radius:0!important;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)}
 #boot #bDoor canvas{z-index:3!important}
-/* La foto de la entrada va en el mismo arco, a la misma altura y del mismo tamaño que en la pantalla de hablar (la posición la pone el guion) */
+/* Entrada: la foto completa, sin arco (pedido del 2026-12-24). Va en el mismo punto y tamaño que dentro del arco: al entrar solo aparece el arco y LINA no se mueve. */
 #boot #bDoor .wStage{position:static!important}
-#boot #bDoor .wArch{position:fixed!important;z-index:2;box-sizing:border-box;border:1px solid var(--gold2)!important;border-radius:999px 999px 24px 24px!important;background:var(--ink2)!important}
-#boot #bDoor .wArch img{inset:6px!important;width:calc(100% - 12px)!important;height:calc(100% - 12px)!important;object-position:50% 25%!important;border-radius:999px 999px 18px 18px!important;-webkit-mask-image:none!important;mask-image:none!important;transition:none!important}
+#boot #bDoor .wArch{position:fixed!important;z-index:2;overflow:hidden;border:0!important;border-radius:0!important;background:none!important;padding:0!important;left:var(--px)!important;top:var(--py)!important;width:var(--lw)!important;height:var(--lh)!important}
+#boot #bDoor .wArch img{inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:0!important;-webkit-mask-image:none!important;mask-image:none!important;transition:none!important}
+/* También parpadea en la entrada */
+#boot #bDoor .wArch video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s}
+#boot #bDoor .wArch video.on{opacity:1}
+#boot #bDoor .wTop{position:relative;z-index:4;background:var(--ink)}
+#boot #bDoor::after{content:"";position:fixed;left:0;right:0;bottom:0;height:150px;z-index:3;background:linear-gradient(transparent,rgba(14,12,10,.85));pointer-events:none}
 #boot #bDoor .wBot{position:fixed!important;left:0;right:0;bottom:0;z-index:4;padding:0 18px calc(18px + env(safe-area-inset-bottom))!important}
 #ajBtn{margin-left:-4px}
 
@@ -1255,8 +1273,11 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
 #bSon{position:absolute;z-index:4;left:50%;bottom:26px;transform:translateX(-50%);min-height:48px;padding:0 22px;border-radius:24px;background:#EFE7D6;color:#1c0605;border:0;font:600 16px var(--body);white-space:nowrap;cursor:pointer}
 #bSon[hidden]{display:none}
 
-/* LINA con el mismo encuadre del video de bienvenida, para que no haya salto al terminar */
-.arch img{object-fit:cover!important;object-position:50% 25%!important}
+/* El arco es una ventana sobre la misma foto completa de la entrada. Medidas en ajustarLienzo(). */
+.lienzo{position:absolute;inset:6px;overflow:hidden;border-radius:50% 50% 18px 18px/124px 124px 18px 18px}
+/* Arco un poco más bajo, para que se lea completo "Elio Antonio de Nebrija" */
+.arch{border-radius:50% 50% 24px 24px/130px 130px 24px 24px!important}
+.lienzo>img,.lienzo>.boca,.lienzo>video{inset:auto!important;left:var(--lx,0)!important;top:var(--ly,0)!important;width:var(--lw,100%)!important;height:var(--lh,100%)!important;max-width:none!important;object-fit:cover!important;object-position:50% 50%!important;border-radius:0!important}
 </style>
 <div id="boot" role="dialog" aria-modal="true" aria-label="Inicio de la app">
  <div class="st" id="bLogo">
@@ -1281,7 +1302,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  <div class="st" id="bDoor" hidden>
   <canvas id="bDust" aria-hidden="true"></canvas>
   <div class="wTop"><img src="logo-bn.webp" width="56" height="56" alt="Sello Universitas Nebrissensis"><div><b>LINA</b><span><i></i>Asistente virtual · en línea</span></div></div>
-  <div class="wStage"><figure class="wArch"><img src="bienvenida-lina.webp" width="720" height="1280" alt="LINA, asistente virtual, en la biblioteca" decoding="async"></figure></div>
+  <div class="wStage"><figure class="wArch"><img src="lina/media.webp" width="1080" height="1920" alt="LINA, asistente virtual, en la biblioteca" decoding="async"><video id="bOjos" muted loop playsinline preload="none" src="lina/escucha-media.mp4" aria-hidden="true" tabindex="-1"></video></figure></div>
   <div class="wBot"><button id="bEnter" type="button">Entrar con LINA<span class="bar" aria-hidden="true"></span></button></div>
  </div>
 </div>
@@ -1345,8 +1366,9 @@ window.linaSonido = (() => {
   $('bLogo').hidden = true; $('bVid').hidden = true; const d = $('bDoor'); d.hidden = false;
   /* Campanitas cuando aparece LINA (las mismas de Casa Dental) */
   try { const S = window.linaSonido; if (S && S.get()) { S.chime(.15, .22); S.tone(.15, 523.25, 2.4, .12); S.tone(.15, 784, 2.4, .08); } } catch (e) {}
-  const cuadrar = () => { const a = $('arch').getBoundingClientRect(), w = d.querySelector('.wArch').style; for (const [k, v] of [['left', a.left], ['top', a.top], ['width', a.width], ['height', a.height]]) w.setProperty(k, v + 'px', 'important'); };
-  cuadrar(); addEventListener('resize', cuadrar);
+  if (window.linaAjustar) window.linaAjustar();
+  /* Empieza poco antes del parpadeo, para que se alcance a ver */
+  { const o = $('bOjos'); o.muted = true; o.addEventListener('playing', () => o.classList.add('on')); try { o.currentTime = 3.3; } catch (e) {} const p = o.play(); if (p && p.catch) p.catch(() => {}); }
   requestAnimationFrame(() => d.classList.add('on'));
   $('bEnter').focus({ preventScroll: true });
   doorT = setTimeout(finish, movil ? 1500 : 3600);
@@ -1364,7 +1386,8 @@ window.linaSonido = (() => {
  };
  const play = () => {
   if (stage !== 'logo') return; stage = 'video';
-  { const im = new Image(); im.src = 'bienvenida-lina.webp'; }
+  { const im = new Image(); im.src = 'lina/media.webp'; }
+  try { const o = $('bOjos'); o.preload = 'auto'; o.load(); } catch (e) {}
   /* Se carga dentro del toque: así el iPhone deja sonar el video de bienvenida más adelante */
   if (window.linaVideo) window.linaVideo.cargar();
   try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
