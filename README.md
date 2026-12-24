@@ -53,7 +53,7 @@ Desde el 23 de diciembre de 2026 la app en celular usa una sola imagen de LINA, 
 En la entrada la foto se ve completa, sin arco, y LINA parpadea. Cuando empieza a hablar aparece el arco, sin que LINA cambie de sitio ni de tamaño. Los archivos sin `-media` son del tamaño anterior (24 de diciembre de 2026).
 
 ## Respuestas en video (solo en la app en celular)
-LINA contesta con un video de HeyGen, con voz y labios juntos, cuando le preguntan por programas, admisión, becas, precio o un asesor. Los videos están en `paginas/celular/lina/r/`. Los textos están en `CLIPS`, dentro de `app.html`: si cambia un video, hay que cambiar también su texto.
+LINA contesta con un video de HeyGen, con voz y labios juntos, cuando le preguntan por programas, admisión, becas, precio o un asesor, y también cuando le dan las gracias o se despiden. Los videos están en `paginas/celular/lina/r/`. Los textos están en `CLIPS`, dentro de `app.html`: si cambia un video, hay que cambiar también su texto.
 
 - Las demás preguntas, las quejas y quien prefiere que lo traten de usted se contestan con la voz del celular.
 - Si el video no carga, LINA dice el mismo texto con la voz del celular.

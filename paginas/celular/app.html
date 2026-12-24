@@ -799,7 +799,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   admision: 'La admisión se hace online, en cuatro pasos. Primero, hablamos del programa que te interesa. Segundo, subes tus documentos y haces la prueba de admisión, que es gratuita. Tercero, si te admiten, reservas tu lugar. Y cuarto, te matriculas. ¿Qué te gustaría estudiar?',
   becas: 'Sí, hay becas para estudiantes internacionales, de grado y de máster. La que te sirve depende de tu país y del programa que elijas. ¿Desde qué país vas a estudiar?',
   precio: 'El precio depende del programa y de la beca que te den. Prefiero no decirte una cifra sin confirmar. Un asesor te la da por escrito. Y recuerda, nunca te voy a pedir los datos de tu tarjeta por aquí. ¿Qué programa te interesa?',
-  asesor: 'Claro que sí. Una persona de nuestro equipo te puede ayudar. Déjame tu nombre y tu número en la pantalla, y cuéntame qué quieres estudiar. Así ya sabe cómo ayudarte.'
+  asesor: 'Claro que sí. Una persona de nuestro equipo te puede ayudar. Déjame tu nombre y tu número en la pantalla, y cuéntame qué quieres estudiar. Así ya sabe cómo ayudarte.',
+  gracias: 'Con mucho gusto. Para eso estoy. Si te queda otra duda, toca el micrófono y me preguntas.',
+  despedida: 'Fue un gusto ayudarte. Gracias por hablar conmigo. Cuando quieras volver, aquí te espero. Que te vaya muy bien.'
  };
  const clipPara = texto => {
   if (prefs.trato === 'usted') return '';
@@ -808,7 +810,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (t === 'masteres') return 'programas';
   if (t === 'grados') return /grado/.test(q) ? '' : 'programas';
   if (t === 'becas') return /beca/.test(q) ? 'becas' : '';
-  return t === 'admision' || t === 'precio' ? t : '';
+  return ['admision', 'precio', 'gracias', 'despedida'].includes(t) ? t : '';
  };
  const resp = (() => {
   const v = $('bResp'); let activo = null, t = null, alFin = null;
