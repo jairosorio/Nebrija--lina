@@ -821,6 +821,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   educacion: 'Enseñar es dejar huella en la vida de alguien. Es para personas con paciencia, cariño y ganas de ayudar. Si vas a empezar, mira el grado online en Educación Infantil. Y si ya tienes un título, hay másteres online para apoyar a niños que necesitan más ayuda. Por ejemplo, en atención temprana, en necesidades educativas especiales, y en desarrollo del lenguaje. Cuéntame, ¿ya trabajas con niños o quieres empezar?',
   seguridad: 'La seguridad es para personas observadoras, que se fijan en los detalles y quieren proteger a los demás. Si vas a empezar, mira el grado online en Criminología. Ahí aprendes a entender por qué ocurre un delito y cómo prevenirlo. Y si ya tienes un título, hay másteres online en ciberdelincuencia, en ciberinteligencia y en prevención de riesgos laborales. Cuéntame, ¿te llama más investigar delitos o proteger en internet?',
   tecnologia: 'La tecnología es para personas curiosas, que quieren saber cómo funcionan las cosas y crear algo nuevo. Aquí hay dos caminos, y los dos son másteres. Computación Cuántica, si te gustan las matemáticas y la física. Y Diseño Industrial, si te gusta crear objetos útiles. Ten en cuenta dos cosas. Necesitas un título universitario, y una parte de las clases es presencial. Cuéntame, ¿qué estudiaste?',
+  duracion: 'Depende de lo que quieras estudiar. Un grado dura cuatro años, si haces todas las materias de cada año. Un máster normalmente dura un año. Y si trabajas o tienes poco tiempo, puedes matricular menos materias e ir más despacio. Así tardas un poco más, pero estudias tranquilo. Cuéntame, ¿cuántas horas a la semana podrías estudiar?',
+  titulo: 'Es muy bueno que lo preguntes antes de empezar. Vas a estudiar en una universidad española, y tu título viene de España. Para usarlo en tu país, puede que tengas que hacer un trámite, que se llama convalidar. Cada país tiene sus reglas, y algunas profesiones piden más requisitos. Por eso, un asesor te ayuda a revisarlo antes de matricularte. Dime, ¿en qué país quieres usar tu título?',
+  inicio: 'En los programas online, el curso normalmente empieza en octubre. Y si vas a estudiar un grado con pocas materias, puedes matricularte también durante el año, antes de que empiece cada grupo de materias. Las fechas pueden cambiar, así que un asesor te confirma la de tu programa. Lo mejor es empezar con tiempo, para tener listos tus documentos. ¿Cuándo te gustaría empezar?',
   orientacion: 'Para saber qué estudiar, piensa primero en lo que te gusta y en lo que haces bien. ¿Te gusta crear y conectar con la gente? Mira comunicación, para trabajar en marketing o en eventos. ¿Te gusta argumentar y defender lo justo? Mira derecho, para asesorar a personas y empresas. ¿Tienes paciencia y te gusta enseñar? Mira educación, para ayudar a los niños a crecer y aprender. ¿Eres observador y quieres proteger a los demás? Mira seguridad, para investigar y prevenir delitos. ¿Te gustan las matemáticas, o diseñar cosas nuevas? Mira tecnología, para crear lo que viene. Y tú, ¿con cuál te identificas más?',
   universidad: 'Con mucho gusto. Nebrija es una universidad privada de Madrid, con más de treinta años de historia. Tiene cuatro campus, cerca de quince mil estudiantes y más de sesenta y ocho mil egresados. Lleva el nombre de Elio Antonio de Nebrija, el autor de la primera gramática del español. Y destaca en algo muy importante, que es el trabajo. En 2026 quedó primera de España en inserción laboral, en el ranking de la Fundación BBVA. Es decir, en cómo les va a sus egresados en el empleo. También tiene cinco estrellas en QS Stars, con la nota más alta en educación online. ¿Quieres que te cuente de los grados o de los másteres?',
   motivacional: 'Piensa en la persona que quieres ser. Tal vez te ves trabajando con otros países, en una empresa grande o en una organización internacional. Para eso hay un grado. Tal vez ya trabajas, y quieres dirigir un equipo o cambiar de rumbo. Para eso hay un máster. Y si sueñas con llevar una empresa más lejos, también hay un camino para ti. No tienes que tenerlo todo claro hoy. Solo tienes que dar el primer paso. Yo te acompaño.',
@@ -914,11 +917,34 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   }
   return null;
  };
- const guia = texto => negocio(texto) || sigue(texto) || gusto(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a usted?', b: AREA5 } : null);
+ /* Cuánto dura, si sirve el título y cuándo empiezan las clases */
+ const frecuente = texto => {
+  const q = norm(texto);
+  if (/admision|beca|precio|cuesta|prueba|examen/.test(q)) return '';
+  if (/titulo|diploma|convalid|homolog/.test(q) && !/mi titulo|mi diploma|requisit|document/.test(q) && /sirve|vale|valid|reconoc|oficial|convalid|homolog/.test(q)) return 'titulo';
+  if (/\bdura(n|cion)?\b|cuant[oa]s? (tiempo |anos |meses |semestres )(son|es|toma|tarda|demora|se (tarda|demora)|lleva|hay que|necesito)|cuanto (se )?(tarda|demora)|en cuanto tiempo (termino|me graduo|acabo)/.test(q) && !/\bclases? dura|dura(n)? (una |la |las )?clases?/.test(q)) return 'duracion';
+  if (/(cuando|que (dia|mes|fecha)|cual es la fecha).*(empiez|empez|empiec|inici|arranc|comienz|comenz|convocatoria|clases)|fechas? de (inicio|comienzo|las clases|clases)|proxim[ao]s? (convocatoria|inicio|fecha)/.test(q) && !/matricul/.test(q)) return 'inicio';
+  return '';
+ };
+ const trasFrecuente = texto => {
+  const q = norm(texto).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), ases = ['Hablar con un asesor', 'Quiero hablar con un asesor'];
+  if (enDuda(texto) || frecuente(texto) || /^(que|como|cuant[oa]s?|cual|cuales|donde|cuando|por que|quien|hay|tienen?) /.test(q)) return null;
+  if (ultimoClip === 'titulo') {
+   if (/espana/.test(q)) return { t: 'Si tu título es oficial, en España no tienes que convalidarlo, porque es español. Un asesor te confirma el de tu programa.', b: [ases] };
+   const k = Object.keys(PAIS).find(x => q.includes(x));
+   if (k) return { t: 'Gracias. Un asesor te ayuda a revisar qué piden en ' + PAIS[k] + ' para usar tu título. Toca el botón y te conecto.', b: [ases] };
+  }
+  if (ultimoClip === 'inicio' && /enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|(proximo|otro|este|siguiente) (ano|mes|semestre)|lo antes posible|cuanto antes|pronto|^ya\b|ahora|enseguida|de una|dentro de|20[23]\d/.test(q)) return { t: 'Muy bien. Entonces ve alistando tus documentos desde ahora. Toca lo que vas a estudiar y te digo qué necesitas.', b: [['Grado', 'Requisitos para un grado'], ['Máster', 'Requisitos para un máster']] };
+  if (ultimoClip === 'duracion' && /^(muy )?(poc[oa]s?|poquito|casi nada|no much[oa]s?|much[oa]s?|todo el dia|\d+)$/.test(q)) return { t: 'Gracias por contarme. Con eso, un asesor te ayuda a ver cuántas materias te quedan cómodas. ¿Buscas un grado o un máster?', b: [['Grados', '¿Qué grados tienen?'], ['Másteres', '¿Qué másteres tienen?']] };
+  return null;
+ };
+ const guia = texto => negocio(texto) || trasFrecuente(texto) || sigue(texto) || gusto(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a usted?', b: AREA5 } : null);
  let botNeg = null;
  const respuestaCorta = texto => {
   const q = norm(texto), ng = guia(texto);
   if (ng) return ng.t;
+  if (frecuente(texto) === 'duracion') return 'Un grado dura cuatro años, y un máster normalmente dura un año. Con menos materias toma más tiempo, pero es más cómodo. ¿Qué programa te interesa?';
+  if (frecuente(texto) === 'inicio') return 'En los programas online, el curso normalmente empieza en octubre. Un asesor confirma la fecha de cada programa. ¿Qué programa te interesa?';
   if (/titulo|diploma|convalid|(sirve|vale|valido|reconoc)[a-z]* en/.test(q) && /sirve|vale|valid|reconoc|pais|convalid/.test(q)) return 'El título es de una universidad española. Para usarlo en tu país puede que tengas que convalidarlo, y eso te lo confirma un asesor. ¿Qué programa te interesa?';
   if (pideReq(texto)) return CUAL_REQ;
   const tm = LINA.responder(texto).tema;
@@ -946,7 +972,8 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  let dudas = 0; /* el video sale la primera vez; si la duda sigue, una respuesta corta */
  const clipPara = texto => {
   if (prefs.trato === 'usted' || enRiesgo(texto)) return '';
-  if (negocio(texto) || sigue(texto)) return '';
+  if (negocio(texto) || trasFrecuente(texto) || sigue(texto)) return '';
+  if (frecuente(texto)) return frecuente(texto);
   if (areaDe(texto)) return areaDe(texto);
   if (gusto(texto)) return '';
   if (orienta(texto)) return 'orientacion';
@@ -1005,7 +1032,8 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   let h = '';
   const WEB = { reqGrado: 'https://www.nebrija.com/admision/proceso-admision-grado-y-doble-grado/', reqMaster: 'https://www.nebrija.com/admision/proceso-admision-postgrado/' };
   if (WEB[c]) h = `<a href="${WEB[c]}" target="_blank" rel="noopener">Ver la admisión en la web</a>`;
-  else if (c === 'universidad') h = '<button type="button" data-pide="¿Qué grados tienen?">Grados</button><button type="button" data-pide="¿Qué másteres tienen?">Másteres</button>';
+  else if (c === 'titulo' || c === 'inicio') h = '<button type="button" data-pide="Quiero hablar con un asesor">Hablar con un asesor</button>';
+  else if (c === 'universidad' || c === 'duracion') h = '<button type="button" data-pide="¿Qué grados tienen?">Grados</button><button type="button" data-pide="¿Qué másteres tienen?">Másteres</button>';
   else if (c === 'orientacion') h = AREA5.slice(0, 5).map(x => `<button type="button" data-pide="${x[1]}">${x[0]}</button>`).join('');
   else if (botNeg && !c && m) h = botNeg.b.map(x => `<button type="button" data-${x[2] ? 'ver' : 'pide'}="${esc(x[1])}">${esc(x[0])}</button>`).join('');
   else if (esperaReq) h = '<button type="button" data-req="un grado">Grado</button><button type="button" data-req="un máster">Máster</button>';
