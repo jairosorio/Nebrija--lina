@@ -823,7 +823,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   gracias: 'Con mucho gusto. Para eso estoy. Si te queda otra duda, toca el micrófono y me preguntas.',
   despedida: 'Fue un gusto ayudarte. Gracias por hablar conmigo. Cuando quieras volver, aquí te espero. Que te vaya muy bien.'
  };
- const ARCHIVO = { orientacion: 'orientacion', empresa: 'empresa-2', grados: 'grados-2', masteres: 'masteres-2', reqGrado: 'req-grado', reqMaster: 'req-master' }; /* nombre nuevo al cambiar un video, para que el celular no muestre el viejo */
+ const ARCHIVO = { orientacion: 'orientacion-propias', empresa: 'empresa-2', grados: 'grados-2', masteres: 'masteres-2', reqGrado: 'req-grado', reqMaster: 'req-master' }; /* nombre nuevo al cambiar un video, para que el celular no muestre el viejo */
  /* Duda o indecisión: «no sé», «estoy pensando», «déjame lo medito»… Si además pregunta un dato (precio, becas, documentos, asesor), se contesta el dato. */
  const enDuda = texto => {
   const q = norm(texto).replace(/[¿?¡!.,;:…]/g, ' ').replace(/\s+/g, ' ').trim();
