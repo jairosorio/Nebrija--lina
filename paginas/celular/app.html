@@ -816,6 +816,11 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   internacional: 'Nebrija es una universidad de Madrid, en España, y recibe estudiantes de muchos países. Más de uno de cada cinco alumnos es internacional. Tiene cinco estrellas, la nota más alta, en la calificación QS Stars. Y tú puedes estudiar desde tu país, en español, con compañeros de otras culturas. Eso te abre puertas y te abre la mente. ¿Desde qué país me hablas?',
   reqGrado: 'Para un grado, primero llenas la solicitud de admisión. Subes una copia de tu documento de identidad, y tus notas de este año y del año anterior. Después haces una prueba, y en algunos grados también una entrevista. Si estudiaste fuera de España, hay que acreditar tu bachillerato, y un asesor te explica cómo se hace desde tu país. ¿En qué país terminaste el colegio?',
   reqMaster: 'Para un máster necesitas un título universitario oficial. Subes tu pasaporte, tu título, tus notas y tu hoja de vida. Después haces una prueba, y según el programa, una entrevista. Si tu título es de otro país, normalmente no tienes que homologarlo para estudiar el máster. Un asesor revisa que cumpla. ¿Qué estudiaste en la universidad?',
+  comunicacion: 'Qué bueno que te guste la comunicación. Es para personas creativas, que saben escuchar y conectar con los demás. Si vas a empezar, mira el grado online en Marketing. Ahí aprendes a entender a la gente y a dar a conocer una marca. Y si ya tienes un título, hay un máster en Organización y Dirección de Eventos, que también puedes estudiar online. Cuéntame, ¿te ves más creando campañas u organizando eventos?',
+  derecho: 'El derecho es para personas que saben argumentar y no se quedan calladas ante una injusticia. El grado es online, y trabajas con casos reales y haces prácticas. Te prepara para asesorar a personas y empresas. Si quieres ejercer como abogado en tu país, pregunta antes a un asesor qué te piden allá. Y si te interesa más la política del mundo, mira Relaciones Internacionales. Cuéntame, ¿qué te gustaría defender?',
+  educacion: 'Enseñar es dejar huella en la vida de alguien. Es para personas con paciencia, cariño y ganas de ayudar. Si vas a empezar, mira el grado online en Educación Infantil. Y si ya tienes un título, hay másteres online para apoyar a niños que necesitan más ayuda. Por ejemplo, en atención temprana, en necesidades educativas especiales, y en desarrollo del lenguaje. Cuéntame, ¿ya trabajas con niños o quieres empezar?',
+  seguridad: 'La seguridad es para personas observadoras, que se fijan en los detalles y quieren proteger a los demás. Si vas a empezar, mira el grado online en Criminología. Ahí aprendes a entender por qué ocurre un delito y cómo prevenirlo. Y si ya tienes un título, hay másteres online en ciberdelincuencia, en ciberinteligencia y en prevención de riesgos laborales. Cuéntame, ¿te llama más investigar delitos o proteger en internet?',
+  tecnologia: 'La tecnología es para personas curiosas, que quieren saber cómo funcionan las cosas y crear algo nuevo. Aquí hay dos caminos, y los dos son másteres. Computación Cuántica, si te gustan las matemáticas y la física. Y Diseño Industrial, si te gusta crear objetos útiles. Ten en cuenta dos cosas. Necesitas un título universitario, y una parte de las clases es presencial. Cuéntame, ¿qué estudiaste?',
   orientacion: 'Para saber qué estudiar, piensa primero en lo que te gusta y en lo que haces bien. ¿Te gusta crear y conectar con la gente? Mira comunicación, para trabajar en marketing o en eventos. ¿Te gusta argumentar y defender lo justo? Mira derecho, para asesorar a personas y empresas. ¿Tienes paciencia y te gusta enseñar? Mira educación, para ayudar a los niños a crecer y aprender. ¿Eres observador y quieres proteger a los demás? Mira seguridad, para investigar y prevenir delitos. ¿Te gustan las matemáticas, o diseñar cosas nuevas? Mira tecnología, para crear lo que viene. Y tú, ¿con cuál te identificas más?',
   universidad: 'Con mucho gusto. Nebrija es una universidad privada de Madrid, con más de treinta años de historia. Tiene cuatro campus, cerca de quince mil estudiantes y más de sesenta y ocho mil egresados. Lleva el nombre de Elio Antonio de Nebrija, el autor de la primera gramática del español. Y destaca en algo muy importante, que es el trabajo. En 2026 quedó primera de España en inserción laboral, en el ranking de la Fundación BBVA. Es decir, en cómo les va a sus egresados en el empleo. También tiene cinco estrellas en QS Stars, con la nota más alta en educación online. ¿Quieres que te cuente de los grados o de los másteres?',
   motivacional: 'Piensa en la persona que quieres ser. Tal vez te ves trabajando con otros países, en una empresa grande o en una organización internacional. Para eso hay un grado. Tal vez ya trabajas, y quieres dirigir un equipo o cambiar de rumbo. Para eso hay un máster. Y si sueñas con llevar una empresa más lejos, también hay un camino para ti. No tienes que tenerlo todo claro hoy. Solo tienes que dar el primer paso. Yo te acompaño.',
@@ -870,7 +875,46 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (/creativ|\bcrear\b|redes sociales|publicidad|conectar con|hablar con la gente|escribir|organizar (eventos|fiestas)|contar historias/.test(q)) return { t: 'Entonces mira comunicación. Hay un grado en Marketing. Y si ya tienes un título, hay un máster en Organización y Dirección de Eventos. ¿Buscas un grado o un máster?', b: ver('Comunicación') };
   return null;
  };
- const guia = texto => negocio(texto) || gusto(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a usted?', b: AREA5 } : null);
+ /* Videos de entrada a cada área: salen al nombrar el área sola («derecho», «me gusta la tecnología») */
+ const ENTRADA = ['comunicacion', 'derecho', 'educacion', 'seguridad', 'tecnologia'];
+ const areaDe = texto => {
+  const q = norm(texto).replace(/[^a-z ]/g, ' ');
+  if (/grado|master|maestria|estudie|estudio de/.test(q)) return '';
+  const resto = q.replace(/\b(me|gusta|gustan|gustaria|interesa|llama|la|el|lo|los|las|atencion|mas|mucho|quiero|quisiera|estudiar|saber|ver|area|areas|de|del|en|con|por|sobre|y|a|mi|yo|creo|que|prefiero|elijo|escojo|cuentame|hablame|informacion|programas|carrera|carreras|mundo|identifico|hola|lina|favor)\b/g, ' ').trim();
+  return ENTRADA.includes(resto) ? resto : '';
+ };
+ /* Contestaciones a la pregunta con que termina cada video de área */
+ const sigue = texto => {
+  const q = norm(texto).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim(), u = ultimoClip, info = (n, x) => [n, 'Quiero información del ' + x];
+  if (!ENTRADA.includes(u) || enDuda(texto) || areaDe(texto) || /^(que|como|cuant[oa]s?|cual|cuales|donde|cuando|por que|quien|hay|tienen?) /.test(q)) return null;
+  const libre = LINA.responder(texto).tema === LINA.DATA.intenciones.por_defecto.id;
+  if (u === 'comunicacion') {
+   if (/evento|segund|organiz|fiesta|congreso/.test(q)) return { t: 'Entonces mira el máster en Organización y Dirección de Eventos. Para entrar necesitas un título universitario. Toca el botón y te cuento.', b: [info('Ver Eventos', 'máster en Organización y Dirección de Eventos')] };
+   if (/campan|primer|crear|creando|marca|publicidad|redes|vender/.test(q)) return { t: 'Entonces mira el grado en Marketing. Es online, y para entrar necesitas tu bachillerato. Toca el botón y te cuento.', b: [info('Ver Marketing', 'grado en Marketing')] };
+   if (/^(las|los) (dos|2)|ambas|ambos|todo/.test(q)) return { t: 'Las dos van muy bien juntas. Puedes empezar por el grado en Marketing, y más adelante hacer el máster en Eventos. ¿Ya tienes un título universitario?', b: [info('Marketing', 'grado en Marketing'), info('Eventos', 'máster en Organización y Dirección de Eventos')] };
+  }
+  if (u === 'educacion') {
+   if (/^(ya|si)\b|ya trabajo|trabajo con|soy (profe|maestr|docente|educador)|primer/.test(q)) return { t: 'Qué bonito trabajo. Si ya tienes un título universitario, un máster te ayuda a apoyar mejor a tus niños. Toca el botón y mira cuál te sirve.', b: [['Ver los programas', 'a:Educación', 1]] };
+   if (/^no\b|empezar|empiezo|segund|todavia|aun no|desde cero/.test(q)) return { t: 'Entonces empieza por el grado en Educación Infantil. Es online, y para entrar necesitas tu bachillerato. Toca el botón y te cuento.', b: [info('Ver Educación Infantil', 'grado en Educación Infantil')] };
+  }
+  if (u === 'seguridad') {
+   if (/internet|segund|ciber|hacker|redes|computador|proteger/.test(q)) return { t: 'Entonces mira los másteres en Ciberdelincuencia y en Ciberinteligencia. Para entrar necesitas un título universitario. ¿Ya lo tienes?', b: [info('Ciberdelincuencia', 'máster en Ciberdelincuencia'), info('Ciberinteligencia', 'máster en Análisis de la Inteligencia y Ciberinteligencia')] };
+   if (/investig|delito|primer|crimen|criminal|policia/.test(q)) return { t: 'Entonces mira el grado en Criminología. Es online, y para entrar necesitas tu bachillerato. Toca el botón y te cuento.', b: [info('Ver Criminología', 'grado en Criminología')] };
+  }
+  if (u === 'tecnologia') {
+   const dos = [info('Computación Cuántica', 'máster en Computación Cuántica'), info('Diseño Industrial', 'máster en Diseño Industrial')];
+   if (/no (tengo|he|estudie|termine)|\bnada\b|bachiller|colegio|todavia no|^no$/.test(q)) return { t: 'No pasa nada. Entonces lo primero es un grado. Toca el botón y mira cuáles puedes estudiar online.', b: [['Ver los grados', 'G', 1]] };
+   if (/disen|arquitect|\barte|\bartes|industrial/.test(q)) return { t: 'Entonces mira primero el máster en Diseño Industrial. Un asesor revisa si tu título cumple. Toca el botón y te cuento.', b: [dos[1]] };
+   if (/ingenier|fisic|matemat|sistemas|informatic|electron|quimic|programa|software|estadistic/.test(q)) return { t: 'Muy bien, eso te ayuda mucho. Mira los dos másteres. Un asesor revisa si tu título cumple.', b: dos };
+   if (/estudie|soy |licenciad|profesional en/.test(q) || (libre && q.split(' ').length < 6)) return { t: 'Gracias por contarme. Un asesor te dice si con ese título puedes entrar. ¿Te gustan más las matemáticas o el diseño?', b: dos };
+  }
+  if (u === 'derecho' && libre && q.split(' ').length < 9) {
+   if (/politic|paises|mundo|internacional|diploma/.test(q)) return { t: 'Entonces mira también Relaciones Internacionales, que puedes estudiar online. ¿Buscas un grado o un máster?', b: [info('Rel. Internacionales', 'grado en Relaciones Internacionales'), info('Derecho', 'grado en Derecho')] };
+   return { t: 'Gracias por contarme. Esa es una buena razón para estudiar derecho. Toca el botón y mira de qué trata el grado.', b: [info('Ver Derecho', 'grado en Derecho')] };
+  }
+  return null;
+ };
+ const guia = texto => negocio(texto) || sigue(texto) || gusto(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a usted?', b: AREA5 } : null);
  let botNeg = null;
  const respuestaCorta = texto => {
   const q = norm(texto), ng = guia(texto);
@@ -902,7 +946,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  let dudas = 0; /* el video sale la primera vez; si la duda sigue, una respuesta corta */
  const clipPara = texto => {
   if (prefs.trato === 'usted' || enRiesgo(texto)) return '';
-  if (negocio(texto) || gusto(texto)) return '';
+  if (negocio(texto) || sigue(texto)) return '';
+  if (areaDe(texto)) return areaDe(texto);
+  if (gusto(texto)) return '';
   if (orienta(texto)) return 'orientacion';
   if (enDuda(texto)) return dudas ? '' : 'motivacional';
   const q = norm(texto), t = LINA.responder(texto).tema;
@@ -955,18 +1001,19 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  /* Debajo de la respuesta: un botón para ver los perfiles. Con un solo programa va directo a su página. */
  const perfil$ = $('perfil');
  const botonPerfil = (c, m) => {
-  const F = { grados: ['Ver los grados', 'G'], masteres: ['Ver los másteres', 'M'], empresa: ['Ver programas de empresa', 'a:Empresa'], programas: ['Ver los programas', 'all'] };
+  const F = { grados: ['Ver los grados', 'G'], masteres: ['Ver los másteres', 'M'], empresa: ['Ver programas de empresa', 'a:Empresa'], programas: ['Ver los programas', 'all'], comunicacion: ['Ver los programas', 'a:Comunicación'], educacion: ['Ver los programas', 'a:Educación'], seguridad: ['Ver los programas', 'a:Seguridad'], tecnologia: ['Ver los programas', 'a:Tecnología'] };
   let h = '';
   const WEB = { reqGrado: 'https://www.nebrija.com/admision/proceso-admision-grado-y-doble-grado/', reqMaster: 'https://www.nebrija.com/admision/proceso-admision-postgrado/' };
   if (WEB[c]) h = `<a href="${WEB[c]}" target="_blank" rel="noopener">Ver la admisión en la web</a>`;
   else if (c === 'universidad') h = '<button type="button" data-pide="¿Qué grados tienen?">Grados</button><button type="button" data-pide="¿Qué másteres tienen?">Másteres</button>';
+  else if (c === 'derecho') h = '<button type="button" data-pide="Quiero información del grado en Derecho">Derecho</button><button type="button" data-pide="Quiero información del grado en Relaciones Internacionales">Rel. Internacionales</button>';
   else if (c === 'orientacion') h = AREA5.slice(0, 5).map(x => `<button type="button" data-pide="${x[1]}">${x[0]}</button>`).join('');
   else if (botNeg && !c && m) h = botNeg.b.map(x => `<button type="button" data-${x[2] ? 'ver' : 'pide'}="${esc(x[1])}">${esc(x[0])}</button>`).join('');
   else if (esperaReq) h = '<button type="button" data-req="un grado">Grado</button><button type="button" data-req="un máster">Máster</button>';
   else if (F[c]) h = `<button type="button" data-ver="${F[c][1]}">${F[c][0]}</button>`;
   else if (!c && m && m.tema === 'programa' && m.programas.length === 1) h = enlaceWeb(m.programas[0]).replace('class="verWeb" ', '');
   else if (!c && m && m.tema === 'area' && m.programas.length) h = `<button type="button" data-ver="a:${esc(m.programas[0][2])}">Ver estos programas</button>`;
-  perfil$.innerHTML = h; perfil$.hidden = !h; perfil$.classList.toggle('varios', perfil$.children.length > 3); arch.classList.toggle('fotos', c === 'orientacion');
+  perfil$.innerHTML = h; perfil$.hidden = !h; perfil$.classList.toggle('varios', perfil$.children.length > 3); arch.classList.toggle('fotos', c === 'orientacion' || ENTRADA.includes(c));
  };
  perfil$.addEventListener('click', e => { const q = e.target.closest('[data-req]'); if (q) { ask('Requisitos para ' + q.dataset.req); return; } const d = e.target.closest('[data-pide]'); if (d) { ask(d.dataset.pide); return; } const b = e.target.closest('[data-ver]'); if (b) { pf = b.dataset.ver; openSheet('programas'); } });
  const ask = text => {
