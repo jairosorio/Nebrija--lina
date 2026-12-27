@@ -9,6 +9,6 @@ def dig(t):
 bad=[]
 for i,t in enumerate(sorted(json.load(open('ulista.json')))):
     if i%2!=yo: continue
-    k=clave(t); f=f'u/{k}.m4a'; h=oye(rd(f)); w=err(' '.join(frases(t)),dig(h))
+    k=clave(t); f=f'u/{k}.mp4'; h=oye(rd(f)); w=err(' '.join(frases(t)),dig(h))
     if w>.06: bad.append(k); print(k,round(w,2),'|',t[:160].replace('\n','/'),'\n   ->',h[:200],flush=True)
 print('malas',bad)

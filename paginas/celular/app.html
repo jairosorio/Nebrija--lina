@@ -806,7 +806,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   A.addEventListener('error', falla);
   document.addEventListener('visibilitychange', () => { if (!activo) return; if (document.hidden) A.pause(); else A.play().catch(() => {}); });
   soundBtn.addEventListener('click', () => { A.muted = !voiceOn; });
-  return { callar, decir: x => { callar(); activo = x; A.src = 'lina/u/' + clave(x) + '.m4a'; A.muted = false; A.defaultPlaybackRate = A.playbackRate = prefs.rate || 1; clearTimeout(t); t = setTimeout(falla, 12000); const p = A.play(); if (p && p.catch) p.catch(e => { if (activo === x && !(e && e.name === 'AbortError') && !A.error) falla(); }); } };
+  return { callar, decir: x => { callar(); activo = x; A.src = 'lina/u/' + clave(x) + '.mp4'; A.muted = false; A.defaultPlaybackRate = A.playbackRate = prefs.rate || 1; clearTimeout(t); t = setTimeout(falla, 12000); const p = A.play(); if (p && p.catch) p.catch(e => { if (activo === x && !(e && e.name === 'AbortError') && !A.error) falla(); }); } };
  })();
  const speak = (t, celular) => {
   resp.parar();
