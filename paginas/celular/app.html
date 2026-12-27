@@ -1214,6 +1214,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  };
  const nueva = texto => {
   const u = pelada(texto), ases = ['Hablar con un asesor', 'Quiero hablar con un asesor'], gm = [['Grados', '¿Qué grados tienen?'], ['Másteres', '¿Qué másteres tienen?']];
+  if (/icetex|ice ?tex|icetec/.test(norm(texto))) return { t: becaColombia(), b: [ases, ['Ver los másteres', '¿Qué másteres tienen?']] };
   if (NOLISTA.test(u) && !PREG_ESTUDIO.test(last)) return { t: NUEVAS.nolista, b: [['Ver las que hay', '¿Qué programas hay?'], ases] };
   if (/^(doctorados?|diplomados?|cursos?|tecnicos?|tecnologos?|seminarios?|talleres)( cortos?)?$/.test(u)) return { t: NUEVAS.otros, b: [...gm, ases] };
   if (/^(convenios?|acuerdos?|alianzas?|intercambios?) ?((con|de|entre) )?((mi|otras?|las|la|algunas?) )*(universidad(es)?|u)?( (extranjeras?|de colombia|colombianas?))?$/.test(u) && /universidad|intercambio/.test(u)) return { t: NUEVAS.universidades, b: [ases] };
