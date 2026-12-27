@@ -1,5 +1,5 @@
 from comun import *
-from afinar import sup,shift
+from p5 import sup,shift
 import cv2,json,os,sys,numba as nb,pickle
 R='/home/claude/repo/paginas/celular/lina/r/'
 FPS=25
@@ -92,13 +92,17 @@ def una(fr):
         if mejor is None or w<mejor[0]: mejor=(w,x,sr)
         if w<=.04: break
     return mejor
+def color(x,sr):
+    """Mismo color que los videos de HeyGen: menos retumbo y menos siseo (lo calcula aplica.py; no correr aplica.py dos veces sobre el mismo video)"""
+    from scipy.signal import fftconvolve
+    y=librosa.resample(x,orig_sr=sr,target_sr=48000); y=fftconvolve(y,np.load('tono.npy'),'same').astype(np.float32); return librosa.resample(y,orig_sr=48000,target_sr=sr)
 def voz(t):
     P=[];W=[];sr=44100
     F=frases(t)
     for i,fr in enumerate(F):
         w,x,sr=una(fr); W.append((round(w,2),fr)); n=int(.008*sr); x=x.copy(); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); P.append(x)
         if i<len(F)-1: P.append(np.zeros(int((.42 if not F[i+1].startswith(('¿')) else .34)*sr),np.float32))
-    x=np.concatenate([np.zeros(int(.32*sr),np.float32)]+P+[np.zeros(int(.6*sr),np.float32)]); return shift(x,sr,1,'preserved'),sr,W
+    x=np.concatenate([np.zeros(int(.32*sr),np.float32)]+P+[np.zeros(int(.6*sr),np.float32)]); return color(shift(x,sr,1,'preserved'),sr),sr,W
 # ---------- imagen
 REPOSO='/home/claude/repo/paginas/celular/lina/escucha-media.mp4'
 def con_reposo(B):
