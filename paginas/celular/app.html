@@ -839,12 +839,17 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   universidad: 'Con mucho gusto. Nebrija es una universidad privada de Madrid, con más de treinta años de historia. Tiene cuatro campus, cerca de quince mil estudiantes y más de sesenta y ocho mil egresados. Lleva el nombre de Elio Antonio de Nebrija, el autor de la primera gramática del español. Y destaca en algo muy importante, que es el trabajo. En 2026 quedó primera de España en inserción laboral, en el ranking de la Fundación BBVA. Es decir, en cómo les va a sus egresados en el empleo. También tiene cinco estrellas en QS Stars, con la nota más alta en educación online. ¿Quieres que te cuente de los grados o de los másteres?',
   motivacional: 'Piensa en la persona que quieres ser. Tal vez te ves trabajando con otros países, en una empresa grande o en una organización internacional. Para eso hay un grado. Tal vez ya trabajas, y quieres dirigir un equipo o cambiar de rumbo. Para eso hay un máster. Y si sueñas con llevar una empresa más lejos, también hay un camino para ti. No tienes que tenerlo todo claro hoy. Solo tienes que dar el primer paso. Yo te acompaño.',
   empresa: 'Si te gusta el mundo de los negocios, aquí tienes varios caminos. Hay grados online, como Administración de Empresas, Economía y Negocios Internacionales, y Turismo. Y si ya tienes un título, hay másteres online en negocios internacionales, en dirección de personas y en turismo inteligente. Te sirven para crecer en tu trabajo, o para llevar tu propio negocio más lejos. Cuéntame, ¿quieres trabajar en una empresa o tener la tuya?',
+  porQue: 'Te doy tres razones, y tú decides si te sirven. La primera es el trabajo. En 2026, Nebrija quedó primera de España en inserción laboral, en el ranking de la Fundación BBVA. Es decir, en cómo les va a sus egresados en el empleo. La segunda es que estudias en español y desde tu país, con compañeros de muchos lugares. Y la tercera es el acompañamiento. En los grados online, un tutor sigue tu avance y las clases quedan grabadas. Pero la razón más importante es la tuya. Cuéntame, ¿qué quieres lograr?',
+  ventaja: 'Haces bien en comparar, porque hay buenas universidades con programas parecidos. Nebrija destaca en dos cosas. En 2026 fue primera de España en inserción laboral. Y tiene cinco estrellas en QS Stars, con la nota más alta en educación online. Si lo que más te importa es la investigación, hay otras más arriba, y te lo digo con franqueza. Para comparar bien, pregunta lo mismo en todas. Cuánto cuesta en total, si el título es oficial, quién te acompaña y cómo son los exámenes. Cuéntame, ¿con cuál la estás comparando?',
+  dinero: 'Hablemos de dinero con tranquilidad. Hay becas para estudiantes de otros países, y la tuya depende de dónde vives y de qué quieres estudiar. En Colombia, por ejemplo, ha habido becas con el Icetex, y en Ecuador, con el Ministerio de Educación. La universidad también tiene un acuerdo con el Banco Santander para financiar los estudios. Un asesor te confirma si te sirve en tu país, y te da el precio completo por escrito. Y antes de pagar, pregunta siempre qué se devuelve y qué no. Cuéntame, ¿desde qué país me hablas?',
+  confianza: 'Haces muy bien en preguntar, porque tu dinero y tu tiempo valen mucho. Nebrija es una universidad privada de Madrid, con más de treinta años. Puedes comprobarlo tú mismo. Búscala en el registro oficial de universidades de España, y entra a su página oficial. Pide siempre la información por escrito. Paga solo por los canales oficiales de la universidad, y no le des los datos de tu tarjeta a nadie por un chat. A mí tampoco. Dime, ¿qué más necesitas para sentirte seguro?',
   gracias: 'Con mucho gusto. Para eso estoy. Si te queda otra duda, toca el micrófono y me preguntas.',
   despedida: 'Fue un gusto ayudarte. Gracias por hablar conmigo. Cuando quieras volver, aquí te espero. Que te vaya muy bien.'
  };
- const ARCHIVO = { gAde: 'g-ade', gEconomia: 'g-economia', gTurismo: 'g-turismo', gMarketing: 'g-marketing', gDerecho: 'g-derecho', gRelaciones: 'g-relaciones', gCriminologia: 'g-criminologia', gInfantil: 'g-infantil', orientacion: 'orientacion-propias', empresa: 'empresa-2', grados: 'grados-2', masteres: 'masteres-2', reqGrado: 'req-grado', reqMaster: 'req-master' }; /* nombre nuevo al cambiar un video, para que el celular no muestre el viejo */
+ const ARCHIVO = { porQue: 'por-que-nebrija', gAde: 'g-ade', gEconomia: 'g-economia', gTurismo: 'g-turismo', gMarketing: 'g-marketing', gDerecho: 'g-derecho', gRelaciones: 'g-relaciones', gCriminologia: 'g-criminologia', gInfantil: 'g-infantil', orientacion: 'orientacion-propias', empresa: 'empresa-2', grados: 'grados-2', masteres: 'masteres-2', reqGrado: 'req-grado', reqMaster: 'req-master' }; /* nombre nuevo al cambiar un video, para que el celular no muestre el viejo */
  /* Duda o indecisión: «no sé», «estoy pensando», «déjame lo medito»… Si además pregunta un dato (precio, becas, documentos, asesor), se contesta el dato. */
  const enDuda = texto => {
+  if (decide(texto)) return false;
   const q = norm(texto).replace(/[¿?¡!.,;:…]/g, ' ').replace(/\s+/g, ' ').trim();
   if (/cuant[oa]|precio|cuesta|costo|\bpag|beca|descuent|document|requisit|papeles|homolog|asesor|humano|alguien|queja|reclam|reembols|admision|inscri|matricul|horario/.test(q)) return false;
   if (LINA.responder(texto).tema === 'despedida') return false;
@@ -928,6 +933,33 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   }
   return null;
  };
+ /* Las dudas de quien está por decidirse: por qué Nebrija, qué ventaja tiene, el dinero y si es de confianza (videos 48 a 51) */
+ const decide = texto => {
+  const q = norm(texto).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (frecuente(texto) || enRiesgo(texto) || /queja|reclam|reembols|devuel|devolu|me (estaf|rob|enga)|asesor|humano/.test(q)) return '';
+  if (!/\bbecas?\b/.test(q) && /estafa|fraude|enganan|enganar|confiable|\bconfi(ar|o|anza)\b|(es|son|sera|seran) (una )?(universidad )?(de verdad|verdader[ao]|real|reales|legal|legales|seri[ao]s?)\b|pirata|garage/.test(q)) return 'confianza';
+  if (/(por ?que|para que|razon(es)?|motivos?)[a-z ]* (en |con |a |la |por )*(nebrija|esta universidad|ustedes)\b|por ?que (deberia|debo|tendria que) (estudiar|matricularme|inscribirme|escoger|elegir)[a-z ]*(aqui|ahi|alla|nebrija|ustedes)|por ?que (estudiar )?(aqui|ahi)\b/.test(q) && !/se llama|nombre/.test(q)) return 'porQue';
+  if (!/barat/.test(q) && (/otras? universidad|(estoy |ando )?compar(o|ar|ando)\b|(que|cual)[a-z ]* diferencia[a-z ]*(nebrija|universidad|ustedes|otr)|(mejor|peor)[a-z ]* que (la |las |el )?(otra|unir|uoc|uned|udima|vi[ue]|europea)/.test(q) || (/ventaja/.test(q) && /nebrija|universidad|ustedes|otra/.test(q) && !/online|virtual|distancia/.test(q)))) return 'ventaja';
+  if (/financi(a|acion|amiento|ar|an)\b|prestamo|\bprestan?\b|santander|icetex|\bcuotas?\b|a plazos|(un|el|con|de|dan|hay|pedir|sacar|tienen) credito\b|credito (educativo|estudiantil|bancario)|(convenios?|acuerdos?|alianzas?) con [a-z ]*bancos?|(trabajan|aceptan) con (algun |un )?bancos?|no (tengo|cuento con|hay) (el |la |mucho |mucha |suficiente |tanto |tanta |con )*(dinero|plata|recursos|presupuesto)|no me alcanza|no puedo pagar|no lo puedo pagar|\b(es|esta|sale|parece) (muy |demasiado |un poco |bastante )?(car[oa]|costos[oa])\b|^(muy |que |demasiado )?car[oa]$|tema economico/.test(q)) return 'dinero';
+  return '';
+ };
+ /* Respuesta corta de cada una, para quien prefiere usted o si no sale el video */
+ const DECIDE = { porQue: 'Por tres cosas: destaca en empleo, estudias desde tu país y tienes acompañamiento. ¿Cuál de las tres te importa más?', ventaja: 'Destaca en empleo y en educación online. En investigación hay otras más fuertes. ¿Qué pesa más para ti?', dinero: 'Hay becas según el país, y un acuerdo con el Banco Santander para financiar. Un asesor confirma cuál sirve en cada caso. ¿Desde qué país me hablas?', confianza: 'Es una universidad privada de Madrid, con más de treinta años. Está en el registro oficial de universidades de España. Un asesor da toda la información por escrito. ¿Qué te preocupa?' };
+ /* Lo que la persona contesta a la pregunta final de esos cuatro videos */
+ const trasDecide = texto => {
+  const u = ultimoClip, q = norm(texto).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!DECIDE[u] || enDuda(texto) || frecuente(texto) || areaDe(texto) || gradoDe(texto) || /^(que|como|cuant[oa]s?|cual|cuales|donde|cuando|por que|quien|hay|tienen?) /.test(q)) return null;
+  const ases = ['Hablar con un asesor', 'Quiero hablar con un asesor'], gm = [['Grados', '¿Qué grados tienen?'], ['Másteres', '¿Qué másteres tienen?']];
+  const k = Object.keys(PAIS).find(x => new RegExp('\\b' + x + '\\b').test(q)), libre = LINA.responder(texto).tema === LINA.DATA.intenciones.por_defecto.id && q.split(' ').length < 14;
+  if (u === 'dinero' && k === 'colombia') return { t: 'Gracias. La beca con el Icetex de 2026 era para másteres virtuales y cerró en julio. Un asesor te dice si vuelve a abrir y qué más hay para ti.', b: [ases] };
+  if (u === 'dinero' && k === 'ecuador') return { t: 'Gracias. Con el Ministerio de Educación de Ecuador ha habido becas para másteres online. Un asesor te confirma si están abiertas.', b: [ases] };
+  if (u === 'dinero' && k) return { t: 'Gracias. Un asesor te dice qué becas y formas de pago hay para ' + PAIS[k] + '. No hagas cuentas con una beca hasta que te la aprueben.', b: [ases] };
+  if (u === 'ventaja' && (libre || /universidad|unir|uoc|uned|udima|europea/.test(q))) return { t: 'Gracias por contarme. Pide en las dos el precio total por escrito, si el título es oficial y quién te acompaña. Así comparas parejo. ¿Buscas un grado o un máster?', b: [...gm, ases] };
+  if (u === 'confianza' && /^(nada|ninguna|no|ya|listo|estoy tranquil|ok|gracias por)/.test(q)) return { t: 'Me alegra. Cuando quieras, miramos los programas con calma. ¿Buscas un grado o un máster?', b: gm };
+  if (u === 'confianza' && libre) return { t: 'Te entiendo. Un asesor te lo puede dar por escrito, y así lo revisas con calma. ¿Quieres que te conecte?', b: [ases] };
+  if (u === 'porQue' && libre) return { t: 'Gracias por contarme. Busquemos un programa que te sirva para eso. ¿Buscas un grado o un máster?', b: gm };
+  return null;
+ };
  /* Cuánto dura, si sirve el título y cuándo empiezan las clases */
  const frecuente = texto => {
   const q = norm(texto);
@@ -978,10 +1010,11 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (u === 'gInfantil') return /espana/.test(q) ? { t: 'Muy bien. Un asesor te explica cómo te asignan el colegio para las prácticas.', b: [ases, req] } : k ? { t: 'Gracias. Un asesor te confirma si puedes hacer las prácticas desde ' + PAIS[k] + ' y cómo. Pregúntalo antes de matricularte.', b: [ases, req] } : null;
   return null;
  };
- const guia = texto => trasGrado(texto) || negocio(texto) || trasFrecuente(texto) || sigue(texto) || gusto(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a usted?', b: AREA5 } : null);
+ const guia = texto => decide(texto) ? null : trasGrado(texto) || negocio(texto) || trasFrecuente(texto) || sigue(texto) || gusto(texto) || trasDecide(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a usted?', b: AREA5 } : null);
  let botNeg = null;
  const respuestaCorta = texto => {
   const q = norm(texto), ng = guia(texto);
+  if (decide(texto)) return DECIDE[decide(texto)];
   if (ng) return ng.t;
   if (frecuente(texto) === 'duracion') return 'Un grado dura cuatro años, y un máster normalmente dura un año. Con menos materias toma más tiempo, pero es más cómodo. ¿Qué programa te interesa?';
   if (frecuente(texto) === 'inicio') return 'En los programas online, el curso normalmente empieza en octubre. Un asesor confirma la fecha de cada programa. ¿Qué programa te interesa?';
@@ -1014,11 +1047,12 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (prefs.trato === 'usted' || enRiesgo(texto)) return '';
   /* «¿Quieres saber qué necesitas para entrar?» → sí */
   if (botNeg && /^(si|claro|dale|bueno|ok|listo|por favor)\b/.test(norm(texto).replace(/[^a-z ]/g, ' ').trim()) && norm(texto).length < 22 && botNeg.b[0][1] === 'Requisitos para un grado' && !botNeg.b.some(x => /máster/.test(x[1]))) return 'reqGrado';
+  if (decide(texto)) return decide(texto);
   if (trasGrado(texto) || negocio(texto) || trasFrecuente(texto) || sigue(texto)) return '';
   if (frecuente(texto)) return frecuente(texto);
   if (areaDe(texto)) return areaDe(texto);
   if (gradoDe(texto)) return gradoDe(texto);
-  if (gusto(texto)) return '';
+  if (gusto(texto) || trasDecide(texto)) return '';
   if (orienta(texto)) return 'orientacion';
   if (enDuda(texto)) return dudas ? '' : 'motivacional';
   const q = norm(texto), t = LINA.responder(texto).tema;
@@ -1081,7 +1115,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   else if (GRADO[c]) { const p = P.find(x => x[0] === 'G' && x[1] === GRADO[c]);
    h = `<a href="${esc(datos(p).url_oficial || 'https://www.nebrija.com/carreras-universitarias/')}" target="_blank" rel="noopener">Entrar a la web</a>` + (m && m.programas.some(x => x[0] === 'M') ? `<button type="button" data-pide="${esc('Quiero información del máster en ' + GRADO[c])}">Ver el máster</button>` : '<button type="button" data-pide="Requisitos para un grado">Qué necesito</button>'); }
   else if (c === 'titulo' || c === 'inicio') h = '<button type="button" data-pide="Quiero hablar con un asesor">Hablar con un asesor</button>';
-  else if (c === 'universidad' || c === 'duracion') h = '<button type="button" data-pide="¿Qué grados tienen?">Grados</button><button type="button" data-pide="¿Qué másteres tienen?">Másteres</button>';
+  else if (c === 'dinero') h = '<button type="button" data-pide="¿Qué becas hay?">Becas</button><button type="button" data-pide="Quiero hablar con un asesor">Hablar con un asesor</button>';
+  else if (c === 'confianza') h = '<a href="https://www.nebrija.com/" target="_blank" rel="noopener">Ir a la página oficial</a><button type="button" data-pide="Quiero hablar con un asesor">Hablar con un asesor</button>';
+  else if (c === 'universidad' || c === 'duracion' || c === 'porQue' || c === 'ventaja') h = '<button type="button" data-pide="¿Qué grados tienen?">Grados</button><button type="button" data-pide="¿Qué másteres tienen?">Másteres</button>';
   else if (c === 'orientacion') h = AREA5.slice(0, 5).map(x => `<button type="button" data-pide="${x[1]}">${x[0]}</button>`).join('');
   else if (botNeg && !c && m) h = botNeg.b.map(x => `<button type="button" data-${x[2] ? 'ver' : 'pide'}="${esc(x[1])}">${esc(x[0])}</button>`).join('');
   else if (esperaReq) h = '<button type="button" data-req="un grado">Grado</button><button type="button" data-req="un máster">Máster</button>';
