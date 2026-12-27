@@ -829,8 +829,8 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
     Los videos tratan de tú; las respuestas cortas de usted van en audio (lina/u/). */
  /* Respuestas cortas ya grabadas con la voz de LINA (lina/v/). El nombre del archivo sale del texto: si el texto cambia, contesta la voz del celular hasta grabarlo otra vez. */
  const clave = t => { let h = 0x811c9dc5; for (const c of String(t).replace(/\s+/g, ' ').trim()) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
- const VOZU = new Set(['poc3ec','fy4vxf','103fnno','10uyvlk','1143m30','11bbm8b','11c8fqa','11ibwvv','11n0l95','11o2g7c','12a9jyl','12l2srk','12tdfmt','130tb1u','13qdhng','13s0nau','13vcnbd','13yhdkh','14fpohl','14g56jl','14mval2','14ybnvn','150np7t','15kxwbg','160o5y8','170p5hm','179u24h','17i6shf','17lpets','17n03bi','17nmf0w','17pjk9r','17sqls2','17svf7f','1886ndi','18gseyu','18mfnwg','190qxmg','19tdfi4','1a43j1y','1azy6z6','1b2mdk4','1b3gifs','1cc91r8','1ciug72','1csrm7g','1d8sg1c','1deu6f4','1dglua','1dp925i','1dsmf5m','1dsvlwm','1exquo7','1g4m24q','1hodfrg','1i8wgdg','1iffuxb','1j1t9bf','1j4azf7','1jantqu','1jc1j7i','1jjisdx','1jstl2z','1jw8q5d','1k2phti','1kardtw','1kcvkq4','1kuu2j4','1l8mo67','1lxhynn','1mwkjut','1n4vc7t','1n56y79','1o50x9w','1o7wag0','1o9y46f','1oct2zz','1oiel25','1p76rrh','1qea4vr','1qec4rn','1qmzxzs','1rbjgs','1rjfj9c','1rs4e1k','1s23228','1sc5i6q','1sk7o43','1twc2cd','1ty1cmm','1w589bx','1w5rivi','1w8hf10','1xg11pp','1yjysii','1z2ff7','20alm3','2a06','37r0tc','3hcmnr','49zrmz','4jgjxa','4r6sv6','4uwvoo','5j3ws1','5o8kgv','5zbhtv','77inbb','78g1g8','8qfnss','9c9q0t','9nulpn','a2e7rh','a8ey6l','bvkwmi','ckzyv5','dbu1dw','diu9vv','ds92w8','e8cwyi','f8vkcc','fccxwq','ffca1m','fityk9','g28ih5','gjgk7i','gjr8op','gnxkda','gwt3o1','hf48yl','hmfuk7','i83dwc','k2k9gz','kr5cv5','kzxa75','lamuhz','lk6zxe','lwchq6','lwwnz0','m08xfn','nkoeve','nmshx0','nsmc3v','ojt0c2','omhzqx','omrxzd','oqygyb','owox51','pysvfy','qc8uh7','ql0thr','rkvu9p','rou2ee','sxkb42','t3md3e','tec43x','tphrwh','tw2a6s','u0wnpd','u4x7en','ue6ndp','urgdtt','uxg6wy','uxzlzu','v0phvk','w2t3zr','wguyzn','wvexip','x5n0vg','x72dro','xlcvcl','xuwxmg','y630uw','y6px9x','y7x0zm','yn5pjs','yo0v12','yxdvnr','z5i5c0','zismvm']);
- const VOZ = new Set(['n8g2ok','15waptx','1bdk4ch','1id8nmq','u2k2ld','1jaknug','104a8ok','10if3gw','11g1pvk','11ix2rv','11n7xn1','11tg64w','120leyf','1244dzi','12iuvtv','12nzic8','132ieu4','134thf5','13c42ui','13h8bwh','14jktg3','1592wd0','189q406','18og3dv','19411dl','1961ata','19jtipb','1a0t0k5','1b5rx2z','1b98tk6','1boocsq','1c53i1i','1c91t4m','1crhvyy','1h0ahm8','1hibaaa','1in4350','1jstl2z','1khhlqj','1kksh8x','1l8apxy','1l94cvr','1lspi39','1luxlxt','1lwqwyg','1nimpxm','1nwkpe','1p48io3','1pl1xc6','1pztpo4','1qdqrnr','1qqk6o4','1qrauzj','1rdl1i1','1rrnze4','1rshizr','1ruo6q1','1sh7e7d','1sq8gcj','1svfsjp','1tghncu','1twecm0','1txpcf2','1w6pd05','1wclx60','1x1180u','1xcj7lz','1y0cicu','1y1uydo','1y8arqu','1yrtcra','22e90c','23jw8n','2gm8qi','40e18b','4jnbud','5hhb3o','6lsyp9','771mmb','7op9cw','8m6awp','8mginr','8r8qq9','8ycj4k','954vyz','9hop99','afduzo','amnhw6','azcpfz','bc4byo','bj5zy6','cda6q4','cevkia','cpvg81','cvxcs1','d08ex8','dq10co','dsi7ix','ecdikk','eql4u8','f3bbtr','fcfqkr','g77fid','h5yjol','hopb65','hx70jy','imqb05','kcdx4t','kqwxhv','ksjujn','kwxkqy','lc59k1','mmayjo','nw2ndl','uojfnf','igjxw5','g8voel','ordpq3','p0ex66','pbjv29','qmq404','qrk1zu','qsbs59','qwkjsy','r5ckxq','uc7o9s','ugyy33','uicjtv','uojb5g','vhvvj6','waw00v','wv9v6w','xkl8c4','ygwn1k','yhrw80','ymymai','z87yzd']);
+ const VOZU = new Set(['bg692j','2s4vva','zgkbs5','170c7wa','1h87ll','poc3ec','fy4vxf','103fnno','10uyvlk','1143m30','11bbm8b','11c8fqa','11ibwvv','11n0l95','11o2g7c','12a9jyl','12l2srk','12tdfmt','130tb1u','13qdhng','13s0nau','13vcnbd','13yhdkh','14fpohl','14g56jl','14mval2','14ybnvn','150np7t','15kxwbg','160o5y8','170p5hm','179u24h','17i6shf','17lpets','17n03bi','17nmf0w','17pjk9r','17sqls2','17svf7f','1886ndi','18gseyu','18mfnwg','190qxmg','19tdfi4','1a43j1y','1azy6z6','1b2mdk4','1b3gifs','1cc91r8','1ciug72','1csrm7g','1d8sg1c','1deu6f4','1dglua','1dp925i','1dsmf5m','1dsvlwm','1exquo7','1g4m24q','1hodfrg','1i8wgdg','1iffuxb','1j1t9bf','1j4azf7','1jantqu','1jc1j7i','1jjisdx','1jstl2z','1jw8q5d','1k2phti','1kardtw','1kcvkq4','1kuu2j4','1l8mo67','1lxhynn','1mwkjut','1n4vc7t','1n56y79','1o50x9w','1o7wag0','1o9y46f','1oct2zz','1oiel25','1p76rrh','1qea4vr','1qec4rn','1qmzxzs','1rbjgs','1rjfj9c','1rs4e1k','1s23228','1sc5i6q','1sk7o43','1twc2cd','1ty1cmm','1w589bx','1w5rivi','1w8hf10','1xg11pp','1yjysii','1z2ff7','20alm3','2a06','37r0tc','3hcmnr','49zrmz','4jgjxa','4r6sv6','4uwvoo','5j3ws1','5o8kgv','5zbhtv','77inbb','78g1g8','8qfnss','9c9q0t','9nulpn','a2e7rh','a8ey6l','bvkwmi','ckzyv5','dbu1dw','diu9vv','ds92w8','e8cwyi','f8vkcc','fccxwq','ffca1m','fityk9','g28ih5','gjgk7i','gjr8op','gnxkda','gwt3o1','hf48yl','hmfuk7','i83dwc','k2k9gz','kr5cv5','kzxa75','lamuhz','lk6zxe','lwchq6','lwwnz0','m08xfn','nkoeve','nmshx0','nsmc3v','ojt0c2','omhzqx','omrxzd','oqygyb','owox51','pysvfy','qc8uh7','ql0thr','rkvu9p','rou2ee','sxkb42','t3md3e','tec43x','tphrwh','tw2a6s','u0wnpd','u4x7en','ue6ndp','urgdtt','uxg6wy','uxzlzu','v0phvk','w2t3zr','wguyzn','wvexip','x5n0vg','x72dro','xlcvcl','xuwxmg','y630uw','y6px9x','y7x0zm','yn5pjs','yo0v12','yxdvnr','z5i5c0','zismvm']);
+ const VOZ = new Set(['fjtjs4','jfufii','11e6wfk','490xzt','wxhb81','n8g2ok','15waptx','1bdk4ch','1id8nmq','u2k2ld','1jaknug','104a8ok','10if3gw','11g1pvk','11ix2rv','11n7xn1','11tg64w','120leyf','1244dzi','12iuvtv','12nzic8','132ieu4','134thf5','13c42ui','13h8bwh','14jktg3','1592wd0','189q406','18og3dv','19411dl','1961ata','19jtipb','1a0t0k5','1b5rx2z','1b98tk6','1boocsq','1c53i1i','1c91t4m','1crhvyy','1h0ahm8','1hibaaa','1in4350','1jstl2z','1khhlqj','1kksh8x','1l8apxy','1l94cvr','1lspi39','1luxlxt','1lwqwyg','1nimpxm','1nwkpe','1p48io3','1pl1xc6','1pztpo4','1qdqrnr','1qqk6o4','1qrauzj','1rdl1i1','1rrnze4','1rshizr','1ruo6q1','1sh7e7d','1sq8gcj','1svfsjp','1tghncu','1twecm0','1txpcf2','1w6pd05','1wclx60','1x1180u','1xcj7lz','1y0cicu','1y1uydo','1y8arqu','1yrtcra','22e90c','23jw8n','2gm8qi','40e18b','4jnbud','5hhb3o','6lsyp9','771mmb','7op9cw','8m6awp','8mginr','8r8qq9','8ycj4k','954vyz','9hop99','afduzo','amnhw6','azcpfz','bc4byo','bj5zy6','cda6q4','cevkia','cpvg81','cvxcs1','d08ex8','dq10co','dsi7ix','ecdikk','eql4u8','f3bbtr','fcfqkr','g77fid','h5yjol','hopb65','hx70jy','imqb05','kcdx4t','kqwxhv','ksjujn','kwxkqy','lc59k1','mmayjo','nw2ndl','uojfnf','igjxw5','g8voel','ordpq3','p0ex66','pbjv29','qmq404','qrk1zu','qsbs59','qwkjsy','r5ckxq','uc7o9s','ugyy33','uicjtv','uojb5g','vhvvj6','waw00v','wv9v6w','xkl8c4','ygwn1k','yhrw80','ymymai','z87yzd']);
  const CLIPS = {
   programas: 'Con gusto te cuento. Tenemos grados y másteres online, en español. Hay másteres de empresa, sociedad, comunicación, seguridad, tecnología y educación. ¿Qué área te interesa?',
   admision: 'La admisión se hace online, en cuatro pasos. Primero, hablamos del programa que te interesa. Segundo, subes tus documentos y haces la prueba de admisión, que es gratuita. Tercero, si te admiten, reservas tu lugar. Y cuarto, te matriculas. ¿Qué te gustaría estudiar?',
@@ -1170,7 +1170,58 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (enRiesgo(texto) || GRADO[ultimoClip] && /ingles/.test(q) && q.split(' ').length < 4) return '';
   const x = CORTAS.find(c => c[0].test(q)); return x ? x[1] : '';
  };
- const guia = texto => decide(texto) || masterExacto(texto) ? null : trasGrado(texto) || (ultimoClip === 'gradoMaster' && trasDecide(texto)) || negocio(texto) || trasFrecuente(texto) || sigue(texto) || gusto(texto) || trasMaster(texto) || trasDecide(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a ti?', b: AREA5 } : null);
+ /* Temas dichos con una o dos palabras («convenios», «bancos», «ICT»…): se llevan a la pregunta que ya tiene respuesta */
+ const SUELTAS = [
+  [/^(convenios?|alianzas?|acuerdos?|bancos?|(convenios?|acuerdos?|alianzas?) (con )?(los? |el |algun )?(bancos?|banco [a-z]+|bancolombia|davivienda|bbva|icfes|colfuturo|colombia)|banco (de )?[a-z]+|bancolombia|davivienda|colfuturo|creditos?|dinero|plata|pagos?|plazos?|mensualidad(es)?|cuotas?|economic[oa]|(bancos?|convenios?) (que )?(tienen|hay|manejan|trabajan)|con que bancos? (trabajan|tienen convenio)|como se paga)$/, '¿Hay financiación?'],
+  [/^(tarifas?|cuanto|valores|cuanto es)$/, '¿Cuánto cuesta?'],
+  [/^(auxilios?|ayudas?|descuentos?|subsidios?|patrocinios?)$/, '¿Qué becas hay?'],
+  [/^(inscripcion(es)?|inscribirme|matricularme|proceso)$/, '¿Cómo es la admisión?'],
+  [/^(titulos?|diplomas?|acreditacion|reconocimiento|apostillas?|validez|titulo oficial|registro)$/, '¿El título sirve en mi país?'],
+  [/^(tiempo|años|semestres|cuanto tiempo)$/, '¿Cuánto dura?'],
+  [/^(inicio|fechas?|calendario|octubre|marzo|cuando|arranque)$/, '¿Cuándo empiezan las clases?'],
+  [/^(tutor(es|ia)?|profesor(es)?|docentes|plataforma|modalidad(es)?|beneficios?|clases grabadas)$/, '¿Por qué estudiar online?'],
+  [/^(examen(es)?|evaluacion(es)?)$/, '¿Hay exámenes?'],
+  [/^((convenios? (de|para) )?practicas( profesionales)?|pasantias?)$/, '¿Hay prácticas?'],
+  [/^(empleos?|trabajos?|(convenios?|acuerdos?|alianzas?) con (las )?empresas?|bolsa de (empleo|trabajo))$/, '¿Voy a conseguir trabajo?'],
+  [/^(idiomas?|lenguas?)$/, '¿Es en inglés?'],
+  [/^(edad|limite de edad)$/, 'Estoy muy viejo para estudiar'],
+  [/^(bachiller(ato)?|colegio)$/, 'Requisitos para un grado'],
+  [/^(especializacion(es)?|postgrados?)$/, '¿Qué másteres tienen?'],
+  [/^(oferta|opciones|estudios|que estudiar)$/, '¿Qué programas hay?'],
+  [/^(telefonos?|celular|numero|whatsapp|wasap|contactos?|correo|email|llamada|persona|humano)$/, 'Quiero hablar con un asesor'],
+  [/^(direccion|ubicacion|lugar|sitio)$/, '¿Dónde queda la universidad?'],
+  [/^(sede|qs|qs stars|estrellas|opiniones|estudiantes|alumnos|reputacion|prestigio)$/, 'Cuéntame de la universidad'],
+  [/^(familia|esposo|esposa|papas|padres)$/, 'Tengo que consultarlo con mi familia'],
+  [/^(miedo|dudas?|nervios)$/, 'Me da miedo'],
+  [/^(seguridad en el pago|es seguro|seguro|garantias?)$/, '¿Es de verdad?'],
+  [/^administracion$/, 'administración de empresas'],
+  [/^(diseno|diseno industrial)$/, 'Quiero información del máster en Diseño Industrial'],
+  [/^periodismo$/, 'Quiero información del máster en Periodismo Digital y de Datos'],
+  [/^(eventos?|organizacion de eventos)$/, 'Quiero información del máster en Organización y Dirección de Eventos'],
+  [/^(informatica|sistemas|programacion|inteligencia artificial|software|computacion)$/, 'tecnología'],
+  [/^ciberseguridad$/, 'seguridad']
+ ];
+ /* Si LINA acaba de preguntar qué estudió la persona, «sistemas» o «psicología» son la contestación */
+ const PREG_ESTUDIO = /qu[eé] (carrera )?(estudiaste|estudió|has estudiado|ha estudiado)|en qué trabajas|en qué trabaja\b/i, ESTUDIOS = /^(administración de empresas|tecnología|seguridad|Quiero información del máster.*)$/;
+ const NOLISTA = /^(psicologia|medicina|enfermeria|contaduria|contabilidad|arquitectura|finanzas|mba|veterinaria|odontologia|fisioterapia|nutricion|farmacia|gastronomia|cocina|musica|filosofia|biologia|quimica|fisica|matematicas|trabajo social|sociologia|ingenieria (civil|de sistemas|industrial|mecanica|electronica|ambiental|quimica)|deportes?|arte|actuacion|cine|idiomas modernos|logistica|agronomia)$/;
+ const pelada = t => norm(t).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^((hola|oye|lina|pues|bueno|y|a ver|por favor|quiero saber|quisiera saber|cuentame|cuenteme|hablame|hableme|dime|digame|me puedes hablar|informacion|que|cuales|cual|hay|tienen|tiene|manejan|ofrecen|dan|existen?|sobre|de|del|acerca|con|en|lo|los|las|la|el|un|una|unos|unas|algun|alguna|algunos|son|es|nebrija|ustedes|quiero estudiar|estudiar|me interesa|carrera|grado|master|maestria) )+/, '').replace(/( (hay|tienen|tiene|lina|por favor|gracias|ustedes|nebrija|con nebrija|de nebrija|de la universidad|manejan|ofrecen))+$/, '');
+ const NUEVAS = {
+  nolista: 'Esa carrera no la tengo en mi lista de programas online. Un asesor te confirma si Nebrija la ofrece. ¿Quieres que te muestre las que sí tengo?',
+  otros: 'Yo te puedo contar de grados y másteres online. Si buscas otra cosa, un asesor te dice si la hay. ¿Te cuento de los grados o de los másteres?',
+  universidades: 'Nebrija tiene convenios con universidades de otros países. Un asesor te dice si la tuya tiene uno, y para qué te sirve. Toca el botón y te conecto.',
+  viaje: 'Si estudias online desde tu país, normalmente no tienes que viajar. Algunos programas sí tienen clases en Madrid, y ahí un asesor te explica los trámites. ¿Qué programa te interesa?',
+  presencial: 'También hay programas con clases en Madrid. Yo te ayudo sobre todo con los que son online, desde tu país. ¿Quieres que te cuente cómo es estudiar online?'
+ };
+ const nueva = texto => {
+  const u = pelada(texto), ases = ['Hablar con un asesor', 'Quiero hablar con un asesor'], gm = [['Grados', '¿Qué grados tienen?'], ['Másteres', '¿Qué másteres tienen?']];
+  if (NOLISTA.test(u) && !PREG_ESTUDIO.test(last)) return { t: NUEVAS.nolista, b: [['Ver las que hay', '¿Qué programas hay?'], ases] };
+  if (/^(doctorados?|diplomados?|cursos?|tecnicos?|tecnologos?|seminarios?|talleres)( cortos?)?$/.test(u)) return { t: NUEVAS.otros, b: [...gm, ases] };
+  if (/^(convenios?|acuerdos?|alianzas?|intercambios?) ?((con|de|entre) )?((mi|otras?|las|la|algunas?) )*(universidad(es)?|u)?( (extranjeras?|de colombia|colombianas?))?$/.test(u) && /universidad|intercambio/.test(u)) return { t: NUEVAS.universidades, b: [ases] };
+  if (/^(visas?|visados?|viajes?|alojamiento|residencias?|vivienda|hospedaje|pasaje|pasajes)$/.test(u)) return { t: NUEVAS.viaje, b: gm };
+  if (/^(presencial(es)?|clases presenciales|programas presenciales)$/.test(u)) return { t: NUEVAS.presencial, b: [['Estudiar online', '¿Por qué estudiar online?'], ases] };
+  return null;
+ };
+ const guia = texto => decide(texto) || masterExacto(texto) ? null : trasGrado(texto) || (ultimoClip === 'gradoMaster' && trasDecide(texto)) || negocio(texto) || trasFrecuente(texto) || sigue(texto) || gusto(texto) || trasMaster(texto) || trasDecide(texto) || nueva(texto) || (orienta(texto) ? { t: 'Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a ti?', b: AREA5 } : null);
  let botNeg = null;
  const respuestaCorta = texto => {
   const q = norm(texto), ng = guia(texto);
@@ -1215,7 +1266,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (areaDe(texto)) return areaDe(texto);
   if (gradoDe(texto)) return gradoDe(texto);
   if (masterDe(texto)) return masterDe(texto);
-  if (gusto(texto) || trasDecide(texto) || trasMaster(texto) || corta(texto)) return '';
+  if (gusto(texto) || trasDecide(texto) || trasMaster(texto) || corta(texto) || nueva(texto)) return '';
   if (orienta(texto)) return 'orientacion';
   if (enDuda(texto)) return dudas ? '' : 'motivacional';
   const q = norm(texto), t = LINA.responder(texto).tema;
@@ -1316,6 +1367,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   }
   if ((SI.test(q) || /^(los dos|las dos|ambos|cualquiera|el que sea|no se|me da igual)$/.test(q)) && /¿Buscas? un grado o un máster\?$/.test(last)) return '¿Qué programas hay?';
   if (botNeg && SI.test(q) && !botNeg.b[0][2] && /¿Quieres (saber|que)|[Tt]oca el botón|te conecto|[Uu]n asesor/.test(last)) return botNeg.b[0][1]; /* «sí» vale por el primer botón */
+  /* «Icetex» como lo escribe a veces el celular */
+  if (/\b(ict|i c t|ictex|isetex|icetes|icete|ise tex|ice tecs?|hise tex|hice tex|y ?se tex|icitex|ecetex|esetex|ixetex|icetext?|y ce tex|incetex)\b/.test(q)) return 'Icetex';
+  if (!guia(x)) { const u = pelada(x), z = SUELTAS.find(c => c[0].test(u)); if (z && !(ESTUDIOS.test(z[1]) && PREG_ESTUDIO.test(last))) return z[1]; }
   /* «Nebrija» o «la universidad», dicho solo o con pocas palabras: es la pregunta por la universidad */
   if (!guia(x)) {
    const u = q.replace(/\b(nebrixa|lebrija|nebrisa|nebrilla|nebrijas|nevrija|nebriga|librija|enebrija|nebrica|nebria)\b/g, 'nebrija').replace(/^((hola|oye|lina|pues|bueno|y|a ver|por favor) )+/, '').replace(/( (lina|por favor|gracias))+$/, '');
