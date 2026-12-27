@@ -60,7 +60,7 @@ def camino(P,n,m):
 def orto(t):
     t=t.replace('LINA','Lina').replace('QS Stars','cu ese Estars').replace('Icetex','Isetex').replace('MIM','')
     t=re.sub(r'(?i)c(?=[eiéí])',lambda m:'S' if m[0]=='C' else 's',t); t=t.replace('Z','S').replace('z','s'); return t
-NUM={'2026':'dos mil veintiséis','1995':'mil novecientos noventa y cinco','1492':'mil cuatrocientos noventa y dos'}
+NUM={'2027':'dos mil veintisiete','150 ':'ciento cincuenta ','3,7':'tres coma siete','el 4 de':'el cuatro de','2026':'dos mil veintiséis','1995':'mil novecientos noventa y cinco','1492':'mil cuatrocientos noventa y dos'}
 def frases(t):
     t=t.replace('·','').replace('\n','. '); t=re.sub(r'\s*:\s*\.',':',t); t=re.sub(r'\.\s*\.','.',t)
     t=re.sub(r'(^|\s)([1-4])\. ',lambda m:m[1]+['Uno','Dos','Tres','Cuatro'][int(m[2])-1]+', ',t)
@@ -100,6 +100,12 @@ def voz(t):
         if i<len(F)-1: P.append(np.zeros(int((.42 if not F[i+1].startswith(('¿')) else .34)*sr),np.float32))
     x=np.concatenate([np.zeros(int(.32*sr),np.float32)]+P+[np.zeros(int(.6*sr),np.float32)]); return shift(x,sr,1,'preserved'),sr,W
 # ---------- imagen
+REPOSO='/home/claude/repo/paginas/celular/lina/escucha-media.mp4'
+def con_reposo(B):
+    if B[-1]['n']=='reposo': return B
+    p=subprocess.run(['ffmpeg','-v','error','-i',REPOSO,'-vf','scale=36:64','-pix_fmt','gray','-f','rawvideo','-'],capture_output=True).stdout
+    return B+[dict(n='reposo',f=REPOSO,t=[],m=np.zeros((1,13),np.float32),db=None,v=np.frombuffer(p,np.uint8).reshape(-1,64,36))]
+COLA=16   # cuadros de más: LINA vuelve a quedar quieta
 def elegir(x16,B):
     m,db=feats(x16); A=norma(m,db); T=tramos(db); C=[]
     for a,b in T:
@@ -113,17 +119,17 @@ def elegir(x16,B):
                     if k<.68*n-2: continue
                     D,P=dtw(A[a:b],c['m'][s:e]); d=D[-1,-1]
                     if d<1e8: L.append((d/n+1.2*abs(np.log(k/n)),ci,i,j,s,e))
-        L.sort(key=lambda z:z[0]); C.append(L[:28])
+        L.sort(key=lambda z:z[0]); C.append(L[:120] if (a==T[0][0] or b==T[-1][1]) else L[:28])
     def ini(z): return B[z[1]]['v'][min(len(B[z[1]]['v'])-1,max(0,z[4]//2-2))].astype(float)
     def fin(z): return B[z[1]]['v'][min(len(B[z[1]]['v'])-1,z[5]//2+2)].astype(float)
-    base=B[0]['v'][0].astype(float)
-    J=[[z[0]+.12*np.abs(ini(z)-base).mean()*(1) for z in C[0]]]; Q=[]
+    base=B[-1]['v'][0].astype(float)
+    J=[[z[0]+.7*np.abs(ini(z)-base).mean() for z in C[0]]]; Q=[]
     for i in range(1,len(C)):
         f=[fin(z) for z in C[i-1]]; r=[];q=[]
         for z in C[i]:
             g=ini(z); v=[J[-1][k]+.55*np.abs(f[k]-g).mean()+(1.5 if (z[1],z[2])==(C[i-1][k][1],C[i-1][k][2]) else 0) for k in range(len(f))]; k=int(np.argmin(v)); r.append(v[k]+z[0]*min(1.5,(T[i][1]-T[i][0])/60)); q.append(k)
         J.append(r);Q.append(q)
-    J[-1]=[J[-1][k]+.12*np.abs(fin(z)-base).mean() for k,z in enumerate(C[-1])]
+    J[-1]=[J[-1][k]+1.1*np.abs(fin(z)-base).mean() for k,z in enumerate(C[-1])]
     k=int(np.argmin(J[-1])); S=[C[-1][k]]
     for i in range(len(C)-1,0,-1): k=Q[i-1][k]; S.append(C[i-1][k])
     S=S[::-1]; N=int(np.ceil(len(x16)/16000*FPS)); plan=[None]*N; cortes=[]
@@ -137,14 +143,20 @@ def elegir(x16,B):
             t=f*2
             s=sj[0]-(a-t) if t<a else sj[-1]+(t-b+1) if t>=b else np.interp(t,ti,sj)
             s=np.clip(s,min(prev+4,z[4]),max(sig-5,z[5])); plan[f]=(z[1],int(np.clip(round(s/2),0,nv-1)))
-        if i: cortes.append(ia)
+        if i: cortes.append((ia,int(np.clip((a-T[i-1][1])//4+1,4,8))))
+    # entra desde la pose quieta y vuelve a ella
+    rp=len(B)-1; q0=max(3,T[0][0]//2-4)
+    for f in range(q0): plan[f]=(rp,f)
+    cortes.insert(0,(q0,min(q0,5)))
+    q1=min(N-1,(T[-1][1]+1)//2+6)
+    plan=plan[:q1]+[(rp,k) for k in range(N+COLA-q1)]; cortes.append((q1,6))
     return plan,cortes,[round(z[0],2) for z in S]
-def render(plan,cortes,B,x,sr,sal,crf='25',mr='900k'):
+def render(plan,cortes,B,x,sr,sal,crf='25',mr='900k',audio=None):
     need={}
     for c,f in plan: need.setdefault(c,set()).add(f)
     CR=5; ext=[]
     N=len(plan); mez={}
-    for q in cortes:
+    for q,CR in cortes:
         for k in range(-CR,CR):
             f=q+k
             if not 0<=f<N: continue
@@ -161,8 +173,9 @@ def render(plan,cortes,B,x,sr,sal,crf='25',mr='900k'):
             else: v.grab()
             i+=1
     dec=lambda k:cv2.imdecode(im[k],1)
-    sf.write('/tmp/a_%d.wav'%os.getpid(),x,sr)
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r','25','-i','-','-i','/tmp/a_%d.wav'%os.getpid(),'-af','loudnorm=I=-16.8:TP=-1.5:LRA=11,aresample=48000','-c:v','libx264','-preset','medium','-crf',crf,'-maxrate',mr,'-bufsize','1800k','-pix_fmt','yuv420p','-c:a','aac','-b:a','96k','-movflags','+faststart','-shortest',sal],stdin=subprocess.PIPE)
+    if audio is None: sf.write('/tmp/a_%d.wav'%os.getpid(),x,sr)
+    sonido=['-i',audio,'-map','0:v','-map','1:a','-c:a','copy'] if audio else ['-i','/tmp/a_%d.wav'%os.getpid(),'-af','loudnorm=I=-16.8:TP=-1.5:LRA=11,aresample=48000','-c:a','aac','-b:a','96k']
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','720x1280','-r','25','-i','-',*sonido,'-c:v','libx264','-preset','medium','-crf',crf,'-maxrate',mr,'-bufsize','1800k','-pix_fmt','yuv420p','-movflags','+faststart',sal],stdin=subprocess.PIPE)
     dis=cv2.DISOpticalFlow_create(1); gy,gx=np.mgrid[0:1280,0:720].astype(np.float32); ul=None
     def flujo(a,b):
         g=[cv2.cvtColor(cv2.resize(z,(360,640)),6) for z in (a,b)]; f=dis.calc(g[0],g[1],None); f=cv2.GaussianBlur(f,(0,0),5); return cv2.resize(f,(720,1280))*2
@@ -176,5 +189,8 @@ def render(plan,cortes,B,x,sr,sal,crf='25',mr='900k'):
         else: o=dec(plan[f])
         p.stdin.write(o.tobytes())
     p.stdin.close(); p.wait()
+def rehacer(viejo,sal,B,**k):
+    """La misma voz, con la imagen nueva"""
+    B=con_reposo(B); pl,co,cs=elegir(rd(viejo),B); render(pl,co,B,None,0,sal,audio=viejo,**k)
 def hacer(t,sal,B,**k):
-    x,sr,W=voz(t); x16=librosa.resample(x,orig_sr=sr,target_sr=16000); pl,co,cs=elegir(x16,B); render(pl,co,B,x,sr,sal,**k); return dict(seg=round(len(x)/sr,1),err=max(w for w,_ in W),mal=[w for w in W if w[0]>.08],enc=cs,uniones=co)
+    B=con_reposo(B); x,sr,W=voz(t); x16=librosa.resample(x,orig_sr=sr,target_sr=16000); pl,co,cs=elegir(x16,B); render(pl,co,B,x,sr,sal,**k); return dict(seg=round(len(x)/sr,1),err=max(w for w,_ in W),mal=[w for w in W if w[0]>.08],enc=cs,uniones=[int(q) for q,_ in co])
