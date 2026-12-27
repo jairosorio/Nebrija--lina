@@ -810,7 +810,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
     Los videos tratan de tú: si la persona prefiere usted, se contesta como siempre. */
  /* Respuestas cortas ya grabadas con la voz de LINA (lina/v/). El nombre del archivo sale del texto: si el texto cambia, contesta la voz del celular hasta grabarlo otra vez. */
  const clave = t => { let h = 0x811c9dc5; for (const c of String(t).replace(/\s+/g, ' ').trim()) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
- const VOZ = new Set(['104a8ok','10if3gw','11g1pvk','11ix2rv','11n7xn1','11tg64w','120leyf','1244dzi','12iuvtv','12nzic8','132ieu4','134thf5','13c42ui','13h8bwh','14jktg3','1592wd0','189q406','18og3dv','19411dl','1961ata','19jtipb','1a0t0k5','1b5rx2z','1b98tk6','1boocsq','1c53i1i','1c91t4m','1crhvyy','1h0ahm8','1hibaaa','1in4350','1jstl2z','1khhlqj','1kksh8x','1l8apxy','1l94cvr','1lspi39','1luxlxt','1lwqwyg','1nimpxm','1nwkpe','1p48io3','1pl1xc6','1pztpo4','1qdqrnr','1qqk6o4','1qrauzj','1rdl1i1','1rrnze4','1rshizr','1ruo6q1','1sh7e7d','1sq8gcj','1svfsjp','1tghncu','1twecm0','1txpcf2','1w6pd05','1wclx60','1x1180u','1xcj7lz','1y0cicu','1y1uydo','1y8arqu','1yrtcra','22e90c','23jw8n','2gm8qi','40e18b','4jnbud','5hhb3o','6lsyp9','771mmb','7op9cw','8m6awp','8mginr','8r8qq9','8ycj4k','954vyz','9hop99','afduzo','amnhw6','azcpfz','bc4byo','bj5zy6','cda6q4','cevkia','cpvg81','cvxcs1','d08ex8','dq10co','dsi7ix','ecdikk','eql4u8','f3bbtr','fcfqkr','g77fid','h5yjol','hopb65','hx70jy','imqb05','kcdx4t','kqwxhv','ksjujn','kwxkqy','lc59k1','mmayjo','nw2ndl','uojfnf','igjxw5','g8voel','ordpq3','p0ex66','pbjv29','qmq404','qrk1zu','qsbs59','qwkjsy','r5ckxq','uc7o9s','ugyy33','uicjtv','uojb5g','vhvvj6','waw00v','wv9v6w','xkl8c4','ygwn1k','yhrw80','ymymai','z87yzd']);
+ const VOZ = new Set(['n8g2ok','15waptx','1bdk4ch','1id8nmq','u2k2ld','1jaknug','104a8ok','10if3gw','11g1pvk','11ix2rv','11n7xn1','11tg64w','120leyf','1244dzi','12iuvtv','12nzic8','132ieu4','134thf5','13c42ui','13h8bwh','14jktg3','1592wd0','189q406','18og3dv','19411dl','1961ata','19jtipb','1a0t0k5','1b5rx2z','1b98tk6','1boocsq','1c53i1i','1c91t4m','1crhvyy','1h0ahm8','1hibaaa','1in4350','1jstl2z','1khhlqj','1kksh8x','1l8apxy','1l94cvr','1lspi39','1luxlxt','1lwqwyg','1nimpxm','1nwkpe','1p48io3','1pl1xc6','1pztpo4','1qdqrnr','1qqk6o4','1qrauzj','1rdl1i1','1rrnze4','1rshizr','1ruo6q1','1sh7e7d','1sq8gcj','1svfsjp','1tghncu','1twecm0','1txpcf2','1w6pd05','1wclx60','1x1180u','1xcj7lz','1y0cicu','1y1uydo','1y8arqu','1yrtcra','22e90c','23jw8n','2gm8qi','40e18b','4jnbud','5hhb3o','6lsyp9','771mmb','7op9cw','8m6awp','8mginr','8r8qq9','8ycj4k','954vyz','9hop99','afduzo','amnhw6','azcpfz','bc4byo','bj5zy6','cda6q4','cevkia','cpvg81','cvxcs1','d08ex8','dq10co','dsi7ix','ecdikk','eql4u8','f3bbtr','fcfqkr','g77fid','h5yjol','hopb65','hx70jy','imqb05','kcdx4t','kqwxhv','ksjujn','kwxkqy','lc59k1','mmayjo','nw2ndl','uojfnf','igjxw5','g8voel','ordpq3','p0ex66','pbjv29','qmq404','qrk1zu','qsbs59','qwkjsy','r5ckxq','uc7o9s','ugyy33','uicjtv','uojb5g','vhvvj6','waw00v','wv9v6w','xkl8c4','ygwn1k','yhrw80','ymymai','z87yzd']);
  const CLIPS = {
   programas: 'Con gusto te cuento. Tenemos grados y másteres online, en español. Hay másteres de empresa, sociedad, comunicación, seguridad, tecnología y educación. ¿Qué área te interesa?',
   admision: 'La admisión se hace online, en cuatro pasos. Primero, hablamos del programa que te interesa. Segundo, subes tus documentos y haces la prueba de admisión, que es gratuita. Tercero, si te admiten, reservas tu lugar. Y cuarto, te matriculas. ¿Qué te gustaría estudiar?',
@@ -1023,7 +1023,41 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (/(cuando|que (dia|mes|fecha)|cual es la fecha).*(empiez|empez|empiec|inici|arranc|comienz|comenz|convocatoria|clases)|fechas? de (inicio|comienzo|las clases|clases)|proxim[ao]s? (convocatoria|inicio|fecha)/.test(q) && !/matricul/.test(q)) return 'inicio';
   return '';
  };
+ /* Horas libres a la semana: LINA contesta según cuántas sean. Entiende «4», «cuatro», «4 h», «unas 4», «2 al día», «muy pocas»… */
+ const HORAS = {
+  nada: 'Te entiendo. Para estudiar sí necesitas sacar un poco de tiempo cada semana, aunque sea en la noche o el fin de semana. ¿En qué momento podrías?',
+  poco: 'Gracias por contarme. Es poco tiempo, así que te conviene ver pocas materias a la vez, e ir más despacio. Un asesor te dice cuántas puedes llevar. ¿Buscas un grado o un máster?',
+  medio: 'Muy bien, con ese tiempo ya puedes avanzar. Puedes ver menos materias a la vez y llevarlas con calma. Un asesor te ayuda a elegir cuántas. ¿Buscas un grado o un máster?',
+  mucho: 'Qué bien, tienes buen tiempo para estudiar. Un grado online completo pide unas veinte horas a la semana. ¿Buscas un grado o un máster?',
+  nose: 'No pasa nada. Piensa qué noches o qué días te quedan libres, y con eso te organizas. ¿Buscas un grado o un máster?',
+  cuando: 'Gracias por contarme. Con eso, un asesor te ayuda a ver cuántas materias te quedan cómodas. ¿Buscas un grado o un máster?'
+ };
+ const CIFRA = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, once: 11, doce: 12, trece: 13, catorce: 14, quince: 15, dieciseis: 16, dieciocho: 18, veinte: 20, veinticinco: 25, treinta: 30, cuarenta: 40, cincuenta: 50 };
+ const pideHoras = () => ultimoClip === 'online' || ultimoClip === 'duracion' || /cuántas horas|en qué momento podr/i.test(last);
+ const horas = texto => {
+  const q = norm(texto).replace(/(\d)[:.]00\b/g, '$1').replace(/(\d)\s*(hrs?|hs?|horas?)\b/g, '$1 horas').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), aqui = pideHoras();
+  if (/^(que|cuant[oa]s?|cual|cuales|donde|cuando|por que|quien) /.test(q) || /\b(anos?|meses|semestres?|clases?|dura|cuesta|materias?)\b/.test(q)) return '';
+  const dicha = /\b(horas?|horitas?|ratos?|ratitos?|raticos?)\b/.test(q), n = q.split(' ').map(x => /^\d+$/.test(x) ? +x : CIFRA[x]).filter(x => x);
+  const resto = q.split(' ').filter(x => x && !/^\d+$/.test(x) && !CIFRA[x] && !/^(horas?|horitas?|como|unas?|unos|mas|menos|o|y|a|al|de|por|la|las|los|el|en|entre|solo|solamente|tengo|tendria|tenemos|podria|puedo|serian?|son|libres?|semana|semanal|semanales|dia|dias|diarias?|diario|cada|casi|creo|que|pues|eh|nada|maximo|minimo|aproximadamente|hasta|si|yo|lina|dedicarle|estudiar|disponibles?|media|par)$/.test(x));
+  if (dicha && /\bmedia hora\b/.test(q) && !n.length) n.push(.5);
+  if (dicha && /\bun par\b/.test(q)) n.splice(0, n.length, 2);
+  if (n.length && (dicha || (aqui && !resto.length)) && Math.max(...n) <= 168) {
+   const h = Math.max(...n) * (/al dia|por dia|diari|cada dia|todos los dias/.test(q) ? 6 : 1);
+   return h < 9 ? HORAS.poco : h < 20 ? HORAS.medio : HORAS.mucho;
+  }
+  if (dicha && /\b(much[ao]s|bastantes?)\b/.test(q) && !/\bno\b/.test(q)) return HORAS.mucho;
+  if (dicha && /\b(poc[ao]s|poquit[ao]s|algun[ao]s?|vari[ao]s|un)\b/.test(q)) return HORAS.poco;
+  if (/^(pues |creo que )?((solo|solamente|en|por|los|las?|de|una?s?) )*(fines? de semana|sabados?|domingos?|noches?|tardes?|mananas?|madrugada)\b/.test(q)) return HORAS.cuando;
+  if (!aqui) return '';
+  if (/^(no )?(se|sabria)$|^(no se|no sabria|ni idea|depende|varia|no estoy segur[oa]|no lo se|no lo he pensado)\b/.test(q)) return HORAS.nose;
+  if (/^(ningun[ao]?|nada|cero|0|no)( de)?( tiempo| horas?)?$|no (tengo|me queda) (casi |nada de |mucho |ningun |mas )?tiempo|trabajo (todo el dia|mucho|tiempo completo|todos los dias)|(casi )?no tengo/.test(q)) return HORAS.nada;
+  if (/^(si|claro|ok|bueno)( .{0,12})?$/.test(q)) return HORAS.cuando;
+  if (/^(muy |tengo |solo |un )*(poc[oa]s?|poquit[oa]s?|casi nada|no much[oa]s?|algun[oa]s?|un rato|un ratito|un ratico)( tiempo)?$/.test(q)) return HORAS.poco;
+  if (/^(tengo |muy )*(much[oa]s?|bastantes?|todas?|todo el (dia|tiempo)|tiempo completo|todas las horas|las que sean|las necesarias|todo)( tiempo)?( libre)?$/.test(q)) return HORAS.mucho;
+  return '';
+ };
  const trasFrecuente = texto => {
+  { const h = horas(texto); if (h && pideHoras()) return { t: h, b: h === HORAS.nada ? [['En la noche', 'Por la noche'], ['Fines de semana', 'Los fines de semana'], ['Asesor', 'Quiero hablar con un asesor']] : [['Grados', '¿Qué grados tienen?'], ['Másteres', '¿Qué másteres tienen?']] }; }
   const q = norm(texto).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), ases = ['Hablar con un asesor', 'Quiero hablar con un asesor'];
   if (enDuda(texto) || frecuente(texto) || /^(que|como|cuant[oa]s?|cual|cuales|donde|cuando|por que|quien|hay|tienen?) /.test(q)) return null;
   if (ultimoClip === 'titulo') {
@@ -1032,7 +1066,6 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
    if (k) return { t: 'Gracias. Un asesor te ayuda a revisar qué piden en ' + PAIS[k] + ' para usar tu título. Toca el botón y te conecto.', b: [ases] };
   }
   if (ultimoClip === 'inicio' && /enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|(proximo|otro|este|siguiente) (ano|mes|semestre)|lo antes posible|cuanto antes|pronto|^ya\b|ahora|enseguida|de una|dentro de|20[23]\d/.test(q)) return { t: 'Muy bien. Entonces ve alistando tus documentos desde ahora. Toca lo que vas a estudiar y te digo qué necesitas.', b: [['Grado', 'Requisitos para un grado'], ['Máster', 'Requisitos para un máster']] };
-  if (ultimoClip === 'duracion' && /^(muy )?(poc[oa]s?|poquito|casi nada|no much[oa]s?|much[oa]s?|todo el dia|\d+)$/.test(q)) return { t: 'Gracias por contarme. Con eso, un asesor te ayuda a ver cuántas materias te quedan cómodas. ¿Buscas un grado o un máster?', b: [['Grados', '¿Qué grados tienen?'], ['Másteres', '¿Qué másteres tienen?']] };
   return null;
  };
  /* Un video por cada grado: sale al preguntar por la carrera o al tocar «Preguntar a LINA» en la lista */
@@ -1097,6 +1130,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  };
  /* Preguntas sueltas que se contestan en pocas palabras */
  const CORTAS = [
+  [/cuant[ao]s? (horas|tiempo)[a-z ]*(dedicar|dedicarle|estudiar|necesit|hay que|toca|pide|semana)|(hay que|toca|debo) (estudiar|dedicar)[a-z ]* cuant/, 'Un grado online completo pide unas veinte horas a la semana. Si ves menos materias a la vez, necesitas menos tiempo. ¿Cuántas horas libres tienes tú?'],
   [/icetex|ice ?tex|icetec/, becaColombia()],
   [/diploma[a-z ]*(dice|sale|aparece|pone)|(dice|sale|aparece|pone)[a-z ]*(online|virtual|distancia)[a-z ]*(diploma|titulo)|(diploma|titulo) (dice|sale)/, 'No lo tengo confirmado, y prefiero no adivinar. Un asesor te lo dice por escrito. ¿Qué programa te interesa?'],
   [/(hablar|contactar|escribir)[a-z ]* con (un |una |algun |otros )?(alumno|estudiante|egresad)/, 'Es muy buena idea. Un asesor puede mirar si es posible. ¿De qué programa te gustaría?'],
@@ -1139,7 +1173,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   const k = Object.keys(PAIS).find(x => new RegExp('\\b' + x + '\\b').test(q));
   if (k && LINA.responder(texto).tema === LINA.DATA.intenciones.por_defecto.id && ultimoClip === 'reqGrado') return 'Gracias. Un asesor te explica cómo acreditar tu bachillerato de ' + PAIS[k] + '. ¿Qué grado te interesa?';
   if (k && LINA.responder(texto).tema === LINA.DATA.intenciones.por_defecto.id) return 'Qué bueno que me hablas desde ' + PAIS[k] + '. Puedes estudiar online desde allá, en español. ¿Buscas un grado o un máster?';
-  if (/\b(\d+|una?|dos|tres|cuatro|cinco|seis|siete|ocho|diez|doce|quince|veinte|pocas|muchas|varias|algunas|media) (horas?|horitas?)\b|\bhoras? (al|a la|por) (dia|semana)\b|^(los )?(fines de semana|sabados|domingos|de noche|en la noche|por la noche)/.test(q)) return 'Gracias por contarme. Con eso, un asesor te ayuda a ver cuántas materias te quedan cómodas. ¿Buscas un grado o un máster?';
+  if (horas(texto)) return horas(texto);
   if ((ultimoClip === 'reqMaster' || ultimoClip === 'masteres') && q.length > 3 && !/[?¿]|^(que|como|cuando|donde|cual|quien|si|no|ok|bueno)\b/.test(q) && LINA.responder(texto).tema === LINA.DATA.intenciones.por_defecto.id) return 'Gracias por contarme. Con esa base puedes mirar varias opciones. ¿Qué área te interesa: empresa, comunicación, seguridad, tecnología o educación?';
   return '';
  };
@@ -1259,6 +1293,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
    if (/^(por |con )?(el |la |lo )?(tercer[oa]?|tres|3)$/.test(q)) return TEMAS[2][1];
    if (/^(por |con )?(el |la |lo )?(cuart[oa]|cuatro|4|ultim[oa])$/.test(q)) return TEMAS[3][1];
   }
+  if ((SI.test(q) || /^(los dos|las dos|ambos|cualquiera|el que sea|no se|me da igual)$/.test(q)) && /¿Buscas? un grado o un máster\?$/.test(last)) return '¿Qué programas hay?';
   if (botNeg && SI.test(q) && !botNeg.b[0][2] && /¿Quieres (saber|que)|[Tt]oca el botón|te conecto|[Uu]n asesor/.test(last)) return botNeg.b[0][1]; /* «sí» vale por el primer botón */
   if (libre) x = x.replace(/\bmercadeo\b/gi, 'marketing').replace(/\bcriminal[ií]stica\b/gi, 'criminología').replace(/\bpedagog[ií]a infantil\b/gi, 'educación infantil');
   if (/(por ?que|para que|ventajas?|benefici[a-z]*|que gano|como es)\b[a-z ]* (online|virtual|(la|mi) casa|no presencial)$/.test(q) && !/nebrija|cuest|vale|empiez|titulo|diploma|examen/.test(q) && !gradoDe(x) && !masterDe(x) && !areaDe(x)) return '¿Por qué estudiar online?';
@@ -1280,7 +1315,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  };
  const ask = dicho => {
   dicho = dicho.trim(); if (!dicho || busy) return;
-  if (pideRepetir(dicho)) { clearTimeout(idleT); $('again').click(); return; }
+  if (pideRepetir(dicho) && !(pideHoras() && horas(dicho))) { clearTimeout(idleT); $('again').click(); return; }
   const text = entender(dicho);
   busy = true; clearTimeout(idleT); document.documentElement.classList.remove('noscroll');
   you.innerHTML = '<b>Tú</b>' + esc(dicho);
@@ -1292,9 +1327,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   setTimeout(() => {
    const riesgo = enRiesgo(text), duda = !riesgo && !guia(text) && enDuda(text);
    const m1 = LINA.responder(text), mod = m1.programas.length === 1 && (datos(m1.programas[0]).modalidad_web || 'por confirmar');
-   const c = clipPara(text), r0 = riesgo ? T(AYUDA) : duda ? (prefs.trato === 'usted' ? DUDA_USTED : DUDA_OTRA) : respuestaCorta(text) && !c ? T(respuestaCorta(text)) : T(mod && mod !== 'Online' ? brain(text).replace('es online,', 'modalidad ' + mod.toLowerCase() + ',') : brain(text)), nada = !c && !riesgo && !duda && !respuestaCorta(text) && m1.tema === LINA.DATA.intenciones.por_defecto.id, r = c ? CLIPS[c] : nada && perdidas ? T(PERDIDO) : r0; last = r;
+   const c = clipPara(text), r0 = riesgo ? T(AYUDA) : duda ? (prefs.trato === 'usted' ? DUDA_USTED : DUDA_OTRA) : respuestaCorta(text) && !c ? T(respuestaCorta(text)) : T(mod && mod !== 'Online' ? brain(text).replace('es online,', 'modalidad ' + mod.toLowerCase() + ',') : brain(text)), nada = !c && !riesgo && !duda && !respuestaCorta(text) && m1.tema === LINA.DATA.intenciones.por_defecto.id, r = c ? CLIPS[c] : nada && perdidas ? T(PERDIDO) : r0, g0 = guia(text); last = r;
    if (duda) dudas++;
-   esperaReq = !c && !riesgo && !duda && pideReq(text); botNeg = nada ? { b: perdidas ? [['Hablar con un asesor', 'Quiero hablar con un asesor'], ...TEMAS] : TEMAS } : !c && !riesgo && !duda ? guia(text) : null; perdidas = nada ? perdidas + 1 : 0; ultimoClip = c;
+   esperaReq = !c && !riesgo && !duda && pideReq(text); botNeg = nada ? { b: perdidas ? [['Hablar con un asesor', 'Quiero hablar con un asesor'], ...TEMAS] : TEMAS } : !c && !riesgo && !duda ? g0 : null; perdidas = nada ? perdidas + 1 : 0; ultimoClip = c;
    H.push({ who: 'l', text: r, card: riesgo || duda ? '' : cardsFor(text, r0) }); if (mode === 'chat') renderChat();
    setState(riesgo || duda ? 'aclara' : stateFor(text, r)); soloPregunta(!riesgo, c); show(say, r); botonPerfil(riesgo ? '' : duda ? 'programas' : c, riesgo || duda ? null : m1); busy = false;
    if (c) resp.decir(c, c === 'asesor' ? pedirDatos : null); else speak(r);
