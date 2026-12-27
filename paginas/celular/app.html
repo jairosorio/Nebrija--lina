@@ -1177,9 +1177,11 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   return ['admision', 'precio', 'gracias', 'despedida'].includes(t) ? t : '';
  };
  const resp = (() => {
-  const v = $('bResp'); let activo = null, t = null, alFin = null, dicho = '';
+  const v = $('bResp'); let activo = null, t = null, alFin = null, dicho = '', otra = false;
   const parar = () => { if (!activo) return false; activo = null; alFin = null; clearTimeout(t); try { v.pause(); } catch (e) {} v.classList.remove('on'); arch.classList.remove('resp'); return true; };
   const falla = () => { const c = activo, f = alFin, x = dicho; if (!parar()) return; speak(x || CLIPS[c], true); if (f) f(); };
+  /* Con internet lento LINA avisa y espera el video hasta 20 s antes de contestar con la voz del celular */
+  const espera = () => { if (!activo) return; toast('Un momento, se está cargando la respuesta de LINA…'); t = setTimeout(falla, 15000); };
   const fin = () => { const f = alFin; if (parar()) { endTalk(); if (f) f(); } };
   const poner = c => { const u = c.startsWith('v:') ? 'lina/v/' + c.slice(2) + '.mp4' : 'lina/r/' + (ARCHIVO[c] || c) + '.mp4'; if (v.getAttribute('src') !== u) { v.src = u; v.preload = 'auto'; v.load(); } };
   const decir = (c, despues, txt) => {
@@ -1187,12 +1189,12 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
    poner(c); activo = c; alFin = despues || null; dicho = txt || '';
    arch.classList.add('resp', 'talk');
    v.muted = !voiceOn; try { if (v.currentTime) v.currentTime = 0; } catch (e) {}
-   clearTimeout(t); t = setTimeout(falla, 6000);
-   const p = v.play(); if (p && p.catch) p.catch(() => { if (activo === c) falla(); });
+   otra = false; clearTimeout(t); t = setTimeout(espera, 5000); if (v.error) v.load();
+   const p = v.play(); if (p && p.catch) p.catch(e => { if (activo === c && !(e && e.name === 'AbortError') && !v.error) falla(); });
   };
   v.addEventListener('playing', () => { if (!activo) return; v.classList.add('on'); clearTimeout(t); t = setTimeout(fin, 60000); });
   v.addEventListener('ended', fin);
-  v.addEventListener('error', () => { if (activo) falla(); });
+  v.addEventListener('error', () => { if (!activo) return; if (otra) { falla(); return; } otra = true; const c = activo; v.load(); const p = v.play(); if (p && p.catch) p.catch(() => { if (activo === c && v.error) falla(); }); }); /* se corta la red: un intento más */
   soundBtn.addEventListener('click', () => { if (activo) v.muted = !voiceOn; });
   /* El micrófono corta el video y atiende a la persona */
   $('mic').addEventListener('click', () => { if (parar()) arch.classList.remove('talk'); }, true);
@@ -1234,12 +1236,35 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   perfil$.innerHTML = h; perfil$.hidden = !h; perfil$.classList.toggle('varios', perfil$.children.length > 3); arch.classList.toggle('fotos', c === 'orientacion' || ENTRADA.includes(c));
  };
  perfil$.addEventListener('click', e => { const q = e.target.closest('[data-req]'); if (q) { ask('Requisitos para ' + q.dataset.req); return; } const d = e.target.closest('[data-pide]'); if (d) { ask(d.dataset.pide); return; } const b = e.target.closest('[data-ver]'); if (b) { pf = b.dataset.ver; openSheet('programas'); } });
- const ask = text => {
-  text = text.trim(); if (!text || busy) return;
+ /* Lo que la persona dijo, llevado a la pregunta que LINA ya tiene grabada. El celular suele escribir «online» como «en línea» u «on line». En pantalla queda lo que la persona dijo. */
+ const entender = dicho => {
+  let x = dicho.replace(/(^|[^\p{L}])(en l[ií]nea|on[ -]line|onlain|on lain|onlayn|onlin|por internet)(?!\p{L})/giu, '$1online');
+  if (enRiesgo(dicho)) return dicho;
+  const q = norm(x).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), libre = !MASTER[ultimoClip];
+  if (libre) x = x.replace(/\bmercadeo\b/gi, 'marketing').replace(/\bcriminal[ií]stica\b/gi, 'criminología').replace(/\bpedagog[ií]a infantil\b/gi, 'educación infantil');
+  if (/(por ?que|para que|ventajas?|benefici[a-z]*|que gano|como es)\b[a-z ]* (online|virtual|(la|mi) casa|no presencial)$/.test(q) && !/nebrija|cuest|vale|empiez|titulo|diploma|examen/.test(q) && !gradoDe(x) && !masterDe(x) && !areaDe(x)) return '¿Por qué estudiar online?';
+  if (/ayudas? economicas?/.test(q)) return '¿Qué becas hay?';
+  if (/^como (entro|aplico|ingreso|hago para (entrar|aplicar|ingresar|inscribirme|matricularme))( a (la|esta|esa) universidad| a nebrija)?$/.test(q)) return '¿Cómo es la admisión?';
+  if (/^(y )?quien(es)? (son ustedes|es nebrija)$/.test(q)) return 'Cuéntame de la universidad';
+  if (/(valid[oa]|reconoce[a-z]*|reconocid[oa]|sirve)[a-z ]* en (mi pais|colombia)$/.test(q)) return '¿El título sirve en mi país?';
+  if (/que (carrera|programa)s? me (sirve|conviene|recomienda|recomiendas|queda bien)/.test(q)) return 'No sé qué estudiar';
+  if (/^(despues|luego|mas tarde|yo) (te|le) (aviso|cuento|digo)/.test(q)) return 'Lo voy a pensar';
+  if (/\bme (puede[ns]? )?llam(ar|en|e)\b|quiero una llamada/.test(q) && !/atencion/.test(q)) return 'Quiero hablar con un asesor';
+  if (/por ?que (estudiar|elegir|escoger|entrar|matricularme)[a-z ]* (esa|esta|la|su) universidad$/.test(q)) return '¿Por qué Nebrija?';
+  if (/que tiene (nebrija|(la|esta|esa) universidad)[a-z ]* (otras?|demas)$|que la hace (diferente|especial|mejor)|que diferencia tienen?[a-z ]* (las demas|las otras|otras?)$/.test(q)) return '¿Qué ventaja tiene Nebrija frente a otra?';
+  if (/^(hay|tienen|dan|ofrecen) creditos?$/.test(q)) return '¿Hay financiación?';
+  if (/como (se|puedo saber|hago para saber) (que|si) (es|esto es|eso es|son) (de )?(verdad|real|ciert[oa]|segur[oa])|desconfianza|desconfio/.test(q)) return '¿Es de verdad?';
+  if (libre && /^(quiero (estudiar|ser) )?(abogacia|abogad[oa])$/.test(q)) return 'grado en Derecho';
+  if (/^(y )?como empiezo$/.test(q)) return '¿Cuál es el siguiente paso?';
+  return x;
+ };
+ const ask = dicho => {
+  dicho = dicho.trim(); if (!dicho || busy) return;
+  const text = entender(dicho);
   busy = true; clearTimeout(idleT); document.documentElement.classList.remove('noscroll');
-  you.innerHTML = '<b>Tú</b>' + esc(text);
-  H.push({ who: 'u', text }); if (mode === 'chat') renderChat();
-  if (/\busted\b/i.test(text) && prefs.trato !== 'usted') { prefs.trato = 'usted'; savePrefs(); toast('LINA le tratará de usted. Puede cambiarlo en Ajustes.'); }
+  you.innerHTML = '<b>Tú</b>' + esc(dicho);
+  H.push({ who: 'u', text: dicho }); if (mode === 'chat') renderChat();
+  if (/\busted\b/i.test(dicho) && prefs.trato !== 'usted') { prefs.trato = 'usted'; savePrefs(); toast('LINA le tratará de usted. Puede cambiarlo en Ajustes.'); }
   resp.parar(); arch.classList.remove('talk');
   { const c = clipPara(text); if (c) resp.poner(c); } /* se va bajando mientras piensa */
   setState('pensando'); soloPregunta(true); show(say, 'LINA está pensando…'); botonPerfil();

@@ -7,7 +7,7 @@ for v,src in [('nuevo',open(C+'/app.html').read()),('viejo',subprocess.run(['git
     for f in os.listdir(C):
         if f!='app.html': os.symlink(f'{C}/{f}',f'{W}/{v}/{f}')
     a=" window.linaResp = resp;\n"; ex=",M:typeof MASTER!=='undefined'?MASTER:{},clave:typeof clave!=='undefined'?clave:null" if v!='viejo' else ''
-    open(f'{W}/{v}/app.html','w').write(src.replace(a,a+" window.__t={c:clipPara,r:respuestaCorta,ask:x=>ask(x),u:x=>{ultimoClip=x},say:x=>speak(x),L:LINA"+ex+"};\n"))
+    open(f'{W}/{v}/app.html','w').write(src.replace(a,a+" window.__t={c:clipPara,r:respuestaCorta,ask:x=>ask(x),u:x=>{ultimoClip=x},say:x=>speak(x),o:x=>{try{return entender(x)}catch(e){return x}},L:LINA"+ex+"};\n"))
 class Q(http.server.SimpleHTTPRequestHandler):
     def __init__(s,*a,**k): super().__init__(*a,directory=W,**k)
     def log_message(s,*a): pass
