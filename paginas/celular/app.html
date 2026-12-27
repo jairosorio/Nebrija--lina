@@ -810,7 +810,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
     Los videos tratan de tú: si la persona prefiere usted, se contesta como siempre. */
  /* Respuestas cortas ya grabadas con la voz de LINA (lina/v/). El nombre del archivo sale del texto: si el texto cambia, contesta la voz del celular hasta grabarlo otra vez. */
  const clave = t => { let h = 0x811c9dc5; for (const c of String(t).replace(/\s+/g, ' ').trim()) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(36); };
- const VOZ = new Set(['104a8ok','10if3gw','11g1pvk','11ix2rv','11n7xn1','11tg64w','120leyf','1244dzi','12iuvtv','12nzic8','132ieu4','134thf5','13c42ui','13h8bwh','14jktg3','1592wd0','189q406','18og3dv','19411dl','1961ata','19jtipb','1a0t0k5','1b5rx2z','1b98tk6','1boocsq','1c53i1i','1c91t4m','1crhvyy','1h0ahm8','1hibaaa','1in4350','1jstl2z','1khhlqj','1kksh8x','1l8apxy','1l94cvr','1lspi39','1luxlxt','1lwqwyg','1nimpxm','1nwkpe','1p48io3','1pl1xc6','1pztpo4','1qdqrnr','1qqk6o4','1qrauzj','1rdl1i1','1rrnze4','1rshizr','1ruo6q1','1sh7e7d','1sq8gcj','1svfsjp','1tghncu','1twecm0','1txpcf2','1w6pd05','1wclx60','1x1180u','1xcj7lz','1y0cicu','1y1uydo','1y8arqu','1yrtcra','22e90c','23jw8n','2gm8qi','40e18b','4jnbud','5hhb3o','6lsyp9','771mmb','7op9cw','8m6awp','8mginr','8r8qq9','8ycj4k','954vyz','9hop99','afduzo','amnhw6','azcpfz','bc4byo','bj5zy6','cda6q4','cevkia','cpvg81','cvxcs1','d08ex8','dq10co','dsi7ix','ecdikk','eql4u8','f3bbtr','fcfqkr','g77fid','h5yjol','hopb65','hx70jy','imqb05','kcdx4t','kqwxhv','ksjujn','kwxkqy','lc59k1','mmayjo','nw2ndl','uojfnf','igjxw5','ordpq3','p0ex66','pbjv29','qmq404','qrk1zu','qsbs59','qwkjsy','r5ckxq','uc7o9s','ugyy33','uicjtv','uojb5g','vhvvj6','waw00v','wv9v6w','xkl8c4','ygwn1k','yhrw80','ymymai','z87yzd']);
+ const VOZ = new Set(['104a8ok','10if3gw','11g1pvk','11ix2rv','11n7xn1','11tg64w','120leyf','1244dzi','12iuvtv','12nzic8','132ieu4','134thf5','13c42ui','13h8bwh','14jktg3','1592wd0','189q406','18og3dv','19411dl','1961ata','19jtipb','1a0t0k5','1b5rx2z','1b98tk6','1boocsq','1c53i1i','1c91t4m','1crhvyy','1h0ahm8','1hibaaa','1in4350','1jstl2z','1khhlqj','1kksh8x','1l8apxy','1l94cvr','1lspi39','1luxlxt','1lwqwyg','1nimpxm','1nwkpe','1p48io3','1pl1xc6','1pztpo4','1qdqrnr','1qqk6o4','1qrauzj','1rdl1i1','1rrnze4','1rshizr','1ruo6q1','1sh7e7d','1sq8gcj','1svfsjp','1tghncu','1twecm0','1txpcf2','1w6pd05','1wclx60','1x1180u','1xcj7lz','1y0cicu','1y1uydo','1y8arqu','1yrtcra','22e90c','23jw8n','2gm8qi','40e18b','4jnbud','5hhb3o','6lsyp9','771mmb','7op9cw','8m6awp','8mginr','8r8qq9','8ycj4k','954vyz','9hop99','afduzo','amnhw6','azcpfz','bc4byo','bj5zy6','cda6q4','cevkia','cpvg81','cvxcs1','d08ex8','dq10co','dsi7ix','ecdikk','eql4u8','f3bbtr','fcfqkr','g77fid','h5yjol','hopb65','hx70jy','imqb05','kcdx4t','kqwxhv','ksjujn','kwxkqy','lc59k1','mmayjo','nw2ndl','uojfnf','igjxw5','g8voel','ordpq3','p0ex66','pbjv29','qmq404','qrk1zu','qsbs59','qwkjsy','r5ckxq','uc7o9s','ugyy33','uicjtv','uojb5g','vhvvj6','waw00v','wv9v6w','xkl8c4','ygwn1k','yhrw80','ymymai','z87yzd']);
  const CLIPS = {
   programas: 'Con gusto te cuento. Tenemos grados y másteres online, en español. Hay másteres de empresa, sociedad, comunicación, seguridad, tecnología y educación. ¿Qué área te interesa?',
   admision: 'La admisión se hace online, en cuatro pasos. Primero, hablamos del programa que te interesa. Segundo, subes tus documentos y haces la prueba de admisión, que es gratuita. Tercero, si te admiten, reservas tu lugar. Y cuarto, te matriculas. ¿Qué te gustaría estudiar?',
@@ -1243,10 +1243,23 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  };
  perfil$.addEventListener('click', e => { const q = e.target.closest('[data-req]'); if (q) { ask('Requisitos para ' + q.dataset.req); return; } const d = e.target.closest('[data-pide]'); if (d) { ask(d.dataset.pide); return; } const b = e.target.closest('[data-ver]'); if (b) { pf = b.dataset.ver; openSheet('programas'); } });
  /* Lo que la persona dijo, llevado a la pregunta que LINA ya tiene grabada. El celular suele escribir «online» como «en línea» u «on line». En pantalla queda lo que la persona dijo. */
+ /* Cuando LINA no entiende: la primera vez ofrece temas con botones; si pasa otra vez seguida, lo admite y ofrece un asesor */
+ let perdidas = 0;
+ const PERDIDO = 'Creo que no te entendí bien. Dímelo con otras palabras, o toca uno de los botones. Si prefieres, te conecto con un asesor.';
+ const TEMAS = [['Carreras', '¿Qué programas hay?'], ['Admisión', '¿Cómo es la admisión?'], ['Requisitos', 'Requisitos'], ['Becas', '¿Qué becas hay?']];
+ const SI = /^(si|si senora|claro|claro que si|dale|bueno|ok|okey|listo|por favor|si por favor|de una|hagale|correcto)$/;
+ const pideRepetir = t => /^(repite|repita|repitelo|repitame|repiteme|repite por favor|otra vez|de nuevo|como dijo|como dijiste|que dijo|que dijiste|que|como|no (te |le )?(entendi|escuche|oi)( bien)?|no se (oyo|escucho))$/.test(norm(t).replace(/[^a-z ]/g, ' ').replace(/\s+/g, ' ').trim());
  const entender = dicho => {
   let x = dicho.replace(/(^|[^\p{L}])(en l[ií]nea|on[ -]line|onlain|on lain|onlayn|onlin|por internet)(?!\p{L})/giu, '$1online');
   if (enRiesgo(dicho)) return dicho;
   const q = norm(x).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim(), libre = !MASTER[ultimoClip];
+  if (perdidas) { /* contesta a «¿Por dónde empezamos?» */
+   if (/^(por |con |desde )?(el |la |lo )?(primer[oa]?|uno|1|inicio|principio)$/.test(q) || SI.test(q) || /^(de |por )?(todo|todos|todas|cualquiera|la que sea|el que sea|lo que sea|donde quieras|por donde quieras|tu escoges|tu decides|empecemos|empieza)( un poco)?$/.test(q)) return TEMAS[0][1];
+   if (/^(por |con )?(el |la |lo )?(segund[oa]|dos|2)$/.test(q)) return TEMAS[1][1];
+   if (/^(por |con )?(el |la |lo )?(tercer[oa]?|tres|3)$/.test(q)) return TEMAS[2][1];
+   if (/^(por |con )?(el |la |lo )?(cuart[oa]|cuatro|4|ultim[oa])$/.test(q)) return TEMAS[3][1];
+  }
+  if (botNeg && SI.test(q) && !botNeg.b[0][2] && /¿Quieres (saber|que)|[Tt]oca el botón|te conecto|[Uu]n asesor/.test(last)) return botNeg.b[0][1]; /* «sí» vale por el primer botón */
   if (libre) x = x.replace(/\bmercadeo\b/gi, 'marketing').replace(/\bcriminal[ií]stica\b/gi, 'criminología').replace(/\bpedagog[ií]a infantil\b/gi, 'educación infantil');
   if (/(por ?que|para que|ventajas?|benefici[a-z]*|que gano|como es)\b[a-z ]* (online|virtual|(la|mi) casa|no presencial)$/.test(q) && !/nebrija|cuest|vale|empiez|titulo|diploma|examen/.test(q) && !gradoDe(x) && !masterDe(x) && !areaDe(x)) return '¿Por qué estudiar online?';
   if (/^(pues |hola |yo )*(soy|vivo|estoy|llamo|te llamo|le llamo|te hablo|le hablo|hablo)?( ?(de|desde|en|aca en|aqui en))? ?(bogota|medellin|cali|barranquilla|cartagena|bucaramanga|cucuta|pereira|manizales|armenia|ibague|neiva|villavicencio|santa marta|pasto|popayan|monteria|sincelejo|valledupar|tunja|riohacha|quibdo|yopal|florencia)( colombia)?$/.test(q)) return 'Colombia';
@@ -1267,6 +1280,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  };
  const ask = dicho => {
   dicho = dicho.trim(); if (!dicho || busy) return;
+  if (pideRepetir(dicho)) { clearTimeout(idleT); $('again').click(); return; }
   const text = entender(dicho);
   busy = true; clearTimeout(idleT); document.documentElement.classList.remove('noscroll');
   you.innerHTML = '<b>Tú</b>' + esc(dicho);
@@ -1278,9 +1292,9 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   setTimeout(() => {
    const riesgo = enRiesgo(text), duda = !riesgo && !guia(text) && enDuda(text);
    const m1 = LINA.responder(text), mod = m1.programas.length === 1 && (datos(m1.programas[0]).modalidad_web || 'por confirmar');
-   const c = clipPara(text), r0 = riesgo ? T(AYUDA) : duda ? (prefs.trato === 'usted' ? DUDA_USTED : DUDA_OTRA) : respuestaCorta(text) && !c ? T(respuestaCorta(text)) : T(mod && mod !== 'Online' ? brain(text).replace('es online,', 'modalidad ' + mod.toLowerCase() + ',') : brain(text)), r = c ? CLIPS[c] : r0; last = r;
+   const c = clipPara(text), r0 = riesgo ? T(AYUDA) : duda ? (prefs.trato === 'usted' ? DUDA_USTED : DUDA_OTRA) : respuestaCorta(text) && !c ? T(respuestaCorta(text)) : T(mod && mod !== 'Online' ? brain(text).replace('es online,', 'modalidad ' + mod.toLowerCase() + ',') : brain(text)), nada = !c && !riesgo && !duda && !respuestaCorta(text) && m1.tema === LINA.DATA.intenciones.por_defecto.id, r = c ? CLIPS[c] : nada && perdidas ? T(PERDIDO) : r0; last = r;
    if (duda) dudas++;
-   esperaReq = !c && !riesgo && !duda && pideReq(text); botNeg = !c && !riesgo && !duda ? guia(text) : null; ultimoClip = c;
+   esperaReq = !c && !riesgo && !duda && pideReq(text); botNeg = nada ? { b: perdidas ? [['Hablar con un asesor', 'Quiero hablar con un asesor'], ...TEMAS] : TEMAS } : !c && !riesgo && !duda ? guia(text) : null; perdidas = nada ? perdidas + 1 : 0; ultimoClip = c;
    H.push({ who: 'l', text: r, card: riesgo || duda ? '' : cardsFor(text, r0) }); if (mode === 'chat') renderChat();
    setState(riesgo || duda ? 'aclara' : stateFor(text, r)); soloPregunta(!riesgo, c); show(say, r); botonPerfil(riesgo ? '' : duda ? 'programas' : c, riesgo || duda ? null : m1); busy = false;
    if (c) resp.decir(c, c === 'asesor' ? pedirDatos : null); else speak(r);
