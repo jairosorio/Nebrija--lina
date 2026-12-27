@@ -93,9 +93,9 @@ def una(fr):
         if w<=.04: break
     return mejor
 def color(x,sr):
-    """Mismo color que los videos de HeyGen: menos retumbo y menos siseo (lo calcula aplica.py; no correr aplica.py dos veces sobre el mismo video)"""
-    from scipy.signal import fftconvolve
-    y=librosa.resample(x,orig_sr=sr,target_sr=48000); y=fftconvolve(y,np.load('tono.npy'),'same').astype(np.float32); return librosa.resample(y,orig_sr=48000,target_sr=sr)
+    """Mismo color que HeyGen, con la «s» clara y suave (color.py)"""
+    from color import pinta
+    c=np.load('color.npz'); y=pinta(librosa.resample(x,orig_sr=sr,target_sr=48000),c['v'],c['s']); return librosa.resample(y,orig_sr=48000,target_sr=sr)
 def voz(t):
     P=[];W=[];sr=44100
     F=frases(t)
