@@ -9,14 +9,14 @@ with sync_playwright() as p:
         try: n.get_by_text('Saltar').click(timeout=2500)
         except Exception: pass
         n.wait_for_timeout(33000)
-        E="()=>[document.querySelector('#say').textContent.slice(0,75),(__a.src.split('/').pop()||''),!__a.paused,__b.length,arch.classList.contains('talk'),document.getElementById('bHabla').classList.contains('on')||document.getElementById('bResp').classList.contains('on')]".replace("arch.","document.getElementById('arch').")
-        for q in ['¿me puede tratar de usted?','¿por qué estudiar online?','4','un grado','¿hay becas?','Colombia','derecho','no tengo tiempo','me quiero morir']:
+        E="()=>[document.querySelector('#say').textContent.slice(0,75),(document.getElementById('bResp').classList.contains('on')?document.getElementById('bResp').getAttribute('src'):__a.src.split('/').pop()),!__a.paused,__b.length,arch.classList.contains('talk'),document.getElementById('bHabla').classList.contains('on')||document.getElementById('bResp').classList.contains('on')]".replace("arch.","document.getElementById('arch').")
+        for q in ['¿me puede tratar de usted?','Nebrija','la universidad','los grados','¿por qué estudiar online?','4','un grado','¿hay becas?','Colombia','derecho','gracias','¿por qué Nebrija?','quiero hablar con un asesor','me quiero morir']:
             n.evaluate("__b=[]"); n.evaluate("x=>__t.ask(x)",q); n.wait_for_timeout(2600); print(v,q,'=>',n.evaluate(E))
             if q=='¿hay becas?': n.screenshot(path='/tmp/us.png')
         # terminar sola y cortar con micrófono
         n.evaluate("x=>__t.ask(x)",'gracias'); n.wait_for_timeout(6500); print('termina',n.evaluate(E)[2:])
         n.evaluate("x=>__t.ask(x)",'¿cuánto cuesta?'); n.wait_for_timeout(2500); n.evaluate("document.getElementById('mic').click()"); n.wait_for_timeout(500); print('mic',n.evaluate(E)[2:],er)
-        if v=='nuevo':
+        if 0:
             m=0; T=0
             for xs in V.values():
                 for q in xs:

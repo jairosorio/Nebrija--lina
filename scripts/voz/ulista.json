@@ -1,0 +1,722 @@
+{
+"Buen ejemplo. En esta carrera aprende por qué una marca le gusta a la gente, y cómo lograrlo usted. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Buen ejemplo. En esta carrera aprendes por qué una marca le gusta a la gente, y cómo lograrlo tú. ¿Quieres saber qué necesitas para entrar?"
+],
+"Buena pregunta. Tenga a la mano el precio por escrito, cuánto dura y cómo se va a organizar. Un asesor le ayuda con esos datos.": [
+"corto",
+"Buena pregunta. Ten a la mano el precio por escrito, cuánto dura y cómo te vas a organizar. Un asesor te ayuda con esos datos."
+],
+"Claro, es una decisión de todos. ¿Qué cree que le van a preguntar?": [
+"corto",
+"Claro, es una decisión de todos. ¿Qué crees que te van a preguntar?"
+],
+"Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a usted?": [
+"corto",
+"Con gusto. Estas son las áreas: comunicación, derecho, educación, seguridad, tecnología y empresa. ¿Cuál se parece más a ti?"
+],
+"Depende de para qué lo quiera. Mire cuánto cuesta, qué le abre y si puede pagarlo tranquilo. ¿Qué espera lograr?": [
+"corto",
+"Depende de para qué lo quieras. Mira cuánto cuesta, qué te abre y si puedes pagarlo tranquilo. ¿Qué esperas lograr?"
+],
+"Depende del programa, y no quiero decirle algo que no es. Un asesor se lo confirma antes de matricularse. ¿Cuál le interesa?": [
+"corto",
+"Depende del programa, y no quiero decirte algo que no es. Un asesor te lo confirma antes de matricularte. ¿Cuál te interesa?"
+],
+"Destaca en empleo y en educación online. En investigación hay otras más fuertes. ¿Qué pesa más para usted?": [
+"corto",
+"Destaca en empleo y en educación online. En investigación hay otras más fuertes. ¿Qué pesa más para ti?"
+],
+"El precio está en euros, así que cambia un poco según la tasa del día. Téngalo en cuenta en sus cuentas. ¿Desde qué país pagaría?": [
+"corto",
+"El precio está en euros, así que cambia un poco según la tasa del día. Tenlo en cuenta en tus cuentas. ¿Desde qué país pagarías?"
+],
+"El título es de una universidad española. Para usarlo en su país puede que tenga que convalidarlo, y eso se lo confirma un asesor. ¿Qué programa le interesa?": [
+"corto",
+"El título es de una universidad española. Para usarlo en tu país puede que tengas que convalidarlo, y eso te lo confirma un asesor. ¿Qué programa te interesa?"
+],
+"Elio Antonio de Nebrija, nacido Antonio Martínez de Cala, publicó en 1492 la primera gramática impresa de una lengua europea moderna. La universidad nació en 1995 con su nombre y hoy lleva esa herencia al aula online.": [
+"corto",
+"Elio Antonio de Nebrija, nacido Antonio Martínez de Cala, publicó en 1492 la primera gramática impresa de una lengua europea moderna. La universidad nació en 1995 con su nombre y hoy lleva esa herencia al aula online."
+],
+"Empiece cuando tenga claro el programa, el dinero y el tiempo. ¿Cuál le falta?": [
+"corto",
+"Empieza cuando tengas claro el programa, el dinero y el tiempo. ¿Cuál te falta?"
+],
+"En Comunicación tenemos:\n· Grado en Marketing\n· Máster universitario en Organización y Dirección de Eventos\n· Máster universitario en Periodismo Digital y de Datos\n¿Cuál le llama más?": [
+"corto",
+"En Comunicación tenemos:\n· Grado en Marketing\n· Máster universitario en Organización y Dirección de Eventos\n· Máster universitario en Periodismo Digital y de Datos\n¿Cuál te llama más?"
+],
+"En Educación tenemos:\n· Grado en Educación Infantil\n· Máster universitario en Atención a la Diversidad y Necesidades Educativas Especiales\n· Máster universitario en Atención Temprana\n· Máster universitario en Desarrollo del Lenguaje y Dificultades de la Comunicación\n¿Cuál le llama más?": [
+"corto",
+"En Educación tenemos:\n· Grado en Educación Infantil\n· Máster universitario en Atención a la Diversidad y Necesidades Educativas Especiales\n· Máster universitario en Atención Temprana\n· Máster universitario en Desarrollo del Lenguaje y Dificultades de la Comunicación\n¿Cuál te llama más?"
+],
+"En Seguridad tenemos:\n· Grado en Criminología\n· Máster universitario en Análisis de la Inteligencia y Ciberinteligencia\n· Máster universitario en Ciberdelincuencia\n· Máster universitario en Protección de Datos y Seguridad\n· Máster universitario en Prevención de Riesgos Laborales\n¿Cuál le llama más?": [
+"corto",
+"En Seguridad tenemos:\n· Grado en Criminología\n· Máster universitario en Análisis de la Inteligencia y Ciberinteligencia\n· Máster universitario en Ciberdelincuencia\n· Máster universitario en Protección de Datos y Seguridad\n· Máster universitario en Prevención de Riesgos Laborales\n¿Cuál te llama más?"
+],
+"En Sociedad tenemos:\n· Grado en Relaciones Internacionales\n· Grado en Derecho\n· Máster universitario en Relaciones Internacionales\n¿Cuál le llama más?": [
+"corto",
+"En Sociedad tenemos:\n· Grado en Relaciones Internacionales\n· Grado en Derecho\n· Máster universitario en Relaciones Internacionales\n¿Cuál te llama más?"
+],
+"En Tecnología tenemos:\n· Máster universitario en Computación Cuántica\n· Máster universitario en Diseño Industrial\n¿Cuál le llama más?": [
+"corto",
+"En Tecnología tenemos:\n· Máster universitario en Computación Cuántica\n· Máster universitario en Diseño Industrial\n¿Cuál te llama más?"
+],
+"En inserción laboral quedó primera de España en 2026. En la clasificación general hay otras más arriba, sobre todo por investigación. ¿Qué es lo más importante para usted?": [
+"corto",
+"En inserción laboral quedó primera de España en 2026. En la clasificación general hay otras más arriba, sobre todo por investigación. ¿Qué es lo más importante para ti?"
+],
+"En los grados online son jueves y viernes por la tarde o noche, en hora de España. No son obligatorias y quedan grabadas. ¿Qué horario le sirve?": [
+"corto",
+"En los grados online son jueves y viernes por la tarde o noche, en hora de España. No son obligatorias y quedan grabadas. ¿Qué horario te sirve?"
+],
+"En los programas online, el curso normalmente empieza en octubre. Un asesor confirma la fecha de cada programa. ¿Qué programa le interesa?": [
+"corto",
+"En los programas online, el curso normalmente empieza en octubre. Un asesor confirma la fecha de cada programa. ¿Qué programa te interesa?"
+],
+"En tecnología hay dos másteres, Computación Cuántica y Diseño Industrial. Son en parte presenciales, y para entrar necesita un título universitario. ¿Qué estudió?": [
+"corto",
+"En tecnología hay dos másteres, Computación Cuántica y Diseño Industrial. Son en parte presenciales, y para entrar necesitas un título universitario. ¿Qué estudiaste?"
+],
+"En varios programas, sí. Un asesor le explica cómo se hacen desde su país. ¿Qué programa está mirando?": [
+"corto",
+"En varios programas, sí. Un asesor te explica cómo se hacen desde tu país. ¿Qué programa miras?"
+],
+"Entonces empecemos por ahí. Yo le ayudo a encontrar lo que va con usted. Toque el botón.": [
+"corto",
+"Entonces empecemos por ahí. Yo te ayudo a encontrar lo que va contigo. Toca el botón."
+],
+"Entonces empecemos por el dinero. Le cuento qué becas y formas de pago hay. Toque el botón.": [
+"corto",
+"Entonces empecemos por el dinero. Te cuento qué becas y formas de pago hay. Toca el botón."
+],
+"Entonces empecemos por el tiempo. Mire una semana suya y busque tres ratos fijos. Con pocas materias puede alcanzarle.": [
+"corto",
+"Entonces empecemos por el tiempo. Mira una semana tuya y busca tres ratos fijos. Con pocas materias puede alcanzarte."
+],
+"Entonces empiece por el grado en Educación Infantil. Es online, y para entrar necesita su bachillerato. Toque el botón y le cuento.": [
+"corto",
+"Entonces empieza por el grado en Educación Infantil. Es online, y para entrar necesitas tu bachillerato. Toca el botón y te cuento."
+],
+"Entonces espere un poco. Pídale a un asesor lo que le falta, por escrito, y reserve después.": [
+"corto",
+"Entonces espera un poco. Pídele a un asesor lo que te falta, por escrito, y reserva después."
+],
+"Entonces está listo para dar el siguiente paso. Un asesor le acompaña.": [
+"corto",
+"Entonces estás listo para dar el siguiente paso. Un asesor te acompaña."
+],
+"Entonces lo suyo puede ser la seguridad. Mire el grado en Criminología. Y si ya tiene un título, hay másteres en ciberdelincuencia y en inteligencia. ¿Busca un grado o un máster?": [
+"corto",
+"Entonces lo tuyo puede ser la seguridad. Mira el grado en Criminología. Y si ya tienes un título, hay másteres en ciberdelincuencia y en inteligencia. ¿Buscas un grado o un máster?"
+],
+"Entonces mire comunicación. Hay un grado en Marketing. Y si ya tiene un título, hay un máster en Organización y Dirección de Eventos. ¿Busca un grado o un máster?": [
+"corto",
+"Entonces mira comunicación. Hay un grado en Marketing. Y si ya tienes un título, hay un máster en Organización y Dirección de Eventos. ¿Buscas un grado o un máster?"
+],
+"Entonces mire el grado en Criminología. Es online, y para entrar necesita su bachillerato. Toque el botón y le cuento.": [
+"corto",
+"Entonces mira el grado en Criminología. Es online, y para entrar necesitas tu bachillerato. Toca el botón y te cuento."
+],
+"Entonces mire el grado en Derecho, que es online. Si quiere ser abogado en su país, pregunte antes a un asesor qué le piden allá. ¿En qué país quiere trabajar?": [
+"corto",
+"Entonces mira el grado en Derecho, que es online. Si quieres ser abogado en tu país, pregunta antes a un asesor qué te piden allá. ¿En qué país quieres trabajar?"
+],
+"Entonces mire el grado en Marketing. Es online, y para entrar necesita su bachillerato. Toque el botón y le cuento.": [
+"corto",
+"Entonces mira el grado en Marketing. Es online, y para entrar necesitas tu bachillerato. Toca el botón y te cuento."
+],
+"Entonces mire el máster en Organización y Dirección de Eventos. Para entrar necesita un título universitario. Toque el botón y le cuento.": [
+"corto",
+"Entonces mira el máster en Organización y Dirección de Eventos. Para entrar necesitas un título universitario. Toca el botón y te cuento."
+],
+"Entonces mire los másteres en Ciberdelincuencia y en Ciberinteligencia. Para entrar necesita un título universitario. ¿Ya lo tiene?": [
+"corto",
+"Entonces mira los másteres en Ciberdelincuencia y en Ciberinteligencia. Para entrar necesitas un título universitario. ¿Ya lo tienes?"
+],
+"Entonces mire primero el máster en Diseño Industrial. Un asesor revisa si su título cumple. Toque el botón y le cuento.": [
+"corto",
+"Entonces mira primero el máster en Diseño Industrial. Un asesor revisa si tu título cumple. Toca el botón y te cuento."
+],
+"Entonces mire también Relaciones Internacionales, que puede estudiar online. ¿Busca un grado o un máster?": [
+"corto",
+"Entonces mira también Relaciones Internacionales, que puedes estudiar online. ¿Buscas un grado o un máster?"
+],
+"Entonces puede aplicar lo que aprende desde el primer día. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Entonces puedes aplicar lo que aprendes desde el primer día. ¿Quieres saber qué necesitas para entrar?"
+],
+"Entonces le van a gustar las materias de pruebas y de investigación del delito. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Entonces te van a gustar las materias de pruebas y de investigación del delito. ¿Quieres saber qué necesitas para entrar?"
+],
+"Es bueno comparar. Mire el precio, las becas, el acompañamiento y los resultados en empleo. ¿Quiere que le cuente de las becas?": [
+"corto",
+"Es bueno comparar. Mira el precio, las becas, el acompañamiento y los resultados en empleo. ¿Quieres que te cuente de las becas?"
+],
+"Es muy buena idea. Un asesor puede mirar si es posible. ¿De qué programa le gustaría?": [
+"corto",
+"Es muy buena idea. Un asesor puede mirar si es posible. ¿De qué programa te gustaría?"
+],
+"Es posible. Tiene que pedirlo con sus notas y los programas de cada materia, y la universidad decide. ¿Qué estudió?": [
+"corto",
+"Es posible. Tienes que pedirlo con tus notas y los programas de cada materia, y la universidad decide. ¿Qué estudiaste?"
+],
+"Es un miedo muy normal. Lea las materias del primer año y mire si le dan ganas. ¿Qué programa está mirando?": [
+"corto",
+"Es un miedo muy normal. Lee las materias del primer año y mira si te dan ganas. ¿Qué programa estás mirando?"
+],
+"Es una universidad privada de Madrid, con más de treinta años. Está en el registro oficial de universidades de España. Un asesor da toda la información por escrito. ¿Qué le preocupa?": [
+"corto",
+"Es una universidad privada de Madrid, con más de treinta años. Está en el registro oficial de universidades de España. Un asesor da toda la información por escrito. ¿Qué te preocupa?"
+],
+"Es una universidad privada. Y hay becas que pueden ayudarle. ¿Desde qué país va a estudiar?": [
+"corto",
+"Es una universidad privada. Y hay becas que pueden ayudarte. ¿Desde qué país vas a estudiar?"
+],
+"Ese miedo es normal, y no quiere decir que no pueda. Puede ir a su paso. ¿Qué es lo que más le preocupa?": [
+"corto",
+"Ese miedo es normal, y no quiere decir que no puedas. Puedes ir a tu paso. ¿Qué es lo que más te preocupa?"
+],
+"Eso tiene arreglo. Puede matricular pocas materias y mirar las clases grabadas de los grados cuando pueda. ¿Quiere que le cuente cómo es estudiar online?": [
+"corto",
+"Eso tiene arreglo. Puedes matricular pocas materias y mirar las clases grabadas de los grados cuando puedas. ¿Quieres que te cuente cómo es estudiar online?"
+],
+"Fue un gusto ayudarle. Aquí estaré cuando quiera volver.": [
+"corto",
+"Fue un gusto ayudarte. Aquí estaré cuando quieras volver."
+],
+"Gracias por contarme. Busquemos un programa que le sirva para eso. ¿Busca un grado o un máster?": [
+"corto",
+"Gracias por contarme. Busquemos un programa que te sirva para eso. ¿Buscas un grado o un máster?"
+],
+"Gracias por contarme. Con esa base puede mirar varias opciones. ¿Qué área le interesa: empresa, comunicación, seguridad, tecnología o educación?": [
+"corto",
+"Gracias por contarme. Con esa base puedes mirar varias opciones. ¿Qué área te interesa: empresa, comunicación, seguridad, tecnología o educación?"
+],
+"Gracias por contarme. Con eso, un asesor le ayuda a ver cuántas materias le quedan cómodas. ¿Busca un grado o un máster?": [
+"corto",
+"Gracias por contarme. Con eso, un asesor te ayuda a ver cuántas materias te quedan cómodas. ¿Buscas un grado o un máster?"
+],
+"Gracias por contarme. Es poco tiempo, así que le conviene ver pocas materias a la vez, e ir más despacio. Un asesor le dice cuántas puede llevar. ¿Busca un grado o un máster?": [
+"corto",
+"Gracias por contarme. Es poco tiempo, así que te conviene ver pocas materias a la vez, e ir más despacio. Un asesor te dice cuántas puedes llevar. ¿Buscas un grado o un máster?"
+],
+"Gracias por contarme. Esa es una buena razón para estudiar derecho. Toque el botón y mire de qué trata el grado.": [
+"corto",
+"Gracias por contarme. Esa es una buena razón para estudiar derecho. Toca el botón y mira de qué trata el grado."
+],
+"Gracias por contarme. Este máster puede ayudarle con eso. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Gracias por contarme. Este máster puede ayudarte con eso. ¿Quieres saber qué necesitas para entrar?"
+],
+"Gracias por contarme. Pida en las dos el precio total por escrito, si el título es oficial y quién le acompaña. Así compara parejo. ¿Busca un grado o un máster?": [
+"corto",
+"Gracias por contarme. Pide en las dos el precio total por escrito, si el título es oficial y quién te acompaña. Así comparas parejo. ¿Buscas un grado o un máster?"
+],
+"Gracias por contarme. Un asesor le dice si con ese título puede entrar. ¿Le gustan más las matemáticas o el diseño?": [
+"corto",
+"Gracias por contarme. Un asesor te dice si con ese título puedes entrar. ¿Te gustan más las matemáticas o el diseño?"
+],
+"Gracias por contármelo. No tiene que decidir hoy. Un asesor puede mirar su caso con usted, sin compromiso. ¿Quiere que le conecte?": [
+"corto",
+"Gracias por contármelo. No tienes que decidir hoy. Un asesor puede mirar tu caso contigo, sin compromiso. ¿Quieres que te conecte?"
+],
+"Gracias por decírmelo. Entonces le conviene uno que sea online. Toque el botón y mire los de seguridad en internet.": [
+"corto",
+"Gracias por decírmelo. Entonces te conviene uno que sea online. Toca el botón y mira los de seguridad en internet."
+],
+"Gracias. Con el Ministerio de Educación de Ecuador ha habido becas para másteres online. Un asesor le confirma si están abiertas.": [
+"corto",
+"Gracias. Con el Ministerio de Educación de Ecuador ha habido becas para másteres online. Un asesor te confirma si están abiertas."
+],
+"Gracias. Un asesor le ayuda a revisar qué piden en Colombia para ser abogado. Pregúntelo antes de matricularse.": [
+"corto",
+"Gracias. Un asesor te ayuda a revisar qué piden en Colombia para ser abogado. Pregúntalo antes de matricularte."
+],
+"Gracias. Un asesor le ayuda a revisar qué piden en Colombia para usar su título. Toque el botón y le conecto.": [
+"corto",
+"Gracias. Un asesor te ayuda a revisar qué piden en Colombia para usar tu título. Toca el botón y te conecto."
+],
+"Gracias. Un asesor le ayuda a revisar qué piden en Ecuador para ser abogado. Pregúntelo antes de matricularse.": [
+"corto",
+"Gracias. Un asesor te ayuda a revisar qué piden en Ecuador para ser abogado. Pregúntalo antes de matricularte."
+],
+"Gracias. Un asesor le ayuda a revisar qué piden en Ecuador para usar su título. Toque el botón y le conecto.": [
+"corto",
+"Gracias. Un asesor te ayuda a revisar qué piden en Ecuador para usar tu título. Toca el botón y te conecto."
+],
+"Gracias. Un asesor le ayuda a revisar qué piden en México para ser abogado. Pregúntelo antes de matricularse.": [
+"corto",
+"Gracias. Un asesor te ayuda a revisar qué piden en México para ser abogado. Pregúntalo antes de matricularte."
+],
+"Gracias. Un asesor le ayuda a revisar qué piden en México para usar su título. Toque el botón y le conecto.": [
+"corto",
+"Gracias. Un asesor te ayuda a revisar qué piden en México para usar tu título. Toca el botón y te conecto."
+],
+"Gracias. Un asesor le ayuda a revisar qué piden en Perú para ser abogado. Pregúntelo antes de matricularse.": [
+"corto",
+"Gracias. Un asesor te ayuda a revisar qué piden en Perú para ser abogado. Pregúntalo antes de matricularte."
+],
+"Gracias. Un asesor le ayuda a revisar qué piden en Perú para usar su título. Toque el botón y le conecto.": [
+"corto",
+"Gracias. Un asesor te ayuda a revisar qué piden en Perú para usar tu título. Toca el botón y te conecto."
+],
+"Gracias. Un asesor le confirma si puede hacer las prácticas desde Colombia y cómo. Pregúntelo antes de matricularse.": [
+"corto",
+"Gracias. Un asesor te confirma si puedes hacer las prácticas desde Colombia y cómo. Pregúntalo antes de matricularte."
+],
+"Gracias. Un asesor le confirma si puede hacer las prácticas desde Ecuador y cómo. Pregúntelo antes de matricularse.": [
+"corto",
+"Gracias. Un asesor te confirma si puedes hacer las prácticas desde Ecuador y cómo. Pregúntalo antes de matricularte."
+],
+"Gracias. Un asesor le confirma si puede hacer las prácticas desde México y cómo. Pregúntelo antes de matricularse.": [
+"corto",
+"Gracias. Un asesor te confirma si puedes hacer las prácticas desde México y cómo. Pregúntalo antes de matricularte."
+],
+"Gracias. Un asesor le confirma si puede hacer las prácticas desde Perú y cómo. Pregúntelo antes de matricularse.": [
+"corto",
+"Gracias. Un asesor te confirma si puedes hacer las prácticas desde Perú y cómo. Pregúntalo antes de matricularte."
+],
+"Gracias. Un asesor le dice qué becas y formas de pago hay para México. No haga cuentas con una beca hasta que se la aprueben.": [
+"corto",
+"Gracias. Un asesor te dice qué becas y formas de pago hay para México. No hagas cuentas con una beca hasta que te la aprueben."
+],
+"Gracias. Un asesor le dice qué becas y formas de pago hay para Perú. No haga cuentas con una beca hasta que se la aprueben.": [
+"corto",
+"Gracias. Un asesor te dice qué becas y formas de pago hay para Perú. No hagas cuentas con una beca hasta que te la aprueben."
+],
+"Gracias. Un asesor le explica cómo acreditar su bachillerato de Colombia. ¿Qué grado le interesa?": [
+"corto",
+"Gracias. Un asesor te explica cómo acreditar tu bachillerato de Colombia. ¿Qué grado te interesa?"
+],
+"Gracias. Un asesor le explica cómo acreditar su bachillerato de Ecuador. ¿Qué grado le interesa?": [
+"corto",
+"Gracias. Un asesor te explica cómo acreditar tu bachillerato de Ecuador. ¿Qué grado te interesa?"
+],
+"Gracias. Un asesor le explica cómo acreditar su bachillerato de México. ¿Qué grado le interesa?": [
+"corto",
+"Gracias. Un asesor te explica cómo acreditar tu bachillerato de México. ¿Qué grado te interesa?"
+],
+"Gracias. Un asesor le explica cómo acreditar su bachillerato de Perú. ¿Qué grado le interesa?": [
+"corto",
+"Gracias. Un asesor te explica cómo acreditar tu bachillerato de Perú. ¿Qué grado te interesa?"
+],
+"Grados online:\n· Grado en Economía y Negocios Internacionales\n· Grado en Relaciones Internacionales\n· Grado en Administración y Dirección de Empresas (ADE)\n· Grado en Turismo\n· Grado en Marketing\n· Grado en Derecho\n· Grado en Criminología\n· Grado en Educación Infantil\n¿Quiere saber cómo es la admisión?": [
+"corto",
+"Grados online:\n· Grado en Economía y Negocios Internacionales\n· Grado en Relaciones Internacionales\n· Grado en Administración y Dirección de Empresas (ADE)\n· Grado en Turismo\n· Grado en Marketing\n· Grado en Derecho\n· Grado en Criminología\n· Grado en Educación Infantil\n¿Quieres saber cómo es la admisión?"
+],
+"Hable con un asesor y pida tres cosas por escrito: precio, beca y requisitos. ¿Lo hacemos?": [
+"corto",
+"Habla con un asesor y pide tres cosas por escrito: precio, beca y requisitos. ¿Lo hacemos?"
+],
+"Hace bien en comparar. Pregúnteles a todas por el empleo de sus egresados y por el acompañamiento. ¿Qué programa le interesa?": [
+"corto",
+"Haces bien en comparar. Pregúntales a todas por el empleo de sus egresados y por el acompañamiento. ¿Qué programa te interesa?"
+],
+"Hace bien en preguntar. Puede revisar todo en la página oficial de la universidad, y un asesor le da la información por escrito. ¿Qué le preocupa?": [
+"corto",
+"Haces bien en preguntar. Puedes revisar todo en la página oficial de la universidad, y un asesor te da la información por escrito. ¿Qué te preocupa?"
+],
+"Hay 16 másteres online en estas áreas: Empresa, Sociedad, Comunicación, Seguridad, Educación, Tecnología. ¿Cuál le interesa?": [
+"corto",
+"Hay 16 másteres online en estas áreas: Empresa, Sociedad, Comunicación, Seguridad, Educación, Tecnología. ¿Cuál te interesa?"
+],
+"Hay becas según el país, y un acuerdo con el Banco Santander para financiar. Un asesor confirma cuál sirve en cada caso. ¿Desde qué país me habla?": [
+"corto",
+"Hay becas según el país, y un acuerdo con el Banco Santander para financiar. Un asesor confirma cuál sirve en cada caso. ¿Desde qué país me hablas?"
+],
+"Imagine un lunes de trabajo con cada uno. ¿En cuál se ve más contento?": [
+"corto",
+"Imagina un lunes de trabajo con cada uno. ¿En cuál te ves más contento?"
+],
+"La reserva guarda su lugar, pero por regla general no se devuelve. Reserve solo cuando esté seguro y tenga el precio por escrito. ¿Qué duda le falta resolver?": [
+"corto",
+"La reserva guarda tu lugar, pero por regla general no se devuelve. Reserva solo cuando estés seguro y tengas el precio por escrito. ¿Qué duda te falta resolver?"
+],
+"La universidad tiene más de treinta años. El nombre sí viene de lejos: Elio Antonio de Nebrija publicó la primera gramática del español en 1492. ¿Qué le gustaría estudiar?": [
+"corto",
+"La universidad tiene más de treinta años. El nombre sí viene de lejos: Elio Antonio de Nebrija publicó la primera gramática del español en 1492. ¿Qué te gustaría estudiar?"
+],
+"Las dos van muy bien juntas. Puede empezar por el grado en Marketing, y más adelante hacer el máster en Eventos. ¿Ya tiene un título universitario?": [
+"corto",
+"Las dos van muy bien juntas. Puedes empezar por el grado en Marketing, y más adelante hacer el máster en Eventos. ¿Ya tienes un título universitario?"
+],
+"Los dos suenan bien. Pregúnteme por cada uno y le cuento de qué trata. Después mire cuál le emociona más.": [
+"corto",
+"Los dos suenan bien. Pregúntame por cada uno y te cuento de qué trata. Después mira cuál te emociona más."
+],
+"Los requisitos cambian según lo que quiera estudiar. ¿Va a un grado o a un máster?": [
+"corto",
+"Los requisitos cambian según lo que quieras estudiar. ¿Vas a un grado o a un máster?"
+],
+"Me alegra. Cuando quiera, miramos los programas con calma. ¿Busca un grado o un máster?": [
+"corto",
+"Me alegra. Cuando quieras, miramos los programas con calma. ¿Buscas un grado o un máster?"
+],
+"Muchos programas son en español, y algunos usan también inglés. ¿Cuál le interesa, para decirle?": [
+"corto",
+"Muchos programas son en español, y algunos usan también inglés. ¿Cuál te interesa, para decirte?"
+],
+"Muy bien, con ese tiempo ya puede avanzar. Puede ver menos materias a la vez y llevarlas con calma. Un asesor le ayuda a elegir cuántas. ¿Busca un grado o un máster?": [
+"corto",
+"Muy bien, con ese tiempo ya puedes avanzar. Puedes ver menos materias a la vez y llevarlas con calma. Un asesor te ayuda a elegir cuántas. ¿Buscas un grado o un máster?"
+],
+"Muy bien, ese día queda. Si quiere adelantar, hable de una vez con un asesor. Toque el botón.": [
+"corto",
+"Muy bien, ese día queda. Si quieres adelantar, habla de una vez con un asesor. Toca el botón."
+],
+"Muy bien, ese es el perfil que piden. ¿Quiere saber qué documentos necesita?": [
+"corto",
+"Muy bien, ese es el perfil que piden. ¿Quieres saber qué documentos necesitas?"
+],
+"Muy bien, eso le ayuda mucho. Mire los dos másteres. Un asesor revisa si su título cumple.": [
+"corto",
+"Muy bien, eso te ayuda mucho. Mira los dos másteres. Un asesor revisa si tu título cumple."
+],
+"Muy bien, eso le va a ayudar mucho en esta carrera. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Muy bien, eso te va a ayudar mucho en esta carrera. ¿Quieres saber qué necesitas para entrar?"
+],
+"Muy bien, va con pie firme. Un asesor le da el enlace oficial para pagar. Nunca pague por fuera de los canales de la universidad.": [
+"corto",
+"Muy bien, vas con pie firme. Un asesor te da el enlace oficial para pagar. Nunca pagues por fuera de los canales de la universidad."
+],
+"Muy bien. En España, después del grado le piden otros requisitos para ser abogado. Un asesor se los explica.": [
+"corto",
+"Muy bien. En España, después del grado te piden otros requisitos para ser abogado. Un asesor te los explica."
+],
+"Muy bien. En esta carrera, los idiomas le abren puertas. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Muy bien. En esta carrera, los idiomas te abren puertas. ¿Quieres saber qué necesitas para entrar?"
+],
+"Muy bien. Entonces lo suyo es un grado. Toque el botón y mire cuáles puede estudiar online.": [
+"corto",
+"Muy bien. Entonces lo tuyo es un grado. Toca el botón y mira cuáles puedes estudiar online."
+],
+"Muy bien. Entonces vaya alistando sus documentos desde ahora. Toque lo que va a estudiar y le digo qué necesita.": [
+"corto",
+"Muy bien. Entonces ve alistando tus documentos desde ahora. Toca lo que vas a estudiar y te digo qué necesitas."
+],
+"Muy bien. Si ese título es universitario, puede mirar los másteres. Toque el botón y le cuento.": [
+"corto",
+"Muy bien. Si ese título es universitario, puedes mirar los másteres. Toca el botón y te cuento."
+],
+"Muy bien. Si ya tiene un título, mire el máster en Liderazgo y Dirección Estratégica de Personas, sobre todo si maneja gente. Si apenas empieza, mire el grado en Administración de Empresas. ¿Busca un grado o un máster?": [
+"corto",
+"Muy bien. Si ya tienes un título, mira el máster en Liderazgo y Dirección Estratégica de Personas, sobre todo si manejas gente. Si apenas empiezas, mira el grado en Administración de Empresas. ¿Buscas un grado o un máster?"
+],
+"Muy bien. Un asesor le dice cuántos días son y cómo se organizan. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Muy bien. Un asesor te dice cuántos días son y cómo se organizan. ¿Quieres saber qué necesitas para entrar?"
+],
+"Muy bien. Un asesor le explica cómo le asignan el colegio para las prácticas.": [
+"corto",
+"Muy bien. Un asesor te explica cómo te asignan el colegio para las prácticas."
+],
+"Muy buena elección. Esta carrera le prepara para eso. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Muy buena elección. Esta carrera te prepara para eso. ¿Quieres saber qué necesitas para entrar?"
+],
+"Máster universitario en Gestión Empresarial Global: modalidad presencial, en español, del área de Empresa.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"corto",
+"Máster universitario en Gestión Empresarial Global: modalidad presencial, en español, del área de Empresa.\nPrecio, duración y fechas los confirma un asesor según tu caso. ¿Quieres que te explique cómo es la admisión?"
+],
+"Máster universitario en Periodismo Digital y de Datos: modalidad por confirmar, en español, del área de Comunicación.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"corto",
+"Máster universitario en Periodismo Digital y de Datos: modalidad por confirmar, en español, del área de Comunicación.\nPrecio, duración y fechas los confirma un asesor según tu caso. ¿Quieres que te explique cómo es la admisión?"
+],
+"Máster universitario en Protección de Datos y Seguridad: modalidad por confirmar, en español, del área de Seguridad.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"corto",
+"Máster universitario en Protección de Datos y Seguridad: modalidad por confirmar, en español, del área de Seguridad.\nPrecio, duración y fechas los confirma un asesor según tu caso. ¿Quieres que te explique cómo es la admisión?"
+],
+"Nadie le puede prometer un empleo. Lo que sí hay son prácticas y convenios con empresas. ¿En qué le gustaría trabajar?": [
+"corto",
+"Nadie te puede prometer un empleo. Lo que sí hay son prácticas y convenios con empresas. ¿En qué te gustaría trabajar?"
+],
+"Nebrija ofrece becas para estudiantes internacionales de grado y posgrado, junto con distintas instituciones. Cuál le aplica depende de su país y del programa. ¿Qué le interesa estudiar?": [
+"corto",
+"Nebrija ofrece becas para estudiantes internacionales de grado y posgrado, junto con distintas instituciones. Cuál te aplica depende de tu país y del programa. ¿Qué te interesa estudiar?"
+],
+"No lo tengo confirmado, y prefiero no adivinar. Un asesor se lo dice por escrito. ¿Qué programa le interesa?": [
+"corto",
+"No lo tengo confirmado, y prefiero no adivinar. Un asesor te lo dice por escrito. ¿Qué programa te interesa?"
+],
+"No pasa nada, el grado es en español. Aprender otro idioma le va a ayudar mucho en esta carrera, y puede empezar poco a poco.": [
+"corto",
+"No pasa nada, el grado es en español. Aprender otro idioma te va a ayudar mucho en esta carrera, y puedes empezar poco a poco."
+],
+"No pasa nada, también se puede preparar antes de tenerlo. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"No pasa nada, también te puedes preparar antes de tenerlo. ¿Quieres saber qué necesitas para entrar?"
+],
+"No pasa nada. Entonces lo primero es un grado. Toque el botón y mire cuáles puede estudiar online.": [
+"corto",
+"No pasa nada. Entonces lo primero es un grado. Toca el botón y mira cuáles puedes estudiar online."
+],
+"No pasa nada. La idea puede llegar mientras estudia. Lo importante es que le guste organizar y decidir. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"No pasa nada. La idea puede llegar mientras estudias. Lo importante es que te guste organizar y decidir. ¿Quieres saber qué necesitas para entrar?"
+],
+"No pasa nada. Lo importante es tener una carrera de educación o parecida. Un asesor le confirma si la suya sirve.": [
+"corto",
+"No pasa nada. Lo importante es tener una carrera de educación o parecida. Un asesor te confirma si la tuya sirve."
+],
+"No pasa nada. Piense qué noches o qué días le quedan libres, y con eso se organiza. ¿Busca un grado o un máster?": [
+"corto",
+"No pasa nada. Piensa qué noches o qué días te quedan libres, y con eso te organizas. ¿Buscas un grado o un máster?"
+],
+"No se preocupe, puede repasarlas antes de empezar. Y si prefiere una carrera con menos números, mire Relaciones Internacionales.": [
+"corto",
+"No te preocupes, puedes repasarlas antes de empezar. Y si prefieres una carrera con menos números, mira Relaciones Internacionales."
+],
+"No tengo ese dato confirmado y prefiero no inventarlo. Puedo contarle sobre carreras, admisión, requisitos o becas. ¿Por dónde empezamos?": [
+"corto",
+"No tengo ese dato confirmado y prefiero no inventarlo. Puedo contarte sobre carreras, admisión, requisitos o becas. ¿Por dónde empezamos?"
+],
+"Para eso lo mejor es una persona de nuestro equipo. En esta versión de prueba todavía no hay asesores conectados; cuando el servicio esté activo le conectaré aquí mismo.": [
+"corto",
+"Para eso lo mejor es una persona de nuestro equipo. En esta versión de prueba todavía no hay asesores conectados; cuando el servicio esté activo te conectaré aquí mismo."
+],
+"Por tres cosas: destaca en empleo, estudia desde su país y tiene acompañamiento. ¿Cuál de las tres le importa más?": [
+"corto",
+"Por tres cosas: destaca en empleo, estudias desde tu país y tienes acompañamiento. ¿Cuál de las tres te importa más?"
+],
+"Puede que este máster le pida otra carrera, y no quiero que pierda tiempo. Un asesor se lo confirma.": [
+"corto",
+"Puede que este máster te pida otra carrera, y no quiero que pierdas tiempo. Un asesor te lo confirma."
+],
+"Qué bien, tiene buen tiempo para estudiar. Un grado online completo pide unas veinte horas a la semana. ¿Busca un grado o un máster?": [
+"corto",
+"Qué bien, tienes buen tiempo para estudiar. Un grado online completo pide unas veinte horas a la semana. ¿Buscas un grado o un máster?"
+],
+"Qué bonito trabajo. Si su carrera es de educación o parecida, este máster puede servirle mucho. ¿Quiere saber qué necesita?": [
+"corto",
+"Qué bonito trabajo. Si tu carrera es de educación o parecida, este máster puede servirte mucho. ¿Quieres saber qué necesitas?"
+],
+"Qué bonito trabajo. Si ya tiene un título universitario, un máster le ayuda a apoyar mejor a sus niños. Toque el botón y mire cuál le sirve.": [
+"corto",
+"Qué bonito trabajo. Si ya tienes un título universitario, un máster te ayuda a apoyar mejor a tus niños. Toca el botón y mira cuál te sirve."
+],
+"Qué bonito. Esta carrera también le prepara para acompañar y proteger a las víctimas. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Qué bonito. Esta carrera también te prepara para acompañar y proteger a las víctimas. ¿Quieres saber qué necesitas para entrar?"
+],
+"Qué bonito. Mire el grado en Educación Infantil. Y si ya tiene un título, hay másteres para apoyar a niños que necesitan más ayuda. ¿Busca un grado o un máster?": [
+"corto",
+"Qué bonito. Mira el grado en Educación Infantil. Y si ya tienes un título, hay másteres para apoyar a niños que necesitan más ayuda. ¿Buscas un grado o un máster?"
+],
+"Qué bueno que me habla desde Colombia. Puede estudiar online desde allá, en español. ¿Busca un grado o un máster?": [
+"corto",
+"Qué bueno que me hablas desde Colombia. Puedes estudiar online desde allá, en español. ¿Buscas un grado o un máster?"
+],
+"Qué bueno que me habla desde Ecuador. Puede estudiar online desde allá, en español. ¿Busca un grado o un máster?": [
+"corto",
+"Qué bueno que me hablas desde Ecuador. Puedes estudiar online desde allá, en español. ¿Buscas un grado o un máster?"
+],
+"Qué bueno que me habla desde México. Puede estudiar online desde allá, en español. ¿Busca un grado o un máster?": [
+"corto",
+"Qué bueno que me hablas desde México. Puedes estudiar online desde allá, en español. ¿Buscas un grado o un máster?"
+],
+"Qué bueno que me habla desde Perú. Puede estudiar online desde allá, en español. ¿Busca un grado o un máster?": [
+"corto",
+"Qué bueno que me hablas desde Perú. Puedes estudiar online desde allá, en español. ¿Buscas un grado o un máster?"
+],
+"Qué bueno. Esta carrera le da las herramientas para volverla un negocio de verdad. ¿Quiere saber qué necesita para entrar?": [
+"corto",
+"Qué bueno. Esta carrera te da las herramientas para volverla un negocio de verdad. ¿Quieres saber qué necesitas para entrar?"
+],
+"Qué bueno. Si apenas empieza, mire el grado en Administración de Empresas. Si ya tiene un título, mire el máster en Negocios Internacionales. ¿Busca un grado o un máster?": [
+"corto",
+"Qué bueno. Si apenas empiezas, mira el grado en Administración de Empresas. Si ya tienes un título, mira el máster en Negocios Internacionales. ¿Buscas un grado o un máster?"
+],
+"Si su título es oficial, en España no tiene que convalidarlo, porque es español. Un asesor le confirma el de su programa.": [
+"corto",
+"Si tu título es oficial, en España no tienes que convalidarlo, porque es español. Un asesor te confirma el de tu programa."
+],
+"Si ya tiene un título universitario, mire los másteres. Si no, empiece por un grado. ¿Qué ha estudiado hasta hoy?": [
+"corto",
+"Si ya tienes un título universitario, mira los másteres. Si no, empieza por un grado. ¿Qué has estudiado hasta hoy?"
+],
+"Soy LINA, una asistente virtual. No soy una persona, pero puedo orientarle en todo el proceso. ¿Qué le gustaría saber?": [
+"corto",
+"Soy LINA, una asistente virtual. No soy una persona, pero puedo orientarte en todo el proceso. ¿Qué te gustaría saber?"
+],
+"Soy la asistente virtual de Nebrija, así que sí le hablo de sus programas. Pero si uno no le sirve, se lo digo. ¿Qué necesita de verdad?": [
+"corto",
+"Soy la asistente virtual de Nebrija, así que sí te hablo de sus programas. Pero si uno no te sirve, te lo digo. ¿Qué necesitas de verdad?"
+],
+"Suena interesante. Tenga en cuenta que hay clases en Madrid. Un asesor le explica cómo se organizan.": [
+"corto",
+"Suena interesante. Ten en cuenta que hay clases en Madrid. Un asesor te explica cómo se organizan."
+],
+"Le entiendo. Para estudiar sí necesita sacar un poco de tiempo cada semana, aunque sea en la noche o el fin de semana. ¿En qué momento podría?": [
+"corto",
+"Te entiendo. Para estudiar sí necesitas sacar un poco de tiempo cada semana, aunque sea en la noche o el fin de semana. ¿En qué momento podrías?"
+],
+"Le entiendo. Un asesor se lo puede dar por escrito, y así lo revisa con calma. ¿Quiere que le conecte?": [
+"corto",
+"Te entiendo. Un asesor te lo puede dar por escrito, y así lo revisas con calma. ¿Quieres que te conecte?"
+],
+"Le felicito. Si quiere vender en otros países, mire el máster en Negocios Internacionales. Para entrar necesita un título universitario. Toque el botón y le cuento.": [
+"corto",
+"Te felicito. Si quieres vender en otros países, mira el máster en Negocios Internacionales. Para entrar necesitas un título universitario. Toca el botón y te cuento."
+],
+"Tiene dos oportunidades de examen por cada materia que matricula. ¿Qué es lo que más le preocupa?": [
+"corto",
+"Tienes dos oportunidades de examen por cada materia que matriculas. ¿Qué es lo que más te preocupa?"
+],
+"Tómese su tiempo, no hay afán. Si quiere, dígame un área que le guste, como empresa, tecnología o educación, y le muestro las opciones.": [
+"corto",
+"Tómate tu tiempo, no hay afán. Si quieres, dime un área que te guste, como empresa, tecnología o educación, y te muestro las opciones."
+],
+"Un grado dura cuatro años, y un máster normalmente dura un año. Con menos materias toma más tiempo, pero es más cómodo. ¿Qué programa le interesa?": [
+"corto",
+"Un grado dura cuatro años, y un máster normalmente dura un año. Con menos materias toma más tiempo, pero es más cómodo. ¿Qué programa te interesa?"
+],
+"Un grado online completo pide unas veinte horas a la semana. Si ve menos materias a la vez, necesita menos tiempo. ¿Cuántas horas libres tiene usted?": [
+"corto",
+"Un grado online completo pide unas veinte horas a la semana. Si ves menos materias a la vez, necesitas menos tiempo. ¿Cuántas horas libres tienes tú?"
+],
+"¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. Estoy aquí para ayudarle con lo que necesite. ¿Qué le gustaría saber?": [
+"corto",
+"¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. Estoy aquí para ayudarte con lo que necesites. ¿Qué te gustaría saber?"
+],
+"¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. ¿Qué le gustaría saber?": [
+"corto",
+"¡Hola! Soy LINA, la asistente virtual de la Universidad Nebrija. ¿Qué te gustaría saber?"
+],
+"¿Qué ventaja tiene Nebrija frente a otra?": [
+"corto",
+"¿Qué ventaja tiene Nebrija frente a otra?"
+],
+"Todos estos programas son online y en español. Las clases tienen interacción en directo con el profesor y puede estudiar desde cualquier país. ¿Qué área le interesa?": [
+"dicho",
+"por qué en línea"
+],
+"El precio depende del programa y de las becas que le apliquen, así que prefiero no darle una cifra que no esté confirmada. Un asesor se la da por escrito. Nunca le pediré datos de tarjeta en este chat. ¿Le cuento qué becas hay?": [
+"dicho",
+"cuánto vale"
+],
+"Son cuatro pasos, todos online:\n1. Asesoría: habla conmigo o con un asesor sobre el programa, su acceso y las becas.\n2. Documentos y prueba: sube su documentación al Portal de Admisiones y hace la prueba de admisión online, gratuita.\n3. Reserva de plaza: si le admiten, reserva su lugar.\n4. Matrícula: recibe sus credenciales y le matricula online. El pago va siempre por un enlace seguro.\n¿Empezamos por el paso 1? Cuénteme qué quiere estudiar.": [
+"dicho",
+"cómo me inscribo"
+],
+"Creo que no le entendí bien. Dígamelo con otras palabras, o toque uno de los botones. Si prefiere, le conecto con un asesor.": [
+"dicho",
+"quiénes son ustedes"
+],
+"No tiene que tenerlo todo claro hoy. Tómese su tiempo. Si quiere, dígame un área que le guste, como empresa, tecnología o educación, y le muestro las opciones.": [
+"dicho",
+"lo voy a pensar"
+],
+"Con gusto. Aquí sigo si necesita algo más.": [
+"dicho",
+"muchas gracias"
+],
+"En Empresa tenemos:\n· Grado en Economía y Negocios Internacionales\n· Grado en Administración y Dirección de Empresas (ADE)\n· Grado en Turismo\n· Máster universitario en Gestión Empresarial Global\n· Máster universitario en Negocios Internacionales\n· Máster universitario en Liderazgo y Dirección Estratégica de Personas\n· Máster universitario en Dirección Estratégica de Destinos Turísticos Inteligentes\n¿Cuál le llama más?": [
+"dicho",
+"empresa"
+],
+"Grado en Derecho: es online, en español, del área de Sociedad.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"derecho"
+],
+"Grado en Administración y Dirección de Empresas (ADE): es online, en español, del área de Empresa.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"administración de empresas"
+],
+"Grado en Marketing: es online, en español, del área de Comunicación.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"marketing"
+],
+"Grado en Turismo: es online, en español, del área de Empresa.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"turismo"
+],
+"Grado en Criminología: es online, en español, del área de Seguridad.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"criminología"
+],
+"Lo tenemos en más de una versión:\n· Grado en Relaciones Internacionales\n· Máster universitario en Relaciones Internacionales\n¿Cuál le interesa?": [
+"dicho",
+"relaciones internacionales"
+],
+"Grado en Educación Infantil: es online, en español, del área de Educación.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"educación infantil"
+],
+"Grado en Economía y Negocios Internacionales: es online, en español, del área de Empresa.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del grado en Economía y Negocios Internacionales"
+],
+"Grado en Relaciones Internacionales: es online, en español, del área de Sociedad.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del grado en Relaciones Internacionales"
+],
+"Máster universitario en Negocios Internacionales: modalidad presencial u online, en español, del área de Empresa.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Internacionalización de Empresas"
+],
+"Máster universitario en Liderazgo y Dirección Estratégica de Personas: modalidad presencial, híbrida u online, en español, del área de Empresa.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Liderazgo y Dirección de Recursos Humanos"
+],
+"Máster universitario en Dirección Estratégica de Destinos Turísticos Inteligentes: modalidad presencial u online, en español, del área de Empresa.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Empresas y Destinos Turísticos"
+],
+"Máster universitario en Organización y Dirección de Eventos: modalidad presencial u online, en español, del área de Comunicación.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Organización y Dirección de Eventos"
+],
+"Máster universitario en Relaciones Internacionales: modalidad presencial u online, en español, del área de Sociedad.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Relaciones Internacionales"
+],
+"Máster universitario en Análisis de la Inteligencia y Ciberinteligencia: modalidad presencial, híbrida u online, en español, del área de Seguridad.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Análisis de Inteligencia y Ciberinteligencia"
+],
+"Máster universitario en Ciberdelincuencia: modalidad presencial, híbrida u online, en español, del área de Seguridad.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Ciberdelincuencia"
+],
+"Máster universitario en Prevención de Riesgos Laborales: es online, en español, del área de Seguridad.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Prevención de Riesgos Laborales y Cumplimiento Normativo"
+],
+"Máster universitario en Computación Cuántica: modalidad híbrida, en español, del área de Tecnología.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Computación Cuántica"
+],
+"Máster universitario en Diseño Industrial: modalidad híbrida, en español, del área de Tecnología.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Diseño Industrial"
+],
+"Máster universitario en Atención a la Diversidad y Necesidades Educativas Especiales: es online, en español, del área de Educación.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Atención a la Diversidad y Necesidades Educativas Especiales"
+],
+"Máster universitario en Atención Temprana: es online, en español, del área de Educación.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Atención Temprana"
+],
+"Máster universitario en Desarrollo del Lenguaje y Dificultades de la Comunicación: es online, en español, del área de Educación.\nPrecio, duración y fechas los confirma un asesor según su caso. ¿Quiere que le explique cómo es la admisión?": [
+"dicho",
+"Quiero información del máster en Desarrollo del Lenguaje y Dificultades de la Comunicación"
+],
+"Claro que sí. Desde ahora le hablo de usted. ¿En qué le puedo ayudar?": [
+"dicho",
+"trato"
+],
+"Gracias. Para Colombia hay una buena noticia. El Icetex tiene abiertas 150 becas, que cubren la mitad de la matrícula en varios másteres virtuales de Nebrija. Puede pedirla hasta el 4 de febrero de 2027. Necesita un título profesional, un promedio de 3,7 o más, y un año de experiencia. Y primero, Nebrija le tiene que admitir. Por eso conviene empezar pronto. La beca es solo para másteres. Si busca un grado, un asesor le dice qué ayudas hay. Toque el botón y le conecto.": [
+"corto",
+"Gracias. Para Colombia hay una buena noticia. El Icetex tiene abiertas 150 becas, que cubren la mitad de la matrícula en varios másteres virtuales de Nebrija. Puedes pedirla hasta el 4 de febrero de 2027. Necesitas un título profesional, un promedio de 3,7 o más, y un año de experiencia. Y primero, Nebrija te tiene que admitir. Por eso conviene empezar pronto. La beca es solo para másteres. Si buscas un grado, un asesor te dice qué ayudas hay. Toca el botón y te conecto."
+],
+"Gracias. Para Colombia ha habido varias veces becas con el Icetex, que cubren la mitad de la matrícula en másteres virtuales. Un asesor le dice si hay una abierta, y qué más hay para usted. Toque el botón y le conecto.": [
+"corto",
+"Gracias. Para Colombia ha habido varias veces becas con el Icetex, que cubren la mitad de la matrícula en másteres virtuales. Un asesor te dice si hay una abierta, y qué más hay para ti. Toca el botón y te conecto."
+]
+}
