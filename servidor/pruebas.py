@@ -16,7 +16,7 @@ class Falsa(BaseHTTPRequestHandler):
 api = ThreadingHTTPServer(('127.0.0.1', 0), Falsa); threading.Thread(target=api.serve_forever, daemon=True).start()
 os.environ.update(LINA_CASA=tempfile.mkdtemp(), LINA_API=f'http://127.0.0.1:{api.server_address[1]}', LINA_PUERTO='8799')
 import servidor as S
-S.GASTO = S.Gasto(); S.CEREBRO = S.Cerebro('clave-secreta-123')
+S.GASTO = S.Gasto(); S.LIBRETA = S.Libreta(S.CASA); S.CEREBRO = S.Cerebro('clave-secreta-123')
 casa = S.Casa(('127.0.0.1', 8799), S.Puerta); threading.Thread(target=casa.serve_forever, daemon=True).start()
 
 
@@ -58,6 +58,31 @@ class Candados(unittest.TestCase):
         for r in ['/servidor.py', '/ajustes.json', '/../servidor.py', '/%2e%2e/servidor.py', '/lina/../../servidor.py', '/clave.txt', '/saber.md', '/voz/aaaaaaaaaaaa/0.wav']: s.assertEqual(pide(ruta=r)[0], 404, r)
     def test_clave_no_sale(s):
         c, b = pide(ruta='/'); s.assertEqual(c, 200); s.assertNotIn(b'clave-secreta', b); s.assertIn(b'LINA_SERVIDOR=', b)
+    def prospecto(s, **k): return json.loads(pide({'nombre': 'Ana Prueba', 'pais': 'Colombia', 'programa': 'Grado en Marketing', 'contacto': '300 123 4567', 'permiso': True, 'nebrija': False, **k}, '/api/prospecto')[1])
+    def test_prospectos(s):
+        n = len(S.LIBRETA.prospectos())
+        for k in [{'permiso': False}, {'nombre': ''}, {'contacto': 'xx'}, {'contacto': ''}, {'permiso': 'true'}]: s.assertIn('error', s.prospecto(**k), k)
+        s.assertEqual(len(S.LIBRETA.prospectos()), n); s.assertIn('Listo, Ana', s.prospecto()['texto']); p = S.LIBRETA.prospectos()[0]
+        s.assertIn('1581', p['permiso']); s.assertEqual(p['permiso_nebrija'], ''); s.assertEqual(p['prueba'], 1)
+        s.assertIn('no autorizó', json.loads(pide({'id': p['id'], 'estado': 'Enviado a Nebrija'}, '/panel/cambiar')[1])['error'])
+        s.prospecto(nombre='=HYPERLINK("x")', nebrija=True); q = S.LIBRETA.prospectos()[0]; s.assertEqual(json.loads(pide({'id': q['id'], 'estado': 'Enviado a Nebrija', 'nota': 'ok'}, '/panel/cambiar')[1]), {'ok': True})
+        s.assertIn("'=HYPERLINK", pide(ruta='/panel/prospectos.csv')[1].decode()); pide({'id': p['id']}, '/panel/borrar'); s.assertNotIn(p['id'], [x['id'] for x in S.LIBRETA.prospectos()])
+        import sqlite3
+        for f in (S.CASA / 'copias-libreta').glob('*.db'): s.assertEqual(sqlite3.connect(f).execute('select count(*) from prospectos where id=?', (p['id'],)).fetchone()[0], 0)
+    def test_panel_cerrado(s):
+        s.assertEqual(pide(ruta='/panel/datos', Host='malo.com')[0], 403); s.assertEqual(pide({'id': 1}, '/panel/borrar', Origin='https://otra.com')[0], 403); s.assertEqual(pide(ruta='/libreta.db')[0], 404); s.assertEqual(pide(ruta='/datos.py')[0], 404)
+    def test_memoria(s):
+        q = '¿Puedo estudiar si trabajo de noche?'; n = len(VISTO); di(q, ia='Claro que puedes. ¿Qué te gusta?'); s.assertEqual(len(VISTO), n + 1); r = next(x for x in S.LIBRETA.respuestas() if x['pregunta'] == q); s.assertEqual(r['estado'], 'Por revisar')
+        di(q); s.assertEqual(len(VISTO), n + 2)  # sin aprobar, no se usa
+        pide({'id': r['id'], 'respuesta': 'Sí puedes, a tu ritmo.', 'aprobar': True}, '/panel/revisar'); s.assertEqual(di('hola Lina, si trabajo de noche puedo estudiar')['texto'], 'Sí puedes, a tu ritmo.'); s.assertEqual(len(VISTO), n + 2)
+        s.assertNotEqual(di('¿No puedo estudiar si trabajo de noche?', ia='Hablemos.')['texto'], 'Sí puedes, a tu ritmo.')
+        for x in ['me llamo Pedro y quiero estudiar derecho', 'mi celular es 3001234567 llámame hoy', 'escríbeme a a@b.co por favor pronto']: di(x); s.assertFalse(any(z['pregunta'] == x for z in S.LIBRETA.respuestas()), x)
+    def test_memoria_sin_saldo(s):
+        k = S.CEREBRO; S.CEREBRO = None
+        try:
+            q = '¿Hay parqueadero para bicicletas grandes?'; s.assertEqual(di(q), {'error': 'sin_clave'}); r = next(x for x in S.LIBRETA.respuestas() if x['pregunta'] == q); s.assertEqual(r['respuesta'], '')
+            pide({'id': r['id'], 'respuesta': 'Un asesor te lo confirma.', 'aprobar': True}, '/panel/revisar'); s.assertEqual(di(q)['texto'], 'Un asesor te lo confirma.')
+        finally: S.CEREBRO = k
     def test_motivo(s):
         import io
         E = lambda c, m: urllib.error.HTTPError('', c, '', {}, io.BytesIO(json.dumps({'error': {'message': m}}).encode()))

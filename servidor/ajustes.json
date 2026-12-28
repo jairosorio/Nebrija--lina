@@ -1,8 +1,14 @@
 {
+  "responsable": "Jairo Osorio",
+  "correo_datos": "",
+  "modo_prueba": true,
   "modelo": "claude-haiku-5-5",
   "esfuerzo": "low",
-  "precio_por_millon": { "entrada": 0.10, "salida": 0.50 },
-  "tope_dia_usd": 0.50,
+  "precio_por_millon": {
+    "entrada": 0.1,
+    "salida": 0.5
+  },
+  "tope_dia_usd": 0.5,
   "tope_mes_usd": 5,
   "preguntas_por_minuto": 12,
   "puerto": 8787

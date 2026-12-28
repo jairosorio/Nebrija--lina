@@ -27,6 +27,11 @@ Toca el botón rojo y habla. Las bolitas muestran si le llega tu voz.
 Escucha con tu propio computador, así que tu voz no sale de ahí.
 La primera vez baja el oído, unos 375 megas.
 
+LA LIBRETA
+Entra a localhost:8787/panel. Ahí están los prospectos y las preguntas nuevas.
+Todo queda en tu computador, en la carpeta .lina, con copia de cada día.
+Por ahora está en modo de prueba: usa datos inventados.
+
 QUÉ SABE
 Todo sale de saber.md. Si cambias ese archivo, cambia lo que LINA sabe.
 

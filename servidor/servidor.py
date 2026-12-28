@@ -6,6 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from datos import ESTADOS, Libreta
+
 AQUI = Path(__file__).resolve().parent
 CASA = Path(os.environ.get('LINA_CASA') or Path.home() / '.lina')
 API = os.environ.get('LINA_API', 'https://api.anthropic.com')
@@ -106,7 +108,7 @@ def motivo(e):
     return {401: 'la clave no sirve.', 403: 'la clave no tiene permiso.', 429: 'demasiadas preguntas seguidas. Espera un minuto.', 500: 'el servicio está fallando. Intenta más tarde.', 529: 'el servicio está muy ocupado. Intenta más tarde.'}.get(e.code, 'motivo desconocido.') + f' (Código {e.code}: {m[:300]})'
 
 
-AUDIO = OrderedDict(); OBRA = ThreadPoolExecutor(1); TURNOS = deque(); LLAVE = threading.Lock(); VOZ = OIDO = CEREBRO = GASTO = None
+AUDIO = OrderedDict(); OBRA = ThreadPoolExecutor(1); TURNOS = deque(); LLAVE = threading.Lock(); VOZ = OIDO = CEREBRO = GASTO = LIBRETA = None
 
 
 def grabar(texto):
@@ -130,19 +132,57 @@ def contestar(d):
         else: charla.append({'role': q, 'content': t})
     if not charla or charla[-1]['role'] != 'user': raise ValueError
     if riesgo(charla[-1]['content']): return {'texto': AYUDA, 'audio': [], 'riesgo': True}
-    if not CEREBRO: return {'error': 'sin_clave'}
-    if not GASTO.puede(): return {'error': 'tope'}
+    usted = d.get('trato') == 'usted'; dicho = charla[-1]['content']; suelta = len(charla) == 1 or (len(dicho.split()) >= 4 and not re.match(r'(y|o|pero|entonces|eso|esa|ese|si|no)\b', norma(dicho)) and not re.search(r'\b(es[eao]s?|est[eao]s?|ell[ao]s?|alla|ahi|tambien|mejor|dijiste)\b', norma(dicho)))
+    if suelta:
+        t = LIBRETA.guardada(dicho, usted)
+        if t: print('  Contesté con una respuesta aprobada. Gratis.'); return {'texto': t, 'audio': grabar(t)}
+    if not CEREBRO or not GASTO.puede():
+        if suelta: LIBRETA.apuntar(dicho, usted, '')
+        return {'error': 'tope' if CEREBRO else 'sin_clave'}
     a = time.time()
     with LLAVE:
         while TURNOS and TURNOS[0] < a - 60: TURNOS.popleft()
         if len(TURNOS) >= AJ['preguntas_por_minuto']: return {'error': 'despacio'}
         TURNOS.append(a)
-    t = revisar(CEREBRO.pensar(charla, d.get('trato') == 'usted'), ' '.join(m['content'] for m in charla if m['role'] == 'user'))
+    try: pensado = CEREBRO.pensar(charla, usted)
+    except Exception:
+        if suelta: LIBRETA.apuntar(dicho, usted, '')
+        raise
+    t = revisar(pensado, ' '.join(m['content'] for m in charla if m['role'] == 'user'))
+    if suelta: LIBRETA.apuntar(dicho, usted, '' if t == SEGURA else t)
     dia, mes = GASTO.total(); print(f'  Respondí en {time.time() - a:.1f} s. Gasto de hoy: {dia:.4f} dólares. Del mes: {mes:.3f}.')
     return {'texto': t, 'audio': grabar(t)}
 
 
+def permisos():
+    q = AJ['responsable']; r = AJ['correo_datos'] or 'este mismo medio'
+    return {'prueba': AJ['modo_prueba'], 'permiso': f'Soy mayor de 18 años y autorizo a {q} a guardar mis datos y contactarme para informarme sobre programas de estudio (Ley 1581 de 2012). Puedo conocer, corregir o borrar mis datos, y retirar este permiso, escribiendo a {r}.', 'nebrija': 'También autorizo que envíen mis datos a la Universidad Nebrija, en España, para que me contacte. (Opcional)'}
+
+
+def anotar(d):
+    """Un prospecto nuevo. Sin permiso no se guarda nada."""
+    p = {k: re.sub(r'\s+', ' ', d[k]).strip() if isinstance(d.get(k), str) else '' for k in ('nombre', 'pais', 'programa', 'contacto')}
+    if d.get('permiso') is not True: return {'error': 'Sin tu permiso no podemos guardar tus datos.'}
+    if not (1 < len(p['nombre']) <= 80 and p['pais'] and len(p['pais']) <= 40 and p['programa'] and len(p['programa']) <= 160): return {'error': 'Falta algún dato.'}
+    if not (re.fullmatch(r'[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}', p['contacto']) or re.fullmatch(r'\+?[\d ().-]{7,25}', p['contacto'])) or len(p['contacto']) > 120 or tarjeta(p['contacto']) != p['contacto'] and '@' in p['contacto']: return {'error': 'Revisa el correo o el número de WhatsApp.'}
+    p['nebrija'] = d.get('nebrija') is True; q = permisos(); LIBRETA.anotar(p, q['permiso'], q['nebrija'], AJ['modo_prueba']); print('  Llegó un prospecto nuevo. Míralo en la libreta.')
+    t = f"Listo, {p['nombre'].split()[0]}. Ya guardé tus datos, y una persona te va a contactar. ¿Quieres preguntarme algo más?"; return {'texto': t, 'audio': grabar(t)}
+
+
+def panel(a, d):
+    i = d.get('id')
+    if not isinstance(i, int): raise ValueError
+    e = ''
+    if a == 'cambiar': e = LIBRETA.cambiar(i, str(d.get('estado')), str(d.get('nota') or ''))
+    elif a == 'borrar': LIBRETA.borrar(i)
+    elif a == 'olvidar': LIBRETA.olvidar(i)
+    elif a == 'revisar': e = LIBRETA.revisar(i, str(d.get('respuesta') or ''), d.get('aprobar') is True)
+    else: raise ValueError
+    return {'error': e} if e else {'ok': True}
+
+
 PERMITIDO = re.compile(r'(lina/)?([\w-]+/)?[\w-]+\.(mp4|webp|png|js|webmanifest)')
+RUTAS = {'/api/lina': contestar, '/api/prospecto': anotar, **{'/panel/' + a: (lambda d, a=a: panel(a, d)) for a in ('cambiar', 'borrar', 'olvidar', 'revisar')}}
 NOMBRES = {f'localhost:{PUERTO}', f'127.0.0.1:{PUERTO}'}
 
 
@@ -163,8 +203,8 @@ class Puerta(BaseHTTPRequestHandler):
         if not s.conocido(): return
         n = int(s.headers.get('Content-Length') or 0) if (s.headers.get('Content-Length') or '0').isdigit() else 0
         if s.path == '/api/oir': return s.oir(n)
-        if s.path != '/api/lina' or s.headers.get('Origin') not in {'http://' + x for x in NOMBRES} or 'application/json' not in (s.headers.get('Content-Type') or '') or not 0 < n < 20000: s.close_connection = True; return s.js(403, {'error': 'no'})
-        try: r = contestar(json.loads(s.rfile.read(n)))
+        if s.path not in RUTAS or s.headers.get('Origin') not in {'http://' + x for x in NOMBRES} or 'application/json' not in (s.headers.get('Content-Type') or '') or not 0 < n < 20000: s.close_connection = True; return s.js(403, {'error': 'no'})
+        try: d = json.loads(s.rfile.read(n)); r = RUTAS[s.path](d if isinstance(d, dict) else {})
         except (ValueError, UnicodeDecodeError): return s.js(400, {'error': 'mal'})
         except urllib.error.HTTPError as e:
             print('  La inteligencia artificial no contestó: ' + motivo(e)); return s.js(502, {'error': 'ia'})
@@ -181,7 +221,10 @@ class Puerta(BaseHTTPRequestHandler):
         if not s.conocido(): return
         p = s.path.split('?')[0].lstrip('/')
         if p in ('', 'app.html'):
-            h = APP.read_text('utf-8').replace('<head>', "<head><script>window.LINA_SERVIDOR='/api/lina';window.LINA_OIDO=" + ('true' if OIDO else 'false') + '</script>', 1); return s.manda(200, h.encode(), 'text/html; charset=utf-8')
+            h = APP.read_text('utf-8').replace('<head>', "<head><script>window.LINA_SERVIDOR='/api/lina';window.LINA_OIDO=" + ('true' if OIDO else 'false') + ';window.LINA_PERMISOS=' + json.dumps(permisos()).replace('<', '\\u003c') + '</script>', 1); return s.manda(200, h.encode(), 'text/html; charset=utf-8')
+        if p == 'panel': return s.manda(200, (AQUI / 'panel.html').read_bytes(), 'text/html; charset=utf-8')
+        if p == 'panel/datos': return s.js(200, {'prueba': AJ['modo_prueba'], 'estados': ESTADOS, 'prospectos': LIBRETA.prospectos(), 'respuestas': LIBRETA.respuestas()})
+        if p == 'panel/prospectos.csv': return s.manda(200, LIBRETA.tabla().encode(), 'text/csv; charset=utf-8', {'Content-Disposition': 'attachment; filename="prospectos-lina.csv"', 'Cache-Control': 'no-store'})
         m = re.fullmatch(r'voz/([\w-]{12})/(\d{1,2})\.wav', p)
         if m:
             L = AUDIO.get(m[1]) or []
@@ -224,8 +267,8 @@ class Casa(ThreadingHTTPServer):
 
 
 def main():
-    global VOZ, OIDO, CEREBRO, GASTO
-    CASA.mkdir(parents=True, exist_ok=True); GASTO = Gasto(); print('LINA en casa\n')
+    global VOZ, OIDO, CEREBRO, GASTO, LIBRETA
+    CASA.mkdir(parents=True, exist_ok=True); GASTO = Gasto(); LIBRETA = Libreta(CASA); print('LINA en casa\n')
     k = pedir_clave()
     if k:
         CEREBRO = Cerebro(k)
@@ -248,7 +291,7 @@ def main():
     except Exception as e: print('El oído no abrió, así que LINA escucha con Chrome. Motivo:', repr(e)[:200])
     try: s = Casa(('127.0.0.1', PUERTO), Puerta)
     except OSError: print(f'Ya hay una LINA abierta. Entra a http://localhost:{PUERTO}'); return
-    u = f'http://localhost:{PUERTO}'; print(f'\nLista. LINA está en {u}\nPara apagarla, cierra esta ventana.\n')
+    u = f'http://localhost:{PUERTO}'; print(f'\nLista. LINA está en {u}\nLa libreta de prospectos está en {u}/panel\nPara apagarla, cierra esta ventana.\n')
     if not os.environ.get('LINA_SIN_VENTANA'): webbrowser.open(u)
     try: s.serve_forever()
     except KeyboardInterrupt: pass

@@ -1532,7 +1532,35 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  const perfil = { nombre: '', programa: '', paso: 0 };
  const PAISES = LINA.admision.cotizacion.paises;
  const TRIAL = 'Versión de prueba: estos datos no se envían ni se guardan en ningún lugar. Se borran al cerrar o recargar la página.';
+ /* LINA en casa: el formulario guarda de verdad, en la libreta de este computador (carpeta servidor/) */
+ const renderRegistro = () => {
+  const Q = window.LINA_PERMISOS;
+  shBody.innerHTML = `${Q.prueba ? '<p class="trial">Estamos en prueba: usa datos inventados. Quedan guardados solo en este computador.</p>' : ''}
+  <form id="cot" novalidate>
+   <label class="fld"><span>Nombre</span><input id="cNombre" autocomplete="given-name" maxlength="80" value="${esc(perfil.nombre)}"></label>
+   <label class="fld"><span>País</span><select id="cPais"><option value="">Elige tu país</option>${PAISES.map(x => `<option>${x}</option>`).join('')}</select></label>
+   <label class="fld"><span>Programa</span><select id="cProg"><option value="">Elige un programa</option><option>Todavía no sé</option>${P.map(x => `<option ${perfil.programa === kind(x[0]) + ' en ' + x[1] ? 'selected' : ''}>${esc(kind(x[0]) + ' en ' + x[1])}</option>`).join('')}</select></label>
+   <label class="fld"><span>Correo o WhatsApp</span><input id="cCont" maxlength="120" autocomplete="off"></label>
+   <label class="consent"><input type="checkbox" id="cOk"><span>${esc(Q.permiso)}</span></label>
+   <label class="consent"><input type="checkbox" id="cNeb"><span>${esc(Q.nebrija)}</span></label><em class="err" id="eOk" role="alert"></em>
+   <div class="rowB"><button class="btnL" type="submit">Enviar mis datos</button></div>
+  </form>`;
+  $('cot').addEventListener('input', () => { $('eOk').textContent = ''; });
+  $('cot').addEventListener('submit', async e => {
+   e.preventDefault(); const b = e.target.querySelector('button'), er = $('eOk');
+   const v = { nombre: $('cNombre').value.trim(), pais: $('cPais').value, programa: $('cProg').value, contacto: $('cCont').value.trim(), permiso: $('cOk').checked, nebrija: $('cNeb').checked };
+   const falta = !v.nombre ? ['cNombre', 'Escribe tu nombre.'] : !v.pais ? ['cPais', 'Elige tu país.'] : !v.programa ? ['cProg', 'Elige el programa.'] : !v.contacto ? ['cCont', 'Escribe tu correo o tu WhatsApp.'] : !v.permiso ? ['cOk', 'Necesitamos tu permiso para guardar tus datos.'] : null;
+   if (falta) { er.textContent = T(falta[1]); $(falta[0]).focus(); return; }
+   b.disabled = true; er.textContent = '';
+   let d = null; try { d = await (await fetch('/api/prospecto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(v) })).json(); } catch (x) {}
+   if (!d || !d.texto) { b.disabled = false; er.textContent = (d && d.error && d.error.length > 6 && T(d.error)) || 'No se pudo guardar. Inténtalo otra vez.'; return; }
+   perfil.nombre = v.nombre; perfil.programa = v.programa === 'Todavía no sé' ? '' : v.programa; perfil.paso = Math.max(perfil.paso, 1);
+   if (d.audio && d.audio.length) audioS.guarda(d.texto, d.audio);
+   closeSheet(); setTimeout(() => lina(d.texto, 'gracias'), 420);
+  });
+ };
  const renderCotiz = () => {
+  if (SERV && window.LINA_PERMISOS) { renderRegistro(); return; }
   shBody.innerHTML = `<p class="trial">${TRIAL}</p>
   <form id="cot" novalidate>
    <label class="fld"><span>Nombre</span><input id="cNombre" autocomplete="given-name" value="${esc(perfil.nombre)}"><em class="err" id="eNombre"></em></label>
