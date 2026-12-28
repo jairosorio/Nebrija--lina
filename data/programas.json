@@ -3,7 +3,8 @@
     "fuente": "Selección de programas online publicados por la Universidad Nebrija, tomada de los prototipos de LINA (web y app).",
     "estado": "Por validar con el catálogo oficial. Los campos en null los confirma un asesor; LINA no los inventa.",
     "actualizado": "2026-12-04",
-    "revision_web": "2026-12-24: enlaces y modalidad tomados de nebrija.com. modalidad_web y nombre_web en null: sin diferencia o sin página encontrada."
+    "revision_web": "2026-12-24: enlaces y modalidad tomados de nebrija.com. modalidad_web y nombre_web en null: sin diferencia o sin página encontrada.",
+    "en_pausa": "2026-12-27: M-08 y M-12 están en data/programas-en-pausa.json hasta que la universidad confirme que se ofrecen."
   },
   "areas": [
     "Comunicación",
@@ -236,23 +237,6 @@
       "nombre_web": null
     },
     {
-      "ref": "M-08",
-      "tipo": "master",
-      "titulo": "Máster universitario",
-      "nombre": "Periodismo Digital y de Datos",
-      "area": "Comunicación",
-      "modalidad": "Online",
-      "idioma": "Español",
-      "precio": null,
-      "duracion": null,
-      "creditos_ects": null,
-      "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar",
-      "modalidad_web": null,
-      "nombre_web": null
-    },
-    {
       "ref": "M-09",
       "tipo": "master",
       "titulo": "Máster universitario",
@@ -301,23 +285,6 @@
       "url_oficial": "https://www.nebrija.com/programas-postgrado/master/ciberdelincuencia/",
       "estado": "por_validar",
       "modalidad_web": "Presencial, híbrida u online",
-      "nombre_web": null
-    },
-    {
-      "ref": "M-12",
-      "tipo": "master",
-      "titulo": "Máster universitario",
-      "nombre": "Protección de Datos y Seguridad",
-      "area": "Seguridad",
-      "modalidad": "Online",
-      "idioma": "Español",
-      "precio": null,
-      "duracion": null,
-      "creditos_ects": null,
-      "proximo_inicio": null,
-      "url_oficial": null,
-      "estado": "por_validar",
-      "modalidad_web": null,
       "nombre_web": null
     },
     {

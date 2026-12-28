@@ -12,7 +12,7 @@ const LINA = crearLina({ programas: leer('programas.json'), admision: leer('admi
 // El prototipo tenía 18 programas. Los grados G-03 a G-08 se agregaron el 24 de diciembre de 2026: para comparar, se quitan.
 const NUEVOS = ['G-03', 'G-04', 'G-05', 'G-06', 'G-07', 'G-08'];
 const cat = leer('programas.json');
-const LINA18 = crearLina({ programas: { ...cat, programas: cat.programas.filter(p => !NUEVOS.includes(p.ref)).map(p => ({ ...p, nombre_web: null })) }, admision: leer('admision.json'), intenciones: leer('intenciones.json') });
+const LINA18 = crearLina({ programas: { ...cat, programas: [...cat.programas, ...leer('programas-en-pausa.json').programas].sort((a, b) => a.ref.localeCompare(b.ref)).filter(p => !NUEVOS.includes(p.ref)).map(p => ({ ...p, nombre_web: null })) }, admision: leer('admision.json'), intenciones: leer('intenciones.json') });
 const gesto = g => (g === 'programa' ? 'hablando' : g);
 
 const PREGUNTAS = [
@@ -58,6 +58,13 @@ test('corrige los errores del prototipo', () => {
 test('mismos programas y pasos', () => {
   assert.deepStrictEqual(LINA18.P, ref.P);
   assert.deepStrictEqual(LINA.STEPS, ref.STEPS);
+});
+
+test('los programas en pausa no salen en el directorio', () => {
+  for (const p of leer('programas-en-pausa.json').programas) {
+    assert.ok(!cat.programas.some(x => x.ref === p.ref), p.nombre);
+    assert.ok(!LINA.responder('Quiero información del máster en ' + p.nombre).programas.some(x => x[1] === p.nombre), p.nombre);
+  }
 });
 
 test('cada programa responde con su ficha', () => {

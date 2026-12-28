@@ -1,0 +1,42 @@
+{
+  "_meta": {
+    "que_es": "Programas retirados del directorio a pedido de Jairo (2026-12-27) hasta que la universidad confirme que se ofrecen. Para que vuelvan, se pasan a data/programas.json y se ejecuta npm run build.",
+    "por_que": "No están en la lista de precios 2027-2028 de nebrija.com. La página de Periodismo da error 404; la de Protección de Datos lleva a Seguridad y Defensa."
+  },
+  "programas": [
+    {
+      "ref": "M-08",
+      "tipo": "master",
+      "titulo": "Máster universitario",
+      "nombre": "Periodismo Digital y de Datos",
+      "area": "Comunicación",
+      "modalidad": "Online",
+      "idioma": "Español",
+      "precio": null,
+      "duracion": null,
+      "creditos_ects": null,
+      "proximo_inicio": null,
+      "url_oficial": null,
+      "estado": "por_validar",
+      "modalidad_web": null,
+      "nombre_web": null
+    },
+    {
+      "ref": "M-12",
+      "tipo": "master",
+      "titulo": "Máster universitario",
+      "nombre": "Protección de Datos y Seguridad",
+      "area": "Seguridad",
+      "modalidad": "Online",
+      "idioma": "Español",
+      "precio": null,
+      "duracion": null,
+      "creditos_ects": null,
+      "proximo_inicio": null,
+      "url_oficial": null,
+      "estado": "por_validar",
+      "modalidad_web": null,
+      "nombre_web": null
+    }
+  ]
+}

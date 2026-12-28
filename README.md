@@ -4,7 +4,7 @@ LINA, asistente virtual de la Universidad Nebrija. El proyecto viene de Claude C
 
 ## Contenido
 - [`docs/argumentario.md`](docs/argumentario.md): quién es LINA, cómo habla, reglas, respuestas por tema, objeciones y pendientes.
-- [`data/programas.json`](data/programas.json): base de datos de programas online (24: 8 grados y 16 másteres).
+- [`data/programas.json`](data/programas.json): base de datos de programas online (22: 8 grados y 14 másteres). Periodismo Digital y Protección de Datos están en pausa, en [`data/programas-en-pausa.json`](data/programas-en-pausa.json), hasta que la universidad los confirme.
 - [`data/admision.json`](data/admision.json): pasos de admisión, requisitos, becas, cotización y sedes.
 - [`data/intenciones.json`](data/intenciones.json): las respuestas de LINA por tema, en orden.
 - [`src/lina.js`](src/lina.js): el cerebro de LINA. Lee los tres archivos de datos; no lleva datos dentro.
