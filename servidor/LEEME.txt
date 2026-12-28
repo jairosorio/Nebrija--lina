@@ -1,0 +1,30 @@
+﻿LINA EN CASA (versión básica de prueba)
+
+PARA ABRIRLA
+1. Descomprime la carpeta completa. No la abras desde el .zip.
+2. Doble clic en INICIAR.bat (en Mac, INICIAR-Mac.command).
+   Si Windows avisa, toca "Más información" y "Ejecutar de todas formas".
+3. La primera vez baja lo necesario. Puede tardar varios minutos.
+4. Pega la clave cuando la pida. Al pegarla no se ve nada; es normal.
+5. Se abre Chrome con LINA. Tócala y háblale.
+Para apagarla, cierra la ventana negra.
+
+LA CLAVE
+Se saca en platform.claude.com, con una cuenta tuya y un poco de saldo.
+Es distinta del plan de Claude que usas para conversar.
+No se la mandes a nadie, ni por un chat. Se guarda solo en tu computador,
+en la carpeta .lina de tu usuario.
+
+QUÉ HACE
+- Lo que ya está grabado sale en video, como siempre.
+- Lo demás lo piensa la inteligencia artificial y lo dice con la voz 3.
+- Solo la puedes abrir tú, en este computador.
+- Se detiene si gasta 0,50 dólares en un día o 5 en un mes.
+  Eso se cambia en ajustes.json.
+
+QUÉ SABE
+Todo sale de saber.md. Si cambias ese archivo, cambia lo que LINA sabe.
+
+IMPORTANTE
+Es una prueba. Lo que se escribe o se dice en las preguntas abiertas va a la
+inteligencia artificial de Anthropic. No uses datos de personas reales.

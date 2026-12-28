@@ -808,8 +808,22 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   soundBtn.addEventListener('click', () => { A.muted = !voiceOn; });
   return { callar, decir: x => { callar(); activo = x; A.src = 'lina/u/' + clave(x) + '.mp4'; A.muted = false; A.defaultPlaybackRate = A.playbackRate = prefs.rate || 1; clearTimeout(t); t = setTimeout(falla, 12000); const p = A.play(); if (p && p.catch) p.catch(e => { if (activo === x && !(e && e.name === 'AbortError') && !A.error) falla(); }); } };
  })();
+ /* LINA en el momento (carpeta servidor/): inteligencia artificial y voz propia. Solo se enciende si la página la abre ese servidor. */
+ const SERV = typeof window.LINA_SERVIDOR === 'string' ? window.LINA_SERVIDOR : '';
+ const audioS = (() => {
+  const A = new Audio(); let activo = '', L = [], i = 0, t = null; const M = new Map();
+  const callar = () => { if (!activo) return false; activo = ''; clearTimeout(t); try { A.pause(); } catch (e) {} arch.classList.remove('talk'); return true; };
+  const falla = () => { const x = activo; if (callar()) speak(x, true); };
+  const pon = () => { clearTimeout(t); t = setTimeout(falla, 30000); A.src = L[i]; A.defaultPlaybackRate = A.playbackRate = prefs.rate || 1; const x = activo, p = A.play(); if (p && p.catch) p.catch(e => { if (activo === x && !(e && e.name === 'AbortError') && !A.error) falla(); }); };
+  A.addEventListener('playing', () => { if (!activo) return; clearTimeout(t); arch.classList.add('talk'); });
+  A.addEventListener('ended', () => { if (!activo) return; if (++i < L.length) pon(); else if (callar()) endTalk(); });
+  A.addEventListener('error', () => { if (activo) falla(); });
+  soundBtn.addEventListener('click', () => { A.muted = !voiceOn; });
+  return { callar, tiene: x => M.has(x), guarda: (x, l) => { M.set(x, l); if (M.size > 20) M.delete(M.keys().next().value); }, decir: x => { callar(); activo = x; L = M.get(x); i = 0; A.muted = false; pon(); } };
+ })();
  const speak = (t, celular) => {
   resp.parar();
+  if (voiceOn && !celular && audioS.tiene(t)) { try { speechSynthesis.cancel(); } catch (e) {} audioS.decir(t); return; }
   if (voiceOn && !celular && prefs.trato === 'usted' && VOZU.has(clave(t))) { try { speechSynthesis.cancel(); } catch (e) {} audioU.decir(t); return; }
   if (voiceOn && !celular && VOZ.has(clave(t))) { resp.decir('v:' + clave(t), null, t); return; } /* respuesta corta con la voz y la boca de LINA */
   arch.classList.add('talk');
@@ -1292,7 +1306,7 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
  };
  const resp = (() => {
   const v = $('bResp'); let activo = null, t = null, alFin = null, dicho = '', otra = false;
-  const parar = () => { audioU.callar(); if (!activo) return false; activo = null; alFin = null; clearTimeout(t); try { v.pause(); } catch (e) {} v.classList.remove('on'); arch.classList.remove('resp'); return true; };
+  const parar = () => { audioU.callar(); audioS.callar(); if (!activo) return false; activo = null; alFin = null; clearTimeout(t); try { v.pause(); } catch (e) {} v.classList.remove('on'); arch.classList.remove('resp'); return true; };
   const falla = () => { const c = activo, f = alFin, x = dicho; if (!parar()) return; speak(x || CLIPS[c], true); if (f) f(); };
   /* Con internet lento LINA avisa y espera el video hasta 20 s antes de contestar con la voz del celular */
   const espera = () => { if (!activo) return; toast('Un momento, se está cargando la respuesta de LINA…'); t = setTimeout(falla, 15000); };
@@ -1397,6 +1411,15 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
   if (/^(y )?como empiezo$/.test(q)) return '¿Cuál es el siguiente paso?';
   return x;
  };
+ /* Le pregunta al servidor. Si no contesta, LINA sigue como siempre. */
+ let trasIA = false;
+ const pensar = async () => {
+  const k = new AbortController(), t = setTimeout(() => k.abort(), 28000);
+  try {
+   const z = await fetch(SERV, { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: k.signal, body: JSON.stringify({ trato: prefs.trato, mensajes: H.slice(-10).map(m => ({ quien: m.who, texto: m.text })) }) });
+   const d = await z.json(); return z.ok && d.texto ? d : null;
+  } catch (e) { return null; } finally { clearTimeout(t); }
+ };
  const ask = dicho => {
   dicho = dicho.trim(); if (!dicho || busy) return;
   if (pideRepetir(dicho) && !(pideHoras() && horas(dicho))) { clearTimeout(idleT); $('again').click(); return; }
@@ -1412,11 +1435,24 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
    const riesgo = enRiesgo(text), duda = !riesgo && !guia(text) && enDuda(text);
    const m1 = LINA.responder(text), mod = m1.programas.length === 1 && (datos(m1.programas[0]).modalidad_web || 'por confirmar');
    const c = clipPara(text), r0 = riesgo ? T(AYUDA) : duda ? (prefs.trato === 'usted' ? DUDA_USTED : DUDA_OTRA) : respuestaCorta(text) && !c ? T(respuestaCorta(text)) : T(mod && mod !== 'Online' ? brain(text).replace('es online,', 'modalidad ' + mod.toLowerCase() + ',') : brain(text)), nada = !c && !riesgo && !duda && !respuestaCorta(text) && m1.tema === LINA.DATA.intenciones.por_defecto.id, r = c ? CLIPS[c] : nada && perdidas ? T(PERDIDO) : r0, g0 = guia(text); last = r;
+   const resto = () => {
+   last = r; trasIA = false;
    if (duda) dudas++;
    esperaReq = !c && !riesgo && !duda && pideReq(text); botNeg = nada ? { b: perdidas ? [['Hablar con un asesor', 'Quiero hablar con un asesor'], ...TEMAS] : TEMAS } : !c && !riesgo && !duda ? g0 : null; perdidas = nada ? perdidas + 1 : 0; ultimoClip = c;
    H.push({ who: 'l', text: r, card: riesgo || duda ? '' : cardsFor(text, r0) }); if (mode === 'chat') renderChat();
    setState(riesgo || duda ? 'aclara' : stateFor(text, r)); soloPregunta(!riesgo, c); show(say, r); botonPerfil(riesgo ? '' : duda ? 'programas' : c, riesgo || duda ? null : m1); busy = false;
    if (c) resp.decir(c, c === 'asesor' ? pedirDatos : null); else speak(r);
+   };
+   /* Con servidor, la IA contesta lo que no está preparado, lo que sigue a una respuesta suya y las preguntas largas. Los pasos fijos (asesor, ayuda) no cambian. */
+   const largo = dicho.split(/\s+/).length > 9;
+   if (!SERV || riesgo || c === 'asesor' || !(nada || largo || (trasIA && !c))) { resto(); return; }
+   pensar().then(d => {
+    if (!d) { resto(); return; }
+    const x = d.texto; last = x; trasIA = true; esperaReq = false; botNeg = /¿[^?]*(asesor|conect)[^?]*\?$/i.test(x) ? { b: [['Hablar con un asesor', 'Quiero hablar con un asesor']] } : null; perdidas = 0; ultimoClip = '';
+    if (d.audio && d.audio.length) audioS.guarda(x, d.audio);
+    H.push({ who: 'l', text: x }); if (mode === 'chat') renderChat();
+    setState(d.riesgo ? 'aclara' : 'hablando'); soloPregunta(!d.riesgo); show(say, x); botonPerfil(''); busy = false; speak(x);
+   });
   }, 900);
  };
 

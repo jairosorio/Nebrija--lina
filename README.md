@@ -14,6 +14,8 @@ LINA, asistente virtual de la Universidad Nebrija. El proyecto viene de Claude C
 - [`src/parpadeo.js`](src/parpadeo.js): el parpadeo de LINA (usa las imágenes `lina/lids-*.png` de los prototipos).
 - [`paginas/`](paginas): las tres páginas (web, app y app en celular), listas para publicar, y el panel administrativo del celular.
 
+- [`servidor/`](servidor): LINA en casa. Un servidor sencillo para que conteste en el momento, con inteligencia artificial y su voz. `python servidor/empacar.py salida.zip` arma la carpeta para el computador, y `python servidor/pruebas.py` revisa los candados. La clave nunca se guarda en el repositorio.
+
 Todos los datos están **por validar con la universidad**. Los campos en `null` (precio, duración, créditos, inicio, enlace) los confirma un asesor; LINA no los inventa.
 
 ## Cambiar algo de LINA
