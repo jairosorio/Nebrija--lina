@@ -98,7 +98,7 @@ class Cerebro:
         return '' if r.get('stop_reason') == 'refusal' else ' '.join(b['text'] for b in r['content'] if b['type'] == 'text')
 
 
-AUDIO = OrderedDict(); OBRA = ThreadPoolExecutor(1); TURNOS = deque(); LLAVE = threading.Lock(); VOZ = CEREBRO = GASTO = None
+AUDIO = OrderedDict(); OBRA = ThreadPoolExecutor(1); TURNOS = deque(); LLAVE = threading.Lock(); VOZ = OIDO = CEREBRO = GASTO = None
 
 
 def grabar(texto):
@@ -154,6 +154,7 @@ class Puerta(BaseHTTPRequestHandler):
     def do_POST(s):
         if not s.conocido(): return
         n = int(s.headers.get('Content-Length') or 0) if (s.headers.get('Content-Length') or '0').isdigit() else 0
+        if s.path == '/api/oir': return s.oir(n)
         if s.path != '/api/lina' or s.headers.get('Origin') not in {'http://' + x for x in NOMBRES} or 'application/json' not in (s.headers.get('Content-Type') or '') or not 0 < n < 20000: s.close_connection = True; return s.js(403, {'error': 'no'})
         try: r = contestar(json.loads(s.rfile.read(n)))
         except (ValueError, UnicodeDecodeError): return s.js(400, {'error': 'mal'})
@@ -161,11 +162,18 @@ class Puerta(BaseHTTPRequestHandler):
             print('  La inteligencia artificial no contestó:', {401: 'la clave no sirve. Borra el archivo clave.txt de la carpeta .lina y abre otra vez.', 400: 'revisa que la cuenta tenga saldo.', 403: 'la clave no tiene permiso.', 429: 'demasiadas preguntas seguidas.'}.get(e.code, f'error {e.code}.')); return s.js(502, {'error': 'ia'})
         except Exception as e: print('  Falló:', type(e).__name__); return s.js(502, {'error': 'ia'})
         s.js(200, r)
+    def oir(s, n):
+        """Hasta 25 segundos de sonido. Se pasa a texto aquí mismo y no se guarda."""
+        if s.headers.get('Origin') not in {'http://' + x for x in NOMBRES} or s.headers.get('Content-Type') != 'application/x-lina-voz' or not 0 < n <= 800000: s.close_connection = True; return s.js(403, {'error': 'no'})
+        b = s.rfile.read(n)
+        if not OIDO: return s.js(503, {'error': 'sin_oido'})
+        try: s.js(200, {'texto': OIDO.oir(b)})
+        except Exception as e: print('  No pude oír:', type(e).__name__); s.js(500, {'error': 'oido'})
     def do_GET(s):
         if not s.conocido(): return
         p = s.path.split('?')[0].lstrip('/')
         if p in ('', 'app.html'):
-            h = APP.read_text('utf-8').replace('<head>', "<head><script>window.LINA_SERVIDOR='/api/lina'</script>", 1); return s.manda(200, h.encode(), 'text/html; charset=utf-8')
+            h = APP.read_text('utf-8').replace('<head>', "<head><script>window.LINA_SERVIDOR='/api/lina';window.LINA_OIDO=" + ('true' if OIDO else 'false') + '</script>', 1); return s.manda(200, h.encode(), 'text/html; charset=utf-8')
         m = re.fullmatch(r'voz/([\w-]{12})/(\d{1,2})\.wav', p)
         if m:
             L = AUDIO.get(m[1]) or []
@@ -205,7 +213,7 @@ class Casa(ThreadingHTTPServer):
 
 
 def main():
-    global VOZ, CEREBRO, GASTO
+    global VOZ, OIDO, CEREBRO, GASTO
     CASA.mkdir(parents=True, exist_ok=True); GASTO = Gasto(); print('LINA en casa\n')
     k = pedir_clave()
     if k:
@@ -218,6 +226,10 @@ def main():
         from voz import Voz
         VOZ = Voz(CASA / 'voz'); VOZ.decir('Hola.'); print('La voz está lista.')
     except Exception as e: print('La voz no abrió, así que contesta la voz del navegador. Motivo:', repr(e)[:200])
+    try:
+        from oido import Oido
+        OIDO = Oido(CASA / 'oido'); OIDO.oir(b'\x10\x10\x00\x00' * 8000); print('El oído está listo.')
+    except Exception as e: print('El oído no abrió, así que LINA escucha con Chrome. Motivo:', repr(e)[:200])
     try: s = Casa(('127.0.0.1', PUERTO), Puerta)
     except OSError: print(f'Ya hay una LINA abierta. Entra a http://localhost:{PUERTO}'); return
     u = f'http://localhost:{PUERTO}'; print(f'\nLista. LINA está en {u}\nPara apagarla, cierra esta ventana.\n')

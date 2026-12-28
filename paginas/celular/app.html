@@ -1714,7 +1714,44 @@ function crearCuerpo(capas, { hablando = () => false, apertura = () => 0 } = {})
    else noMic('No pude abrir el micrófono. Escríbeme y te respondo.');
   });
  };
+ /* LINA en casa: escucha con el computador (carpeta servidor/), sin el servicio de Google, y muestra si le llega sonido */
+ const oye = { on: false, fin: null };
+ const oirEnCasa = async () => {
+  oye.on = true; abriendo = true; mic.setAttribute('aria-pressed', 'true'); arch.classList.add('listen'); hint.textContent = 'Abriendo el micrófono…';
+  const quieto = () => { oye.on = false; oye.fin = null; listening = false; abriendo = false; mic.setAttribute('aria-pressed', 'false'); arch.classList.remove('listen'); hint.textContent = 'Toca el sello y háblale a LINA'; };
+  let s, cx;
+  try { s = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+  catch (e) { quieto(); noMic(e && e.name === 'NotAllowedError' ? 'No tengo permiso para usar el micrófono. Tócalo junto a la dirección y ponlo en «Permitir».' : e && e.name === 'NotFoundError' ? 'No encuentro ningún micrófono conectado.' : 'No pude abrir el micrófono. (Código: ' + (e && e.name || 'error') + ')'); return; }
+  const L = []; let pico = 0, piso = .004, voz = 0, ult = 0, n = 0;
+  try { cx = new AudioContext({ sampleRate: 16000 }); await cx.resume(); }
+  catch (e) { s.getTracks().forEach(t => t.stop()); quieto(); noMic('No pude abrir el micrófono. (Código: sonido)'); return; }
+  const src = cx.createMediaStreamSource(s), pr = cx.createScriptProcessor(2048, 1, 1);
+  abriendo = false; escuchando(); you.innerHTML = '<b>Tú</b>…';
+  await new Promise(ok => {
+   oye.fin = ok;
+   pr.onaudioprocess = e => {
+    const x = e.inputBuffer.getChannelData(0); let q = 0; for (const v of x) q += v * v; const r = Math.sqrt(q / x.length); L.push(new Float32Array(x)); n += x.length; const t = n / 16000;
+    pico = Math.max(pico, r); if (!voz) piso = Math.min(.02, piso * .9 + r * .1);
+    if (r > Math.max(.008, piso * 2.5)) { if (!voz) voz = t; ult = t; }
+    const b = Math.max(0, Math.min(6, Math.round(Math.log2(r / .002)))); hint.textContent = 'Te escucho ' + '●'.repeat(b) + '○'.repeat(6 - b) + ' toca el sello para terminar';
+    if ((voz && t - ult > 1.4) || (!voz && t > 8) || t > 24) ok();
+   };
+   src.connect(pr); pr.connect(cx.destination);
+  });
+  pr.onaudioprocess = null; pr.disconnect(); src.disconnect(); s.getTracks().forEach(t => t.stop()); cx.close();
+  quieto();
+  if (pico < .0015) { noMic('No me llega sonido de tu micrófono. Revisa que los audífonos no estén en silencio.'); return; }
+  if (n < 6000) { setState('reposo'); return; }
+  setState('pensando'); hint.textContent = 'Un momento…';
+  const y = new Int16Array(n); let i = 0; for (const x of L) for (const v of x) y[i++] = Math.max(-1, Math.min(1, v)) * 32767;
+  let d = null; try { const z = await fetch('/api/oir', { method: 'POST', headers: { 'Content-Type': 'application/x-lina-voz' }, body: y.buffer }); if (z.ok) d = await z.json(); } catch (e) {}
+  hint.textContent = 'Toca el sello y háblale a LINA';
+  if (d && d.texto) { ask(d.texto); return; }
+  setState('reposo'); toast(d ? 'Te oí muy bajito y no entendí. Acerca el micrófono y vuelve a intentarlo.' : 'No pude escucharte. Vuelve a intentarlo.');
+ };
  mic.addEventListener('click', () => {
+  if (oye.on) { if (oye.fin) oye.fin(); return; }
+  if (SERV && window.LINA_OIDO) { try { speechSynthesis.cancel(); } catch (e) {} if (!busy) { resp.parar(); arch.classList.remove('talk'); oirEnCasa(); } return; }
   try { speechSynthesis.cancel(); } catch (e) {}
   arch.classList.remove('talk');
   if (dictOn) { if (listening) { try { Promise.resolve(dict.stop()).catch(() => {}); } catch (e) {} } return; }

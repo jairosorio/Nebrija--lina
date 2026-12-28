@@ -58,6 +58,12 @@ class Candados(unittest.TestCase):
         for r in ['/servidor.py', '/ajustes.json', '/../servidor.py', '/%2e%2e/servidor.py', '/lina/../../servidor.py', '/clave.txt', '/saber.md', '/voz/aaaaaaaaaaaa/0.wav']: s.assertEqual(pide(ruta=r)[0], 404, r)
     def test_clave_no_sale(s):
         c, b = pide(ruta='/'); s.assertEqual(c, 200); s.assertNotIn(b'clave-secreta', b); s.assertIn(b'LINA_SERVIDOR=', b)
+    def test_oido(s):
+        q = lambda b, **h: urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8799/api/oir', b, {'Host': 'localhost:8799', 'Origin': 'http://localhost:8799', 'Content-Type': 'application/x-lina-voz', **h}))
+        for b, h, cod in [(b'x' * 100, {'Origin': 'https://otra.com'}, 403), (b'x' * 900000, {}, 403), (b'x' * 100, {}, 503)]:
+            try: q(b, **h); s.fail()
+            except urllib.error.HTTPError as e: s.assertEqual(e.code, cod)
+            except (ConnectionError, urllib.error.URLError): s.assertEqual(cod, 403)
     def test_limite_por_minuto(s):
         S.TURNOS.clear(); m = {'mensajes': [{'quien': 'u', 'texto': 'hola'}]}; R = [json.loads(pide(m)[1]) for _ in range(S.AJ['preguntas_por_minuto'] + 1)]; s.assertEqual(R[-1], {'error': 'despacio'})
     def test_tope(s):

@@ -22,6 +22,11 @@ QUÉ HACE
 - Se detiene si gasta 0,50 dólares en un día o 5 en un mes.
   Eso se cambia en ajustes.json.
 
+PARA HABLARLE
+Toca el botón rojo y habla. Las bolitas muestran si le llega tu voz.
+Escucha con tu propio computador, así que tu voz no sale de ahí.
+La primera vez baja el oído, unos 375 megas.
+
 QUÉ SABE
 Todo sale de saber.md. Si cambias ese archivo, cambia lo que LINA sabe.
 
