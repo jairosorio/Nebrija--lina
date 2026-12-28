@@ -12,6 +12,7 @@ API = os.environ.get('LINA_API', 'https://api.anthropic.com')
 WEB = os.environ.get('LINA_WEB', 'https://jairosorio.github.io/Nebrija--lina/paginas/celular/')
 AJ = json.loads((AQUI / 'ajustes.json').read_text('utf-8'))
 PUERTO = int(os.environ.get('LINA_PUERTO', AJ['puerto']))
+APP = next(f for f in (AQUI / 'app.html', AQUI.parent / 'paginas/celular/app.html') if f.exists())
 SABER = (AQUI / 'saber.md').read_text('utf-8')
 
 AYUDA = 'Siento mucho que estés pasando por esto. Soy una asistente virtual y no puedo acompañarte como mereces. Por favor, habla ahora mismo con alguien de tu confianza. Si estás en peligro, llama al número de emergencias de tu país.'
@@ -164,7 +165,7 @@ class Puerta(BaseHTTPRequestHandler):
         if not s.conocido(): return
         p = s.path.split('?')[0].lstrip('/')
         if p in ('', 'app.html'):
-            h = (AQUI / 'app.html').read_text('utf-8').replace('<head>', "<head><script>window.LINA_SERVIDOR='/api/lina'</script>", 1); return s.manda(200, h.encode(), 'text/html; charset=utf-8')
+            h = APP.read_text('utf-8').replace('<head>', "<head><script>window.LINA_SERVIDOR='/api/lina'</script>", 1); return s.manda(200, h.encode(), 'text/html; charset=utf-8')
         m = re.fullmatch(r'voz/([\w-]{12})/(\d{1,2})\.wav', p)
         if m:
             L = AUDIO.get(m[1]) or []
