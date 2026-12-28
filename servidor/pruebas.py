@@ -58,6 +58,11 @@ class Candados(unittest.TestCase):
         for r in ['/servidor.py', '/ajustes.json', '/../servidor.py', '/%2e%2e/servidor.py', '/lina/../../servidor.py', '/clave.txt', '/saber.md', '/voz/aaaaaaaaaaaa/0.wav']: s.assertEqual(pide(ruta=r)[0], 404, r)
     def test_clave_no_sale(s):
         c, b = pide(ruta='/'); s.assertEqual(c, 200); s.assertNotIn(b'clave-secreta', b); s.assertIn(b'LINA_SERVIDOR=', b)
+    def test_motivo(s):
+        import io
+        E = lambda c, m: urllib.error.HTTPError('', c, '', {}, io.BytesIO(json.dumps({'error': {'message': m}}).encode()))
+        s.assertIn('no tiene saldo', S.motivo(E(400, 'Your credit balance is too low to access the Anthropic API.')))
+        s.assertIn('campo malo', S.motivo(E(400, 'campo malo'))); s.assertNotIn('saldo', S.motivo(E(400, 'campo malo')))
     def test_oido(s):
         q = lambda b, **h: urllib.request.urlopen(urllib.request.Request('http://127.0.0.1:8799/api/oir', b, {'Host': 'localhost:8799', 'Origin': 'http://localhost:8799', 'Content-Type': 'application/x-lina-voz', **h}))
         for b, h, cod in [(b'x' * 100, {'Origin': 'https://otra.com'}, 403), (b'x' * 900000, {}, 403), (b'x' * 100, {}, 503)]:

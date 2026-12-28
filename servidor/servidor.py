@@ -98,6 +98,14 @@ class Cerebro:
         return '' if r.get('stop_reason') == 'refusal' else ' '.join(b['text'] for b in r['content'] if b['type'] == 'text')
 
 
+def motivo(e):
+    """Dice en palabras sencillas por qué no contestó, con el mensaje original si no lo conoce."""
+    try: m = json.loads(e.read())['error']['message']
+    except Exception: m = ''
+    if re.search(r'credit balance|billing|purchase credits', m, re.I) or e.code == 402: return 'la cuenta no tiene saldo todavía. Míralo en platform.claude.com, en Facturación.'
+    return {401: 'la clave no sirve.', 403: 'la clave no tiene permiso.', 429: 'demasiadas preguntas seguidas. Espera un minuto.', 500: 'el servicio está fallando. Intenta más tarde.', 529: 'el servicio está muy ocupado. Intenta más tarde.'}.get(e.code, 'motivo desconocido.') + f' (Código {e.code}: {m[:300]})'
+
+
 AUDIO = OrderedDict(); OBRA = ThreadPoolExecutor(1); TURNOS = deque(); LLAVE = threading.Lock(); VOZ = OIDO = CEREBRO = GASTO = None
 
 
@@ -159,7 +167,7 @@ class Puerta(BaseHTTPRequestHandler):
         try: r = contestar(json.loads(s.rfile.read(n)))
         except (ValueError, UnicodeDecodeError): return s.js(400, {'error': 'mal'})
         except urllib.error.HTTPError as e:
-            print('  La inteligencia artificial no contestó:', {401: 'la clave no sirve. Borra el archivo clave.txt de la carpeta .lina y abre otra vez.', 400: 'revisa que la cuenta tenga saldo.', 403: 'la clave no tiene permiso.', 429: 'demasiadas preguntas seguidas.'}.get(e.code, f'error {e.code}.')); return s.js(502, {'error': 'ia'})
+            print('  La inteligencia artificial no contestó: ' + motivo(e)); return s.js(502, {'error': 'ia'})
         except Exception as e: print('  Falló:', type(e).__name__); return s.js(502, {'error': 'ia'})
         s.js(200, r)
     def oir(s, n):
@@ -210,6 +218,9 @@ def pedir_clave():
 class Casa(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = os.name != 'nt'
+    def handle_error(s, *a):
+        e = sys.exc_info()[1]
+        if not isinstance(e, (ConnectionError, TimeoutError)): print('  Falló:', type(e).__name__)
 
 
 def main():
@@ -221,7 +232,12 @@ def main():
         try: CEREBRO.pedir('/v1/models/' + AJ['modelo']); print('La clave funciona.')
         except urllib.error.HTTPError as e:
             if e.code in (401, 403): print('Esa clave no sirve. Abre otra vez y pega la correcta.'); (CASA / 'clave.txt').unlink(missing_ok=True); CEREBRO = None
+            else: print('No pude revisar la clave:', motivo(e))
         except Exception: print('No pude revisar la clave. ¿Hay internet?')
+        else:
+            try: GASTO.sumar(CEREBRO.pedir('/v1/messages', {'model': AJ['modelo'], 'max_tokens': 30, 'messages': [{'role': 'user', 'content': 'Hola'}]}).get('usage', {})); print('Hay saldo. LINA ya puede pensar respuestas nuevas.')
+            except urllib.error.HTTPError as e: print('Pero LINA todavía no puede pensar:', motivo(e))
+            except Exception: print('Pero no pude probarla. ¿Hay internet?')
     try:
         from voz import Voz
         VOZ = Voz(CASA / 'voz'); VOZ.decir('Hola.'); print('La voz está lista.')
