@@ -82,10 +82,11 @@ def oye(x):
     global _q
     if _q is None: _q=asr()
     return _q(x)
+MEDIO=2**(1/12)   # voz 3 («natural y más clara», escogida por Jairo): un semitono más aguda leyendo más rápido, sin proceso que la deje hueca
 def una(fr):
     mejor=None
     for k in range(5):
-        g=so.GenerationConfig(); g.sid=1; g.speed=1.06; g.num_steps=16; g.extra={'lang':'es'}; a=sup.generate(orto(fr),g); x=np.array(a.samples,np.float32); sr=a.sample_rate
+        g=so.GenerationConfig(); g.sid=1; g.speed=1/MEDIO; g.num_steps=16; g.extra={'lang':'es'}; a=sup.generate(orto(fr),g); x=np.array(a.samples,np.float32); sr=a.sample_rate; x=librosa.resample(x,orig_sr=sr,target_sr=int(sr/MEDIO)).astype(np.float32)
         y=librosa.resample(x,orig_sr=sr,target_sr=16000); _,(s,e)=librosa.effects.trim(y,top_db=38,frame_length=512,hop_length=128)
         x=x[max(0,int((s/16000-.03)*sr)):int((e/16000+.06)*sr)]; y=np.pad(librosa.resample(x,orig_sr=sr,target_sr=16000),(4000,4000))
         w=err(fr,oye(y)); 
@@ -93,16 +94,17 @@ def una(fr):
         if w<=.04: break
     return mejor
 def color(x,sr):
-    """Mismo color que HeyGen, con la «s» clara y suave (color.py)"""
-    from color import pinta
-    c=np.load('color.npz'); y=pinta(librosa.resample(x,orig_sr=sr,target_sr=48000),c['v'],c['s']); return librosa.resample(y,orig_sr=48000,target_sr=sr)
+    """Voz 3: solo un poco menos de retumbo y la «s» suave; conserva cuerpo y aire"""
+    from color import pinta,F
+    v=np.interp(F,[0,60,90,160,300,24000],[-8,-6,-3,-1.5,0,0]); s=np.interp(F,[0,3000,5000,7000,9000,12000,24000],[0,-2,-4,-5,-6,-6,-6])
+    y=pinta(librosa.resample(x,orig_sr=sr,target_sr=48000),v,s); return librosa.resample(y,orig_sr=48000,target_sr=sr)
 def voz(t):
     P=[];W=[];sr=44100
     F=frases(t)
     for i,fr in enumerate(F):
         w,x,sr=una(fr); W.append((round(w,2),fr)); n=int(.008*sr); x=x.copy(); x[:n]*=np.linspace(0,1,n); x[-n:]*=np.linspace(1,0,n); P.append(x)
         if i<len(F)-1: P.append(np.zeros(int((.42 if not F[i+1].startswith(('¿')) else .34)*sr),np.float32))
-    x=np.concatenate([np.zeros(int(.32*sr),np.float32)]+P+[np.zeros(int(.6*sr),np.float32)]); return color(shift(x,sr,1,'preserved'),sr),sr,W
+    x=np.concatenate([np.zeros(int(.32*sr),np.float32)]+P+[np.zeros(int(.6*sr),np.float32)]); return color(x,sr),sr,W
 # ---------- imagen
 REPOSO='/home/claude/repo/paginas/celular/lina/escucha-media.mp4'
 def con_reposo(B):
